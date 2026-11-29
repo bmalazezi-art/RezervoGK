@@ -401,3 +401,23 @@ footer { background: var(--navy); color: white; padding: 70px max(5vw, 30px) 28p
   .extra-city-options input { width: 18px; height: 18px; }
 }
 .register-form .register-errors { margin: 0 0 18px; padding: 12px 14px; border: 1px solid #e5a3a3; border-radius: 10px; background: #fdf0f0; color: #8a1f1f; font-size: 12px; line-height: 1.5; }
+.verified-photo-badge { position: absolute; left: 13px; bottom: 13px; display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px 7px 9px; border-radius: 8px; background: rgba(255,255,255,.94); color: var(--navy); font-size: 11px; font-weight: 800; box-shadow: 0 4px 14px rgba(7,26,24,.18); }
+.verified-photo-badge svg { color: #4f7d07; stroke-width: 2.6; }
+.profile-image { position: relative; }
+.profile-image .verified-photo-badge { left: 16px; bottom: 16px; background: rgba(255,255,255,.94); color: var(--navy); font-size: 13px; font-weight: 800; padding: 9px 14px 9px 11px; }
+.card-view-profile { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 48px; margin-top: 4px; border: 0; border-radius: 10px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 800; cursor: pointer; transition: background .15s, color .15s; }
+.card-view-profile:hover, .card-view-profile:focus-visible, .keeper-card:hover .card-view-profile { background: var(--green); color: var(--navy); }
+.card-view-profile svg { transition: transform .15s; }
+.keeper-card:hover .card-view-profile svg { transform: translateX(3px); }
+/* Phone profile: WhatsApp/Call right under the name and formats, sharing further down where the contact card was. */
+@media (max-width: 640px) {
+  .profile-hero { gap: 18px; }
+  .profile-hero .profile-copy { display: contents; }
+  .profile-hero .profile-image { order: 0; }
+  .profile-hero .profile-title { order: 1; margin-top: 4px; }
+  .profile-hero .profile-stats { order: 2; }
+  .profile-hero .contact-card { order: 3; }
+  .profile-hero .profile-about { order: 4; }
+  .profile-hero .format-row { order: 5; }
+  .profile-hero .profile-sharing { order: 6; }
+}

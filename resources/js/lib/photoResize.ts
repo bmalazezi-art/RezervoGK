@@ -6,12 +6,12 @@
 export const PHOTO_MAX_SIDE = 1600;
 const KEEP_AS_IS_BYTES = 1.5 * 1024 * 1024;
 
-export async function preparePhoto(file: File): Promise<File> {
+export async function preparePhoto(file: File, maxSide = PHOTO_MAX_SIDE): Promise<File> {
   if (!["image/jpeg", "image/png"].includes(file.type) || typeof createImageBitmap !== "function") return file;
   let bitmap: ImageBitmap | null = null;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
-    const scale = Math.min(1, PHOTO_MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+    const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
     if (scale === 1 && file.size <= KEEP_AS_IS_BYTES) return file;
     const canvas = document.createElement("canvas");
     canvas.width = Math.max(1, Math.round(bitmap.width * scale));

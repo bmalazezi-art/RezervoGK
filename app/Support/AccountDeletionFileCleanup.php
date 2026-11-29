@@ -69,6 +69,7 @@ class AccountDeletionFileCleanup
     private function isManagedPath(string $disk, string $path): bool
     {
         return ($disk === 'public' && preg_match('/^keeper-photos\/[a-f0-9-]{36}\.(jpg|png)$/D', $path))
-            || ($disk === 'receipts' && preg_match('/^[a-f0-9-]{36}\.(pdf|png|jpg)$/D', $path));
+            || ($disk === 'receipts' && preg_match('/^[a-f0-9-]{36}\.(pdf|png|jpg)$/D', $path))
+            || ($disk === 'identity' && preg_match('/^[a-f0-9-]{36}\.(png|jpg)$/D', $path));
     }
 }

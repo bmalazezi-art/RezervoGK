@@ -29,6 +29,10 @@ return [
     */
 
     'disks' => [
+        'identity' => [
+            'driver' => 'local', 'root' => storage_path('app/identity-verification-private'),
+            'visibility' => 'private', 'directory_visibility' => 'private', 'serve' => false, 'throw' => true,
+        ],
         'receipts' => [
             'driver' => 'local', 'root' => storage_path('app/receipts-private'),
             'visibility' => 'private', 'directory_visibility' => 'private', 'serve' => false, 'throw' => true,

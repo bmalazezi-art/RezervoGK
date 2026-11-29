@@ -159,6 +159,11 @@ class GoalkeeperProfile extends Model
         return $this->hasMany(GoalkeeperProfileReport::class);
     }
 
+    public function verificationRequest(): HasOne
+    {
+        return $this->hasOne(GoalkeeperVerificationRequest::class, 'goalkeeper_profile_id');
+    }
+
     public function adminListingAudits(): HasMany
     {
         return $this->hasMany(AdminListingAudit::class);

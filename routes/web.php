@@ -12,6 +12,7 @@ use App\Http\Controllers\AdminInsightsController;
 use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\AdminSystemController;
 use App\Http\Controllers\AdminUsersController;
+use App\Http\Controllers\AdminVerificationsController;
 use App\Http\Controllers\Auth\AdminVerificationController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegistrationController;
@@ -20,6 +21,7 @@ use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalkeeperController;
 use App\Http\Controllers\GoalkeeperReportController;
+use App\Http\Controllers\GoalkeeperVerificationController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ManualPaymentController;
@@ -87,6 +89,10 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         Route::get('/goalkeepers', [AdminGoalkeepersController::class, 'index'])->name('admin.goalkeepers');
         Route::get('/goalkeepers/{profile}', [AdminGoalkeepersController::class, 'show'])->whereNumber('profile')->name('admin.goalkeepers.show');
         Route::patch('/goalkeepers/{profile}/highlight', [AdminGoalkeepersController::class, 'highlight'])->whereNumber('profile')->middleware('throttle:30,1')->name('admin.goalkeepers.highlight');
+        Route::get('/goalkeepers/{profile}/verification-document', [AdminGoalkeepersController::class, 'verificationDocument'])->whereNumber('profile')->name('admin.goalkeepers.verification-document');
+        Route::get('/verifications', [AdminVerificationsController::class, 'index'])->name('admin.verifications');
+        Route::delete('/goalkeepers/{profile}/verification-photos', [AdminGoalkeepersController::class, 'deleteVerificationPhotos'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification-photos.destroy');
+        Route::patch('/goalkeepers/{profile}/verification', [AdminGoalkeepersController::class, 'reviewVerification'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification.review');
         Route::get('/insights', AdminInsightsController::class)->name('admin.insights');
         Route::patch('/goalkeepers/{profile}/moderation', [AdminGoalkeepersController::class, 'moderate'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.moderate');
         Route::get('/reports', [AdminGoalkeeperReportController::class, 'index'])->name('admin.reports');
@@ -116,6 +122,10 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         ->where('keeper', '[1-9][0-9]*')->middleware('throttle:20,1')->name('keepers.photo.update');
     Route::patch('/keepers/{keeper}', [DashboardController::class, 'update'])
         ->where('keeper', '[1-9][0-9]*')->name('keepers.update');
+    Route::post('/keepers/{keeper}/verification-request', [GoalkeeperVerificationController::class, 'store'])
+        ->where('keeper', '[1-9][0-9]*')->middleware('throttle:6,60')->name('keepers.verification-request.store');
+    Route::delete('/keepers/{keeper}/verification-request', [GoalkeeperVerificationController::class, 'cancel'])
+        ->where('keeper', '[1-9][0-9]*')->middleware('throttle:10,60')->name('keepers.verification-request.cancel');
     Route::put('/keepers/{keeper}/weekly-hours', [WeeklyHoursController::class, 'update'])
         ->where('keeper', '[1-9][0-9]*')->name('weekly-hours.update');
     Route::post('/keepers/{keeper}/availability', [AvailabilityController::class, 'store'])->name('availability.store');

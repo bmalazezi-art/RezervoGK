@@ -11,7 +11,7 @@ class CleanDeletedAccountFiles extends Command
 {
     protected $signature = 'account-deletion:cleanup-files {--limit=100 : Maximum files to process (1–500)}';
 
-    protected $description = 'Retry removal of profile photos and receipts after account deletion';
+    protected $description = 'Retry removal of profile photos, receipts and identity documents after account deletion';
 
     public function handle(AccountDeletionFileCleanup $cleanup): int
     {

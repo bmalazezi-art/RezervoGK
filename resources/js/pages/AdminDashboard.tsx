@@ -8,7 +8,7 @@ type Report = { id: number; profileId: number; profileName: string | null; reaso
 type GrowthPoint = { date: string; users: number; profiles: number };
 type ProfileActivity = { id: number; name: string; isPublic: boolean; viewsToday: number; views7Days: number; views30Days: number; viewsTotal: number; whatsapp: number; phone: number };
 type Props = {
-  stats: { totalUsers: number; totalProfiles: number; activeProfiles: number; publishedProfiles: number; unpublishedProfiles: number; suspendedUsers: number; hiddenProfiles: number; pendingReports: number; newRegistrations7Days: number; newRegistrations30Days: number };
+  stats: { totalUsers: number; totalProfiles: number; activeProfiles: number; publishedProfiles: number; unpublishedProfiles: number; suspendedUsers: number; hiddenProfiles: number; pendingReports: number; pendingVerifications: number; newRegistrations7Days: number; newRegistrations30Days: number };
   profileVisibility: { published: number; unpublished: number };
   growth: GrowthPoint[];
   usersByCountry: { country: string; total: number }[];
@@ -45,12 +45,14 @@ export default function AdminDashboard({ stats, profileVisibility, growth, users
     <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{t("Paneli administrativ")}</h1><p>{t("Përmbledhje e aktivitetit dhe përmbajtjes që kërkon vëmendje.")}</p></div></div>
     <section className="section admin-overview">
       <AuthStatus />
+      {stats.pendingVerifications > 0 && <Link className="admin-verification-alert" href="/admin/verifications"><span aria-hidden="true">🪪</span><div><strong>{t(stats.pendingVerifications === 1 ? "1 portier pret verifikimin" : ":count portierë presin verifikimin", { count: stats.pendingVerifications })}</strong><small>{t("Krahaso selfie-n dhe letërnjoftimin dhe prano ose refuzo nga një faqe.")}</small></div><b>{t("Shqyrto tani →")}</b></Link>}
       <div className="admin-overview-metrics">
         {[
           ["Përdorues të regjistruar", stats.totalUsers], ["Profile gjithsej", stats.totalProfiles],
           ["Profile publike aktive", stats.activeProfiles], ["Profile me publikim të zgjedhur", stats.publishedProfiles],
           ["Profile të papublikuara", stats.unpublishedProfiles], ["Llogari të pezulluara", stats.suspendedUsers],
           ["Listime të fshehura", stats.hiddenProfiles], ["Raporte në pritje", stats.pendingReports],
+          ["Verifikime në pritje", stats.pendingVerifications],
           ["Regjistrime · 7 ditët e fundit", stats.newRegistrations7Days], ["Regjistrime · 30 ditët e fundit", stats.newRegistrations30Days],
         ].map(([label, value]) => <article className="panel admin-overview-metric" key={label}><span>{t(label as string)}</span><strong>{Number(value).toLocaleString()}</strong></article>)}
       </div>
@@ -82,6 +84,7 @@ export default function AdminDashboard({ stats, profileVisibility, growth, users
         <section className="panel"><div className="panel-head"><div><h2>{t("Veprime të shpejta")}</h2></div></div><nav className="admin-quick-links" aria-label={t("Lidhje administrative")}>
           <Link href="/admin/users"><span>{t("Menaxhimi i përdoruesve")}</span><small>{t("Shiko të gjitha llogaritë")}</small><b aria-hidden="true">→</b></Link>
           <Link href="/admin/goalkeepers"><span>{t("Menaxhimi i listimeve")}</span><small>{t("Shqyrto profilet e portierëve")}</small><b aria-hidden="true">→</b></Link>
+          <Link href="/admin/verifications"><span>{t("Verifikime në pritje")}</span><small>{t("Shqyrto letërnjoftimet e dërguara nga portierët")}</small><b aria-hidden="true">→</b></Link>
           <Link href="/admin/moderation"><span>{t("Qendra e moderimit")}</span><small>{t("Shqyrto raportet dhe listimet")}</small><b aria-hidden="true">→</b></Link>
         </nav></section>
       </div>

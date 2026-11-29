@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\GoalkeeperProfile;
 use App\Models\GoalkeeperProfileReport;
+use App\Models\GoalkeeperVerificationRequest;
 use App\Models\User;
 use App\Support\AvailabilityCalendar;
 use Carbon\CarbonImmutable;
@@ -71,6 +72,7 @@ class AdminDashboardController extends Controller
                 'suspendedUsers' => (int) $userStats->suspended_users,
                 'hiddenProfiles' => (int) $profileStats->hidden_profiles,
                 'pendingReports' => GoalkeeperProfileReport::where('status', 'open')->count(),
+                'pendingVerifications' => GoalkeeperVerificationRequest::where('status', 'pending')->whereHas('profile')->count(),
                 'newRegistrations7Days' => (int) $userStats->registrations_7_days,
                 'newRegistrations30Days' => (int) $userStats->registrations_30_days,
             ],

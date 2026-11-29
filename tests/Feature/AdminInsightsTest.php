@@ -10,6 +10,8 @@ use Database\Seeders\GoalkeeperDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\DB;
 use Inertia\Testing\AssertableInertia as Assert;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class AdminInsightsTest extends TestCase
@@ -76,7 +78,16 @@ class AdminInsightsTest extends TestCase
         $profile = GoalkeeperProfile::publiclyVisible()->orderByDesc('id')->firstOrFail();
         GoalkeeperProfile::query()->update(['is_featured' => false]);
 
-        $this->actingAs($admin)->patch("/admin/goalkeepers/{$profile->id}/highlight", ['field' => 'verified', 'value' => true, 'reason' => 'Checked phone and identity.'])->assertRedirect();
+        // A badge can no longer be switched on by hand: it has to come from a reviewed identity document.
+        $this->actingAs($admin)->patch("/admin/goalkeepers/{$profile->id}/highlight", ['field' => 'verified', 'value' => true, 'reason' => 'Checked phone and identity.'])->assertSessionHasErrors('field');
+        $this->assertNull($profile->fresh()->verified_at);
+        Storage::fake('identity');
+        auth()->logout();
+        $this->flushSession();
+        $this->actingAs($profile->user)->post("/keepers/{$profile->id}/verification-request", ['identity_document' => UploadedFile::fake()->image('id.jpg', 900, 600), 'selfie_document' => UploadedFile::fake()->image('selfie.jpg', 900, 1200), 'consent' => true])->assertRedirect('/dashboard');
+        auth()->logout();
+        $this->flushSession();
+        $this->actingAs($admin)->patch("/admin/goalkeepers/{$profile->id}/verification", ['decision' => 'approve', 'note' => 'Name and photo match the ID.'])->assertRedirect();
         $this->actingAs($admin)->patch("/admin/goalkeepers/{$profile->id}/highlight", ['field' => 'featured', 'value' => true, 'reason' => 'Active and well reviewed.'])->assertRedirect();
         $this->actingAs($admin)->patch("/admin/goalkeepers/{$profile->id}/highlight", ['field' => 'featured', 'value' => true, 'reason' => 'short'])->assertSessionHasErrors('reason');
 

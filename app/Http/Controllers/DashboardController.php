@@ -39,6 +39,12 @@ class DashboardController extends Controller
 
         return Inertia::render('Dashboard', [
             'keeper' => (new GoalkeeperProfileResource($profile))->resolve(),
+            'verificationRequest' => $profile->verificationRequest ? [
+                'status' => $profile->verificationRequest->status,
+                'submittedAt' => $profile->verificationRequest->submitted_at->toIso8601String(),
+                'reviewedAt' => $profile->verificationRequest->reviewed_at?->toIso8601String(),
+                'reviewNote' => $profile->verificationRequest->review_note,
+            ] : null,
             'analytics' => $analytics->dashboard($profile),
             'cities' => GoalkeeperPricing::cities(),
             'cityId' => $profile->city_id,

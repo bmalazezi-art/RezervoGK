@@ -20,6 +20,10 @@ class AccountDeleter
             $profile = GoalkeeperProfile::where('user_id', $lockedUser->id)->lockForUpdate()->first();
             $paymentIds = DB::table('manual_payments')->where('user_id', $lockedUser->id)->pluck('id');
             $receipts = DB::table('manual_payments')->whereIn('id', $paymentIds)->whereNotNull('receipt_path')->pluck('receipt_path')->all();
+            $identityDocuments = $profile
+                ? DB::table('goalkeeper_verification_requests')->where('goalkeeper_profile_id', $profile->id)->get(['document_path', 'selfie_path'])
+                    ->flatMap(fn ($row) => [$row->document_path, $row->selfie_path])->filter()->values()->all()
+                : [];
 
             foreach (DB::table('payment_audits')->whereIn('manual_payment_id', $paymentIds)->get() as $audit) {
                 $metadata = json_decode($audit->metadata, true) ?: [];
@@ -40,6 +44,7 @@ class AccountDeleter
             $cleanupIds = array_filter(array_merge(
                 [$this->cleanup->enqueue('public', $photo)],
                 array_map(fn (string $receipt) => $this->cleanup->enqueue('receipts', $receipt), $receipts),
+                array_map(fn (string $document) => $this->cleanup->enqueue('identity', $document), $identityDocuments),
             ));
             $profile?->delete(); // Cascades profile contacts, availability, analytics, formats, and reports.
             $lockedUser->delete();

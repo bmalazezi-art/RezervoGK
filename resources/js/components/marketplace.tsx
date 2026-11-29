@@ -143,12 +143,14 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
     <div className="keeper-image">
       <img src={keeper.photo} alt={t(":name, portier në :city", { name: keeper.name, city: keeperLocation(keeper) })} />
       <span className={`available-dot${requestedDate && !keeper.availableOnRequestedDate ? " unavailable" : ""}`}><i /> {keeperAvailability(keeper, requestedDate)}</span>
+      {keeper.verifiedByAdmin && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={15} /> {t("Portier i verifikuar")}</span>}
       <button className="heart" aria-label={t("Ruaje")} onClick={(e) => e.stopPropagation()}><Icon name="heart" size={19} /></button>
     </div>
     <div className="keeper-info">
-      <div className="card-top"><div><h3>{keeper.name}{keeper.verifiedByAdmin && <> <span className="verified-badge" title={t("Profili u verifikua nga Gjej portier")}>✓ {t("I verifikuar")}</span></>}</h3><p><Icon name="pin" size={15} /> {keeperLocation(keeper)}</p></div><strong>{formatKeeperPrice(keeper)}<small>{t("/ndeshje")}</small></strong></div>
+      <div className="card-top"><div><h3>{keeper.name}</h3><p><Icon name="pin" size={15} /> {keeperLocation(keeper)}</p></div><strong>{formatKeeperPrice(keeper)}<small>{t("/ndeshje")}</small></strong></div>
       <div className="card-meta"><span>{t("Formatet e lojës")}</span><span>{keeper.formats.join(" · ")}</span></div>
-      <ContactActions keeper={keeper} compact />
+      {/* Cards send people into the profile (WhatsApp and call live there), so every visit counts as a profile view. */}
+      <button type="button" className="card-view-profile" onClick={(e) => { e.stopPropagation(); onOpen(); }}>{t("Shiko profilin")} <Icon name="arrow" size={18} /></button>
     </div>
   </article>;
 }
