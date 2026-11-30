@@ -31,7 +31,7 @@ class MarketplaceCitySeeder extends Seeder
                 'Štip', 'Kičevo', 'Strumica',
             ],
             'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
-            'US' => ['New York'],
+            'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland'],
         ];
     }
 
