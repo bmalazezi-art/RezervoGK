@@ -15,7 +15,7 @@ class GoalkeeperPricing
         'AL' => ['Tiranë', 'Durrës', 'Shkodër', 'Elbasan', 'Vlorë', 'Fier', 'Korçë', 'Berat', 'Lushnjë', 'Lezhë', 'Kamëz', 'Kavajë'],
         'MK' => ['Shkup', 'Tetovo', 'Bitola', 'Kumanovo', 'Prilep', 'Ohrid', 'Gostivar', 'Struga', 'Veles', 'Štip', 'Kičevo', 'Strumica'],
         'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
-        'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland'],
+        'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville'],
     ];
 
     /** The Balkan countries first, then the newer ones further down the list. */
