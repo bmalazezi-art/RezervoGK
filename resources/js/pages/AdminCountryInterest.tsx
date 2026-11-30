@@ -20,7 +20,7 @@ export default function AdminCountryInterest({ total, countries, groups, recent 
   };
 
   return <main className="page-main dashboard-page admin-dashboard">
-    <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{t("Interesi për shtete të reja")}</h1><p>{t("Kush kërkon Gjej portier jashtë Kosovës, Shqipërisë dhe Maqedonisë së Veriut. Hape një qytet kur ka të paktën :g portierë dhe :o organizatorë.", { g: READY_GOALKEEPERS, o: READY_ORGANIZERS })}</p></div><Link className="text-link" href="/admin">← {t("Paneli")}</Link></div>
+    <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{t("Interesi për shtete të reja")}</h1><p>{t("Kush kërkon Gjej portier në shtete dhe qytete ku nuk jemi ende. Hape një qytet kur ka të paktën :g portierë dhe :o organizatorë.", { g: READY_GOALKEEPERS, o: READY_ORGANIZERS })}</p></div><Link className="text-link" href="/admin">← {t("Paneli")}</Link></div>
     <section className="section country-interest-admin"><AuthStatus />
       <div className="country-interest-summary">
         <article className="panel"><span>{t("Kërkesa gjithsej")}</span><b>{total}</b></article>

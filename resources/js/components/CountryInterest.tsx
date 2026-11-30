@@ -21,7 +21,7 @@ export function CountryInterest() {
       <span className="country-interest-globe" aria-hidden="true">🌍</span>
       <div>
         <h2 id="country-interest-heading">{t("Shteti yt nuk është këtu ende?")}</h2>
-        <p>{t("Tani jemi në Kosovë, Shqipëri dhe Maqedoninë e Veriut. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.")}</p>
+        <p>{t("Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.")}</p>
       </div>
       {!open && !sent && <button type="button" className="btn btn-dark" onClick={() => setOpen(true)}>{t("Kërko shtetin tënd")}</button>}
     </div>

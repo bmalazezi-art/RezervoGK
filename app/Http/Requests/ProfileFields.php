@@ -33,7 +33,7 @@ trait ProfileFields
         $this->merge($normalized);
     }
 
-    private const DIAL_CODES = ['XK' => '383', 'AL' => '355', 'MK' => '389'];
+    private const DIAL_CODES = ['XK' => '383', 'AL' => '355', 'MK' => '389', 'NL' => '31', 'US' => '1'];
 
     /**
      * People type their number the way they say it ("044 123 456", "00383 44…", "38344…"), and the plain "+383…"
@@ -52,6 +52,10 @@ trait ProfileFields
             if (str_starts_with($phone, $code) && strlen($phone) >= 11) {
                 return '+'.$phone;
             }
+        }
+        // US numbers are written without a leading 0: 212 555 0123.
+        if ($dialCode === '1' && strlen($phone) === 10) {
+            return '+1'.$phone;
         }
         if ($dialCode && str_starts_with($phone, '0') && strlen($phone) >= 8) {
             return '+'.$dialCode.substr($phone, 1);

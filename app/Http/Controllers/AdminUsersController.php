@@ -6,6 +6,7 @@ use App\Models\AdminSystemAudit;
 use App\Models\AdminUserAudit;
 use App\Models\City;
 use App\Models\Country;
+use App\Support\GoalkeeperPricing;
 use App\Models\GoalkeeperProfile;
 use App\Models\User;
 use App\Support\AccountDeleter;
@@ -77,7 +78,7 @@ class AdminUsersController extends Controller
                 'country_id' => $filters['country_id'] ?? '', 'city_id' => $filters['city_id'] ?? '',
                 'sort' => $sort, 'direction' => $direction,
             ],
-            'countries' => Country::query()->orderBy('name')->get(['id', 'name']),
+            'countries' => Country::query()->orderByRaw(GoalkeeperPricing::COUNTRY_ORDER)->orderBy('name')->get(['id', 'name']),
             'cities' => City::query()->when($filters['country_id'] ?? null, fn ($cities, $countryId) => $cities->where('country_id', $countryId))
                 ->orderBy('name')->get(['id', 'country_id', 'name']),
         ]);

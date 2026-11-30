@@ -10,7 +10,8 @@ class MarketplaceCitySeeder extends Seeder
 {
     /**
      * Most popular marketplace cities. Kosovo and Albania use Albanian spellings;
-     * North Macedonia uses Latin-script names.
+     * North Macedonia uses Latin-script names. The Netherlands and the United States start with the cities
+     * people asked for through the "your country isn't here yet?" form.
      *
      * @return array<string, list<string>>
      */
@@ -29,6 +30,8 @@ class MarketplaceCitySeeder extends Seeder
                 'Shkup', 'Tetovo', 'Bitola', 'Kumanovo', 'Prilep', 'Ohrid', 'Gostivar', 'Struga', 'Veles',
                 'Štip', 'Kičevo', 'Strumica',
             ],
+            'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
+            'US' => ['New York'],
         ];
     }
 
@@ -39,11 +42,13 @@ class MarketplaceCitySeeder extends Seeder
             ['code' => 'XK', 'name' => 'Kosovë', 'created_at' => $now, 'updated_at' => $now],
             ['code' => 'AL', 'name' => 'Shqipëri', 'created_at' => $now, 'updated_at' => $now],
             ['code' => 'MK', 'name' => 'Maqedoni e Veriut', 'created_at' => $now, 'updated_at' => $now],
+            ['code' => 'NL', 'name' => 'Holandë', 'created_at' => $now, 'updated_at' => $now],
+            ['code' => 'US', 'name' => 'SHBA', 'created_at' => $now, 'updated_at' => $now],
         ]);
         $countries = DB::table('countries')->whereIn('code', array_keys(self::locations()))->pluck('id', 'code');
 
         if ($countries->count() !== count(self::locations())) {
-            throw new RuntimeException('Create the three supported marketplace countries before loading their locations.');
+            throw new RuntimeException('Create the supported marketplace countries before loading their locations.');
         }
 
         $rows = [];

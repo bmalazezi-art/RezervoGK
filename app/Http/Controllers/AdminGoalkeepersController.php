@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AdminListingAudit;
 use App\Models\City;
 use App\Models\Country;
+use App\Support\GoalkeeperPricing;
 use App\Models\GoalkeeperProfile;
 use App\Models\GoalkeeperVerificationRequest as VerificationRequest;
 use App\Support\AccountDeletionFileCleanup;
@@ -86,7 +87,7 @@ class AdminGoalkeepersController extends Controller
                 'reported' => $filters['reported'] ?? '', 'sort' => $sort, 'direction' => $direction,
                 'verification' => $filters['verification'] ?? '',
             ],
-            'countries' => Country::query()->orderBy('name')->get(['id', 'name']),
+            'countries' => Country::query()->orderByRaw(GoalkeeperPricing::COUNTRY_ORDER)->orderBy('name')->get(['id', 'name']),
             'cities' => City::query()->when($filters['country_id'] ?? null, fn ($cities, $countryId) => $cities->where('country_id', $countryId))
                 ->orderBy('name')->get(['id', 'country_id', 'name']),
         ]);

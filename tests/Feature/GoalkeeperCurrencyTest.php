@@ -52,7 +52,7 @@ class GoalkeeperCurrencyTest extends TestCase
 
     public static function defaults(): array
     {
-        return [['XK', 'EUR'], ['AL', 'ALL'], ['MK', 'MKD']];
+        return [['XK', 'EUR'], ['AL', 'ALL'], ['MK', 'MKD'], ['NL', 'EUR'], ['US', 'USD']];
     }
 
     #[DataProvider('defaults')]
@@ -80,7 +80,7 @@ class GoalkeeperCurrencyTest extends TestCase
 
     public static function invalidChoices(): array
     {
-        return [['XK', 'ALL'], ['XK', 'MKD'], ['AL', 'MKD'], ['MK', 'ALL'], ['AL', 'USD'], ['MK', 'mkd'], ['AL', ['ALL']]];
+        return [['XK', 'ALL'], ['XK', 'MKD'], ['AL', 'MKD'], ['MK', 'ALL'], ['AL', 'USD'], ['MK', 'mkd'], ['AL', ['ALL']], ['US', 'EUR'], ['NL', 'USD']];
     }
 
     #[DataProvider('invalidChoices')]
@@ -175,7 +175,7 @@ class GoalkeeperCurrencyTest extends TestCase
         $this->get('/browse?city_id='.$local->city_id)->assertInertia(fn (Assert $page) => $page->has('keepers', 1)->where('keepers.0.id', $local->id)->where('filters.currency', 'ALL'));
         $this->get('/browse?country_id='.$local->city->country_id.'&currency=EUR')->assertInertia(fn (Assert $page) => $page->has('keepers', 1)->where('keepers.0.id', $legacy->id));
         $this->getJson('/browse?country_id='.$local->city->country_id.'&currency=MKD')->assertJsonValidationErrors('currency');
-        $this->getJson('/browse?currency=USD')->assertJsonValidationErrors('currency');
+        $this->getJson('/browse?currency=GBP')->assertJsonValidationErrors('currency');
     }
 
     public function test_currency_filters_preserve_date_and_format_constraints(): void
