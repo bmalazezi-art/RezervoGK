@@ -52,7 +52,7 @@ class GoalkeeperCurrencyTest extends TestCase
 
     public static function defaults(): array
     {
-        return [['XK', 'EUR'], ['AL', 'ALL'], ['MK', 'MKD'], ['NL', 'EUR'], ['US', 'USD']];
+        return [['XK', 'EUR'], ['AL', 'ALL'], ['MK', 'MKD'], ['ME', 'EUR'], ['NL', 'EUR'], ['US', 'USD']];
     }
 
     #[DataProvider('defaults')]

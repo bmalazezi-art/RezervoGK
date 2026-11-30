@@ -14,25 +14,26 @@ class GoalkeeperPricing
         'XK' => ['Prishtinë', 'Prizren', 'Pejë', 'Ferizaj', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri', 'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan'],
         'AL' => ['Tiranë', 'Durrës', 'Shkodër', 'Elbasan', 'Vlorë', 'Fier', 'Korçë', 'Berat', 'Lushnjë', 'Lezhë', 'Kamëz', 'Kavajë'],
         'MK' => ['Shkup', 'Tetovo', 'Bitola', 'Kumanovo', 'Prilep', 'Ohrid', 'Gostivar', 'Struga', 'Veles', 'Štip', 'Kičevo', 'Strumica'],
+        'ME' => ['Podgoricë', 'Ulqin', 'Tivar', 'Tuz', 'Plavë', 'Budva'],
         'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
         'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville'],
     ];
 
     /** The Balkan countries first, then the newer ones further down the list. */
-    public const COUNTRY_ORDER = "CASE code WHEN 'XK' THEN 1 WHEN 'AL' THEN 2 WHEN 'MK' THEN 3 ELSE 4 END";
+    public const COUNTRY_ORDER = "CASE code WHEN 'XK' THEN 1 WHEN 'AL' THEN 2 WHEN 'MK' THEN 3 WHEN 'ME' THEN 4 ELSE 5 END";
 
     /** Groups the country list: the Balkans, the rest of Europe, and America. */
     public static function region(?string $country): string
     {
         return match ($country) {
-            'XK', 'AL', 'MK' => 'balkans', 'US' => 'america', default => 'europe',
+            'XK', 'AL', 'MK', 'ME' => 'balkans', 'US' => 'america', default => 'europe',
         };
     }
 
     public static function allowed(?string $country): array
     {
         return match ($country) {
-            'XK' => ['EUR'], 'AL' => ['ALL', 'EUR'], 'MK' => ['MKD', 'EUR'], 'NL' => ['EUR'], 'US' => ['USD'], default => [],
+            'XK' => ['EUR'], 'AL' => ['ALL', 'EUR'], 'MK' => ['MKD', 'EUR'], 'ME' => ['EUR'], 'NL' => ['EUR'], 'US' => ['USD'], default => [],
         };
     }
 

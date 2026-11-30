@@ -111,6 +111,7 @@ class GoalkeeperAuthenticationTest extends TestCase
         $tirana = City::where('name', 'Tiranë')->firstOrFail();
         $skopje = City::where('name', 'Shkup')->firstOrFail();
         $amsterdam = City::where('name', 'Amsterdam')->firstOrFail();
+        $ulcinj = City::where('name', 'Ulqin')->firstOrFail();
         $newYork = City::where('name', 'New York')->firstOrFail();
         foreach ([
             ['044 123 456', [], '+38344123456'],
@@ -118,6 +119,7 @@ class GoalkeeperAuthenticationTest extends TestCase
             ['38344123456', [], '+38344123456'],
             ['069 123 4567', ['country_id' => $tirana->country_id, 'city_id' => $tirana->id, 'currency' => 'ALL', 'price' => '1500'], '+355691234567'],
             ['070-123-456', ['country_id' => $skopje->country_id, 'city_id' => $skopje->id, 'currency' => 'MKD', 'price' => '600'], '+38970123456'],
+            ['067 123 456', ['country_id' => $ulcinj->country_id, 'city_id' => $ulcinj->id, 'currency' => 'EUR', 'price' => '10'], '+38267123456'],
             ['06 1234 5678', ['country_id' => $amsterdam->country_id, 'city_id' => $amsterdam->id, 'currency' => 'EUR', 'price' => '15'], '+31612345678'],
             ['(212) 555-0123', ['country_id' => $newYork->country_id, 'city_id' => $newYork->id, 'currency' => 'USD', 'price' => '20'], '+12125550123'],
         ] as $index => [$typed, $place, $stored]) {

@@ -424,7 +424,7 @@
   "Çfarë tregon orari javor?": "Што значат неделните часови?",
   "Orari javor është orientues, jo konfirmim për një datë ose rezervim. Kur ora e përfundimit është më e hershme se ora e fillimit, orari përfundon ditën tjetër. Kërkimi sipas datës përdor vetëm datat e lira të publikuara veçmas nga portieri.": "Неделните часови се ориентациони, а не потврда на датум или резервација. Кога крајното време е порано од почетното, часовите завршуваат следниот ден. Пребарувањето по датум ги користи само слободните датуми што портирот ги објавува посебно.",
   "Në cilën monedhë shfaqet çmimi?": "Во која валута е прикажана цената?",
-  "Profilet në Kosovë dhe në Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Профилите во Косово и Холандија користат EUR, а во САД USD. Во Албанија стандардна валута е ALL, а EUR е опција; во Северна Македонија тоа е MKD, а EUR е опција. Објавената цена е во валутата што ја избрал портирот; постојните цени во EUR се зачувуваат.",
+  "Profilet në Kosovë, Mal të Zi dhe Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Профилите во Косово, Црна Гора и Холандија користат EUR, а во САД USD. Во Албанија стандардна валута е ALL, а EUR е опција; во Северна Македонија тоа е MKD, а EUR е опција. Објавената цена е во валутата што ја избрал портирот; постојните цени во EUR се зачувуваат.",
   "Filtri i çmimit zbatohet vetëm brenda monedhës së zgjedhur. Platforma nuk konverton dhe nuk krahason çmime ndërmjet monedhave. Konfirmoni shumën dhe monedhën drejtpërdrejt me portierin. Qasja publike e portierit mbetet €7 EUR për 30 ditë.": "Филтерот за цена важи само во рамките на избраната валута. Платформата не конвертира и не споредува цени меѓу валути. Износот и валутата потврди ги директно со портирот. Пристапот до јавниот профил останува €7 EUR за 30 дена.",
   "A verifikohen profilet dhe vlerësimet?": "Дали профилите и оценките се проверени?",
   "Platforma nuk verifikon identitetin, numrin e telefonit ose përvojën e portierit. Nuk ofrohet sistem vlerësimesh. Informacioni i profilit plotësohet nga vetë portieri.": "Платформата не ги проверува идентитетот, телефонскиот број или искуството на портирот. Нема систем за оценување. Податоците на профилот ги дава портирот.",
@@ -1569,7 +1569,7 @@
   "Shteti yt nuk është këtu ende?": "Твојата држава уште ја нема тука?",
   "Sipas qytetit": "По град",
   "Ta fshish këtë kërkesë? Nëse ka kontakt, fshihet edhe ai. Kjo nuk kthehet mbrapsht.": "Да се избрише ова барање? Ако има контакт, се брише и тој. Ова не може да се врати.",
-  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "Засега сме во Косово, Албанија, Северна Македонија, Холандија и САД. Кажи ни каде си и ќе го отвориме твојот град кога ќе има доволно голмани и организатори.",
+  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "Засега сме во Косово, Албанија, Северна Македонија, Црна Гора, Холандија и САД. Кажи ни каде си и ќе го отвориме твојот град кога ќе има доволно голмани и организатори.",
   "p.sh. Zvicër": "на пр. Швајцарија",
   "p.sh. Zürich": "на пр. Цирих",
   "⚽ Organizator, kërkoj portier": "⚽ Организатор, барам голман",
@@ -1580,5 +1580,6 @@
   "Evropë": "Европа",
   "Amerikë": "Америка",
   "Email ose WhatsApp": "Е-пошта или WhatsApp",
-  "Shkruaj email-in ose numrin e WhatsApp-it, që të të njoftojmë kur të hapet.": "Внеси е-пошта или WhatsApp број за да те известиме кога ќе се отвори."
+  "Shkruaj email-in ose numrin e WhatsApp-it, që të të njoftojmë kur të hapet.": "Внеси е-пошта или WhatsApp број за да те известиме кога ќе се отвори.",
+  "Mali i Zi": "Црна Гора"
 }

@@ -471,7 +471,7 @@
   "Çfarë tregon orari javor?": "What do weekly hours mean?",
   "Orari javor është orientues, jo konfirmim për një datë ose rezervim. Kur ora e përfundimit është më e hershme se ora e fillimit, orari përfundon ditën tjetër. Kërkimi sipas datës përdor vetëm datat e lira të publikuara veçmas nga portieri.": "Weekly hours are indicative, not confirmation of a date or booking. When the end time is earlier than the start time, the hours end the next day. Date searches use only the available dates published separately by the goalkeeper.",
   "Në cilën monedhë shfaqet çmimi?": "Which currency is the price shown in?",
-  "Profilet në Kosovë dhe në Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profiles in Kosovo and the Netherlands use EUR, and in the United States USD. In Albania the default currency is ALL, with EUR as an option; in North Macedonia it is MKD, with EUR as an option. The published price shows the goalkeeper's selected currency; existing EUR prices are preserved.",
+  "Profilet në Kosovë, Mal të Zi dhe Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profiles in Kosovo, Montenegro and the Netherlands use EUR, and in the United States USD. In Albania the default currency is ALL, with EUR as an option; in North Macedonia it is MKD, with EUR as an option. The published price shows the goalkeeper's selected currency; existing EUR prices are preserved.",
   "Filtri i çmimit zbatohet vetëm brenda monedhës së zgjedhur. Platforma nuk konverton dhe nuk krahason çmime ndërmjet monedhave. Konfirmoni shumën dhe monedhën drejtpërdrejt me portierin. Qasja publike e portierit mbetet €7 EUR për 30 ditë.": "The price filter applies only within the selected currency. The platform does not convert or compare prices across currencies. Confirm the amount and currency directly with the goalkeeper. Public profile access remains €7 EUR for 30 days.",
   "A verifikohen profilet dhe vlerësimet?": "Are profiles and ratings verified?",
   "Platforma nuk verifikon identitetin, numrin e telefonit ose përvojën e portierit. Nuk ofrohet sistem vlerësimesh. Informacioni i profilit plotësohet nga vetë portieri.": "The platform does not verify a goalkeeper's identity, phone number or experience. There is no ratings system. Profile information is provided by the goalkeeper.",
@@ -1483,7 +1483,7 @@
   "Shteti yt nuk është këtu ende?": "Your country isn't here yet?",
   "Sipas qytetit": "By city",
   "Ta fshish këtë kërkesë? Nëse ka kontakt, fshihet edhe ai. Kjo nuk kthehet mbrapsht.": "Delete this request? Its contact, if any, is deleted too. This can't be undone.",
-  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "We're in Kosovo, Albania, North Macedonia, the Netherlands and the United States for now. Tell us where you are and we'll open your city once enough goalkeepers and organisers ask for it.",
+  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "We're in Kosovo, Albania, North Macedonia, Montenegro, the Netherlands and the United States for now. Tell us where you are and we'll open your city once enough goalkeepers and organisers ask for it.",
   "p.sh. Zvicër": "e.g. Switzerland",
   "p.sh. Zürich": "e.g. Zürich",
   "⚽ Organizator, kërkoj portier": "⚽ Organiser, looking for a goalkeeper",
@@ -1494,5 +1494,6 @@
   "Evropë": "Europe",
   "Amerikë": "America",
   "Email ose WhatsApp": "Email or WhatsApp",
-  "Shkruaj email-in ose numrin e WhatsApp-it, që të të njoftojmë kur të hapet.": "Please enter your email or WhatsApp number so we can tell you when it opens."
+  "Shkruaj email-in ose numrin e WhatsApp-it, që të të njoftojmë kur të hapet.": "Please enter your email or WhatsApp number so we can tell you when it opens.",
+  "Mali i Zi": "Montenegro"
 }
