@@ -151,6 +151,23 @@ class GoalkeeperCurrencyTest extends TestCase
             ->where('keepers', fn ($keepers) => $ids($keepers)->contains($macedonia->id) && ! $ids($keepers)->contains($albania->id)));
     }
 
+    public function test_browse_can_show_only_verified_goalkeepers_and_lists_them_first(): void
+    {
+        $plain = $this->keeper('XK', 'EUR', 800);
+        $verified = $this->keeper('XK', 'EUR', 900);
+        $verified->forceFill(['verified_at' => now()])->save();
+        GoalkeeperProfile::query()->update(['is_featured' => false]);
+        $ids = fn ($keepers) => collect($keepers)->pluck('id');
+
+        $this->get('/browse')->assertInertia(fn (Assert $page) => $page
+            ->where('filters.verified', '')
+            ->where('keepers.0.id', $verified->id)->where('keepers', fn ($keepers) => $ids($keepers)->contains($plain->id)));
+        $this->get('/browse?verified=1')->assertInertia(fn (Assert $page) => $page
+            ->where('filters.verified', '1')
+            ->where('keepers', fn ($keepers) => $ids($keepers)->contains($verified->id) && ! $ids($keepers)->contains($plain->id)));
+        $this->getJson('/browse?verified=yes')->assertJsonValidationErrors('verified');
+    }
+
     public function test_region_defaults_local_currency_and_eur_remains_an_option(): void
     {
         $local = $this->keeper('AL', 'ALL', 100000);

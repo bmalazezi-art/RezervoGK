@@ -51,6 +51,8 @@ export interface BrowseFilters {
   currency: PriceCurrency | "";
   format: string;
   date: string;
+  /** "1" shows only goalkeepers whose profile an admin has verified. */
+  verified?: "" | "1";
 }
 
 export interface CalendarDay { iso: string; day: string; date: number; available: boolean; cityId?: number | null; cityName?: string | null }

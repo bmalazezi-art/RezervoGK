@@ -32,6 +32,7 @@ class GoalkeeperController extends Controller
             'max_price' => ['nullable', 'numeric', 'min:0', 'max:1000000', 'regex:/^\d+(\.\d{1,2})?$/'],
             'format' => ['nullable', 'string', Rule::exists('match_formats', 'code')],
             'date' => ['nullable', ...array_slice(AvailabilityCalendar::dateRules(), 1)],
+            'verified' => ['nullable', Rule::in(['1'])],
         ]);
         $country = isset($filters['country_id']) ? Country::find($filters['country_id'])?->code
             : (isset($filters['city_id']) ? City::with('country')->find($filters['city_id'])?->country?->code : null);
@@ -60,7 +61,12 @@ class GoalkeeperController extends Controller
         }
 
         $date = $filters['date'] ?? null;
-        $page = $query->orderByDesc('is_featured')->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
+        if ($verifiedOnly = ($filters['verified'] ?? null) === '1') {
+            $query->whereNotNull('verified_at');
+        }
+
+        // Featured first, then verified goalkeepers, so the badge is worth earning.
+        $page = $query->orderByDesc('is_featured')->orderByRaw('verified_at IS NULL')->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
         $demandCity = isset($cityId) && $cityId ? (int) $cityId : null;
         $demandCountry = isset($countryId) && $countryId ? (int) $countryId : ($demandCity ? City::whereKey($demandCity)->value('country_id') : null);
         $demand->record($request, $demandCountry, $demandCity, $format ?? null, $page->total());
@@ -83,6 +89,7 @@ class GoalkeeperController extends Controller
                 'max_price' => $currency ? (float) $maxPrice : null, 'currency' => $currency ?? '',
                 'format' => $format ?? '',
                 'date' => $date ?? '',
+                'verified' => $verifiedOnly ? '1' : '',
             ],
         ]);
     }
