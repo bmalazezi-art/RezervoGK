@@ -65,8 +65,7 @@ class GoalkeeperController extends Controller
             $query->whereNotNull('verified_at');
         }
 
-        // Featured first, then verified goalkeepers, so the badge is worth earning.
-        $page = $query->orderByDesc('is_featured')->orderByRaw('verified_at IS NULL')->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
+        $page = $query->orderByDesc('is_featured')->orderBy('id')->paginate(self::PER_PAGE)->withQueryString();
         $demandCity = isset($cityId) && $cityId ? (int) $cityId : null;
         $demandCountry = isset($countryId) && $countryId ? (int) $countryId : ($demandCity ? City::whereKey($demandCity)->value('country_id') : null);
         $demand->record($request, $demandCountry, $demandCity, $format ?? null, $page->total());

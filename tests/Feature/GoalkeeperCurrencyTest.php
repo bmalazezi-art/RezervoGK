@@ -151,7 +151,7 @@ class GoalkeeperCurrencyTest extends TestCase
             ->where('keepers', fn ($keepers) => $ids($keepers)->contains($macedonia->id) && ! $ids($keepers)->contains($albania->id)));
     }
 
-    public function test_browse_can_show_only_verified_goalkeepers_and_lists_them_first(): void
+    public function test_browse_can_show_only_verified_goalkeepers(): void
     {
         $plain = $this->keeper('XK', 'EUR', 800);
         $verified = $this->keeper('XK', 'EUR', 900);
@@ -161,7 +161,7 @@ class GoalkeeperCurrencyTest extends TestCase
 
         $this->get('/browse')->assertInertia(fn (Assert $page) => $page
             ->where('filters.verified', '')
-            ->where('keepers.0.id', $verified->id)->where('keepers', fn ($keepers) => $ids($keepers)->contains($plain->id)));
+            ->where('keepers', fn ($keepers) => $ids($keepers)->contains($plain->id) && $ids($keepers)->contains($verified->id)));
         $this->get('/browse?verified=1')->assertInertia(fn (Assert $page) => $page
             ->where('filters.verified', '1')
             ->where('keepers', fn ($keepers) => $ids($keepers)->contains($verified->id) && ! $ids($keepers)->contains($plain->id)));
