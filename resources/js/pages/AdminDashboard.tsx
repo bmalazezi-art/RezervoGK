@@ -85,6 +85,7 @@ export default function AdminDashboard({ stats, profileVisibility, growth, users
           <Link href="/admin/users"><span>{t("Menaxhimi i përdoruesve")}</span><small>{t("Shiko të gjitha llogaritë")}</small><b aria-hidden="true">→</b></Link>
           <Link href="/admin/goalkeepers"><span>{t("Menaxhimi i listimeve")}</span><small>{t("Shqyrto profilet e portierëve")}</small><b aria-hidden="true">→</b></Link>
           <Link href="/admin/verifications"><span>{t("Verifikime në pritje")}</span><small>{t("Shqyrto letërnjoftimet e dërguara nga portierët")}</small><b aria-hidden="true">→</b></Link>
+          <Link href="/admin/country-interest"><span>{t("Interesi për shtete të reja")}</span><small>{t("Ku kërkojnë njerëzit që ta hapim Gjej portier")}</small><b aria-hidden="true">→</b></Link>
           <Link href="/admin/moderation"><span>{t("Qendra e moderimit")}</span><small>{t("Shqyrto raportet dhe listimet")}</small><b aria-hidden="true">→</b></Link>
         </nav></section>
       </div>

@@ -5,6 +5,7 @@ import { router } from "@inertiajs/react";
 import { Button, Icon, SearchBar, KeeperCard } from "../components/marketplace";
 import type { BrowseFilters, CityOption, CountryOption, PublicKeeper } from "../types/goalkeeper";
 import { openKeeper } from "../navigation";
+import { CountryInterest } from "../components/CountryInterest";
 
 type BrowseProps = {
   keepers: PublicKeeper[];
@@ -74,5 +75,6 @@ export default function Browse({ keepers, cities, countries, formats, filters, t
         {lastPage > 1 && <nav className="pagination" aria-label={t("Faqet e rezultateve")}><button type="button" className="btn btn-outline" disabled={currentPage <= 1} onClick={() => goToPage(currentPage - 1)}>{t("← Para")}</button><span>{t("Faqja :page nga :last", { page: currentPage, last: lastPage })}</span><button type="button" className="btn btn-outline" disabled={currentPage >= lastPage} onClick={() => goToPage(currentPage + 1)}>{t("Pas →")}</button></nav>}
       </div>
     </section>
+    <CountryInterest />
   </main>;
 }

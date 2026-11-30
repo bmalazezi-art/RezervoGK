@@ -45,6 +45,7 @@ class AppServiceProvider extends ServiceProvider
         Gate::define('manage-system-settings', fn (User $user) => $user->isSuperAdmin() && ! $user->is_suspended);
         Gate::policy(GoalkeeperProfile::class, GoalkeeperProfilePolicy::class);
         RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
+        RateLimiter::for('country-interest', fn (Request $request) => Limit::perHour(5)->by(hash('sha256', (string) $request->ip())));
         RateLimiter::for('profile-reports', fn (Request $request) => Limit::perHour(5)->by(hash('sha256', (string) $request->ip())));
         foreach (['login', 'password-email', 'password-reset'] as $name) {
             RateLimiter::for($name, function (Request $request) {

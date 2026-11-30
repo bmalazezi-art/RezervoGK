@@ -3,6 +3,7 @@
 use App\Http\Controllers\AccountDeletionController;
 use App\Http\Controllers\AccountSettingsController;
 use App\Http\Controllers\AdminAnalyticsController;
+use App\Http\Controllers\AdminCountryInterestController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\AdminExportController;
 use App\Http\Controllers\AdminGoalkeeperReportController;
@@ -18,6 +19,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegistrationController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\CountryInterestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalkeeperController;
 use App\Http\Controllers\GoalkeeperReportController;
@@ -45,6 +47,7 @@ Route::get('/keepers/{keeper}', [GoalkeeperController::class, 'show'])
     ->where('keeper', '[1-9][0-9]*')->name('keepers.show');
 Route::post('/keepers/{keeper}/analytics', [ProfileAnalyticsController::class, 'store'])
     ->where('keeper', '[1-9][0-9]*')->name('keepers.analytics.store');
+Route::post('/country-interest', [CountryInterestController::class, 'store'])->middleware('throttle:country-interest')->name('country-interest.store');
 Route::post('/keepers/{keeper}/reports', [GoalkeeperReportController::class, 'store'])
     ->where('keeper', '[1-9][0-9]*')->middleware('throttle:profile-reports')->name('keepers.reports.store');
 Route::redirect('/pricing', '/');
@@ -94,6 +97,8 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         Route::delete('/goalkeepers/{profile}/verification-photos', [AdminGoalkeepersController::class, 'deleteVerificationPhotos'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification-photos.destroy');
         Route::patch('/goalkeepers/{profile}/verification', [AdminGoalkeepersController::class, 'reviewVerification'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification.review');
         Route::get('/insights', AdminInsightsController::class)->name('admin.insights');
+        Route::get('/country-interest', [AdminCountryInterestController::class, 'index'])->name('admin.country-interest');
+        Route::delete('/country-interest/{interest}', [AdminCountryInterestController::class, 'destroy'])->whereNumber('interest')->middleware('throttle:30,1')->name('admin.country-interest.destroy');
         Route::patch('/goalkeepers/{profile}/moderation', [AdminGoalkeepersController::class, 'moderate'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.moderate');
         Route::get('/reports', [AdminGoalkeeperReportController::class, 'index'])->name('admin.reports');
         Route::get('/reports/{report}', [AdminGoalkeeperReportController::class, 'show'])->whereNumber('report')->name('admin.reports.show');

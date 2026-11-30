@@ -1,6 +1,7 @@
 import { t, useLocale } from "../i18n";
 import { Button, Icon, SearchBar, KeeperCard } from "../components/marketplace";
 import { photos } from "../data/demo";
+import { CountryInterest } from "../components/CountryInterest";
 import { useState } from "react";
 import { router } from "@inertiajs/react";
 import type { CityOption, CountryOption, PublicKeeper } from "../types/goalkeeper";
@@ -34,6 +35,8 @@ export default function Home({ keepers, cities, countries, today, initialDate, m
         ? <div className="keeper-grid browse-grid">{keepers.slice(0, 4).map(k => <KeeperCard key={k.id} keeper={k} onOpen={() => openKeeper(k)} />)}</div>
         : <div className="browse-empty"><h3>{t("Portierët e parë po regjistrohen.")}</h3><p>{t("Je portier? Krijo profilin falas dhe shfaqu këtu.")}</p><div className="browse-empty-actions"><Button onClick={() => setPage("register")}>{t("Krijo profilin falas")} <Icon name="arrow" /></Button></div></div>}
     </section>
+
+    <CountryInterest />
 
     <section className="how-section">
       <div className="section how-inner">
