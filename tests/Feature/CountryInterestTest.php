@@ -12,13 +12,17 @@ class CountryInterestTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_visitor_can_ask_for_a_new_country_without_a_contact(): void
+    public function test_visitor_must_leave_a_contact_so_we_can_follow_up(): void
     {
-        $this->from('/')->post('/country-interest', ['country' => '  zvicër ', 'city' => 'zürich', 'role' => 'organizer'])
-            ->assertRedirect('/')->assertSessionHasNoErrors();
+        $this->from('/')->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Zürich', 'role' => 'organizer'])
+            ->assertRedirect('/')->assertSessionHasErrors(['contact', 'consent']);
+        $this->assertDatabaseCount('country_interest_requests', 0);
 
+        $this->from('/')->post('/country-interest', ['country' => '  zvicër ', 'city' => 'zürich', 'role' => 'organizer', 'contact' => ' +41 79 123 45 67 ', 'consent' => true])
+            ->assertRedirect('/')->assertSessionHasNoErrors();
         $row = CountryInterestRequest::sole();
-        $this->assertSame(['Zvicër', 'Zürich', 'organizer', null, null], [$row->country, $row->city, $row->role, $row->contact, $row->contact_consent_at]);
+        $this->assertSame(['Zvicër', 'Zürich', 'organizer', '+41 79 123 45 67'], [$row->country, $row->city, $row->role, $row->contact]);
+        $this->assertNotNull($row->contact_consent_at);
     }
 
     public function test_a_contact_is_only_stored_with_consent(): void
@@ -38,7 +42,7 @@ class CountryInterestTest extends TestCase
     {
         $this->post('/country-interest', ['country' => 'X', 'city' => '', 'role' => 'coach'])
             ->assertSessionHasErrors(['country', 'city', 'role']);
-        $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer', 'website' => 'http://spam.test'])
+        $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer', 'contact' => 'bot@spam.test', 'consent' => true, 'website' => 'http://spam.test'])
             ->assertSessionHasNoErrors();
         $this->assertDatabaseCount('country_interest_requests', 0);
     }
@@ -46,9 +50,9 @@ class CountryInterestTest extends TestCase
     public function test_requests_are_rate_limited(): void
     {
         foreach (range(1, 5) as $i) {
-            $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer'])->assertRedirect();
+            $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer', 'contact' => "fan{$i}@example.test", 'consent' => true])->assertRedirect();
         }
-        $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer'])->assertStatus(429);
+        $this->post('/country-interest', ['country' => 'Zvicër', 'city' => 'Bern', 'role' => 'organizer', 'contact' => 'fan6@example.test', 'consent' => true])->assertStatus(429);
     }
 
     public function test_admin_sees_interest_grouped_by_city_and_can_delete_a_request(): void

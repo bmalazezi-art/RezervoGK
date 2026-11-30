@@ -36,8 +36,8 @@ export function CountryInterest() {
           <label key={value} className={form.data.role === value ? "selected" : ""}><input type="radio" name="role" value={value} checked={form.data.role === value} onChange={() => form.setData("role", value)} /> {t(label)}</label>)}
         <FieldError message={form.errors.role} />
       </fieldset>
-      <label className="country-interest-contact">{t("Email ose WhatsApp (opsionale)")}<input value={form.data.contact} onChange={event => form.setData("contact", event.target.value)} maxLength={120} placeholder={t("Që të të njoftojmë kur të hapet")} autoComplete="email" /><FieldError message={form.errors.contact} /></label>
-      {form.data.contact.trim() !== "" && <label className="country-interest-consent"><input type="checkbox" checked={form.data.consent} onChange={event => form.setData("consent", event.target.checked)} /> <span>{t("Pranoj që Gjej portier ta ruajë këtë kontakt vetëm për të më njoftuar kur hapet qyteti im. Mund të kërkoj fshirjen në çdo kohë.")}</span><FieldError message={form.errors.consent} /></label>}
+      <label className="country-interest-contact">{t("Email ose WhatsApp")}<input value={form.data.contact} onChange={event => form.setData("contact", event.target.value)} maxLength={120} placeholder={t("Që të të njoftojmë kur të hapet")} autoComplete="email" required /><FieldError message={form.errors.contact} /></label>
+      {<label className="country-interest-consent"><input type="checkbox" checked={form.data.consent} onChange={event => form.setData("consent", event.target.checked)} /> <span>{t("Pranoj që Gjej portier ta ruajë këtë kontakt vetëm për të më njoftuar kur hapet qyteti im. Mund të kërkoj fshirjen në çdo kohë.")}</span><FieldError message={form.errors.consent} /></label>}
       <input className="country-interest-trap" tabIndex={-1} autoComplete="off" aria-hidden="true" value={form.data.website} onChange={event => form.setData("website", event.target.value)} />
       <div className="country-interest-actions">
         <button type="button" className="btn btn-outline" onClick={() => { setOpen(false); form.clearErrors(); }}>{t("Mbyll")}</button>

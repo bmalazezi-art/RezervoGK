@@ -23,22 +23,23 @@ class CountryInterestController extends Controller
             'country' => ['required', 'string', 'min:2', 'max:60'],
             'city' => ['required', 'string', 'min:2', 'max:80'],
             'role' => ['required', Rule::in(CountryInterestRequest::ROLES)],
-            'contact' => ['nullable', 'string', 'max:120'],
-            'consent' => $request->filled('contact') ? ['required', 'accepted'] : ['nullable', 'boolean'],
+            'contact' => ['required', 'string', 'min:5', 'max:120'],
+            'consent' => ['required', 'accepted'],
         ], [
+            'contact.required' => __('Shkruaj email-in ose numrin e WhatsApp-it, që të të njoftojmë kur të hapet.'),
             'consent.required' => __('Që të të njoftojmë, duhet të pranosh që ta ruajmë kontaktin.'),
             'consent.accepted' => __('Që të të njoftojmë, duhet të pranosh që ta ruajmë kontaktin.'),
         ]);
 
         $clean = fn (string $value) => Str::ucfirst(Str::squish($value));
-        $contact = filled($data['contact'] ?? null) ? Str::squish($data['contact']) : null;
+        $contact = Str::squish($data['contact']);
 
         CountryInterestRequest::create([
             'country' => $clean($data['country']),
             'city' => $clean($data['city']),
             'role' => $data['role'],
             'contact' => $contact,
-            'contact_consent_at' => $contact ? now() : null,
+            'contact_consent_at' => now(),
             'locale' => App::getLocale(),
         ]);
 
