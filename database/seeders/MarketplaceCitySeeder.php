@@ -32,7 +32,7 @@ class MarketplaceCitySeeder extends Seeder
             ],
             'ME' => ['Podgoricë', 'Ulqin', 'Tivar', 'Tuz', 'Plavë', 'Budva'],
             'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
-            'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville'],
+            'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville', 'Atlanta', 'San Diego'],
         ];
     }
 
