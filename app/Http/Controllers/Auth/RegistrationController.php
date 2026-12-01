@@ -22,6 +22,9 @@ use Throwable;
 
 class RegistrationController extends Controller
 {
+    /** Used only when an older sign-up form sends no languages: the language the visitor is browsing in. */
+    private const LOCALE_LANGUAGE = ['sq' => 'Shqip', 'en' => 'English', 'mk' => 'Македонски'];
+
     public function create(): Response
     {
         return Inertia::render('Register', [
@@ -50,7 +53,7 @@ class RegistrationController extends Controller
                     'slug' => GoalkeeperProfile::uniqueSlug($data['name']),
                     'price_cents' => GoalkeeperPricing::minorUnits((string) $data['price']), 'currency' => $data['currency'],
                     'photo_url' => $path ? Storage::disk('public')->url($path) : '/keeper-placeholder.svg',
-                    'languages' => ['Shqip'], 'availability_label' => 'Sipas marrëveshjes',
+                    'languages' => $data['languages'] ?? [self::LOCALE_LANGUAGE[app()->getLocale()] ?? 'Shqip'], 'availability_label' => 'Sipas marrëveshjes',
                 ]);
                 $profile->photo_path = $path;
                 $profile->save();

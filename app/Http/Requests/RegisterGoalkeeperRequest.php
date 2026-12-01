@@ -21,6 +21,8 @@ class RegisterGoalkeeperRequest extends FormRequest
         return [...$this->profileRules(true),
             'is_admin' => ['prohibited'], 'subscription_ends_at' => ['prohibited'],
             'trial_started_at' => ['prohibited'], 'trial_ends_at' => ['prohibited'],
+            'languages' => ['sometimes', 'array', 'min:1', 'max:10'],
+            'languages.*' => ['required', 'string', 'max:40', 'distinct:ignore_case'],
             'country_id' => ['required', 'integer', Rule::exists('countries', 'id')],
             'email' => ['required', 'string', 'email', 'max:254', Rule::unique('users', 'email')],
             'accept_terms' => ['accepted'],

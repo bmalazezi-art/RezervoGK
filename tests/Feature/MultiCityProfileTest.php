@@ -54,6 +54,14 @@ class MultiCityProfileTest extends TestCase
         ], $changes);
     }
 
+    public function test_keepers_choose_the_languages_they_speak_when_signing_up(): void
+    {
+        $this->post('/register', $this->registration(['languages' => ['English', ' Español ', 'english']]))->assertSessionHasErrors('languages.2');
+        $this->post('/register', $this->registration(['languages' => []]))->assertSessionHasErrors('languages');
+        $this->post('/register', $this->registration(['languages' => ['English', ' Español ']]))->assertRedirect('/dashboard');
+        $this->assertSame(['English', 'Español'], GoalkeeperProfile::where('name', 'New Keeper')->sole()->languages);
+    }
+
     private function registration(array $changes = []): array
     {
         return array_replace([

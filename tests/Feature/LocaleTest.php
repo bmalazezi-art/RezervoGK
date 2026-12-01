@@ -88,7 +88,7 @@ class LocaleTest extends TestCase
         ])->assertRedirect('/dashboard')->assertSessionHas('status', 'Your account and profile have been created.');
         $owner = User::sole();
         $keeper = $owner->goalkeeperProfile;
-        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('locale', 'en')->where('keeper.name', 'Mirëdita Test')->where('keeper.bio', 'Përshkrimi im mbetet shqip.')->where('keeper.languages', ['Shqip'])->where('keeper.priceAmount', '7.25')->where('keeper.currency', 'EUR'));
+        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('locale', 'en')->where('keeper.name', 'Mirëdita Test')->where('keeper.bio', 'Përshkrimi im mbetet shqip.')->where('keeper.languages', ['English'])->where('keeper.priceAmount', '7.25')->where('keeper.currency', 'EUR'));
         $this->post('/logout')->assertRedirect('/')->assertCookieMissing(SetLocale::COOKIE);
         $this->assertGuest();
         $this->get('/browse')->assertInertia(fn (Assert $page) => $page->where('locale', 'en'));
