@@ -20,7 +20,7 @@ class MarketplaceCitySeeder extends Seeder
         return [
             'XK' => [
                 'Prishtinë', 'Prizren', 'Pejë', 'Ferizaj', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri',
-                'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan',
+                'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan', 'Drenas', 'Fushë Kosovë', 'Skënderaj', 'Malishevë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Kamenicë', 'Kaçanik',
             ],
             'AL' => [
                 'Tiranë', 'Durrës', 'Shkodër', 'Elbasan', 'Vlorë', 'Fier', 'Korçë', 'Berat', 'Lushnjë',

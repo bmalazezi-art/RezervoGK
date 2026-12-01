@@ -57,7 +57,7 @@ class CityPageTest extends TestCase
         $this->get('/portiere')->assertOk()->assertInertia(fn (Assert $page) => $page->component('CityIndex')
             ->where('countries.0.country', 'Kosovë')->where('countries.0.region', 'balkans')
             ->where('countries', fn ($countries) => collect($countries)->firstWhere('country', 'SHBA')['region'] === 'america'
-                && collect($countries)->sum(fn ($country) => count($country['cities'])) === 53));
+                && collect($countries)->sum(fn ($country) => count($country['cities'])) === 63));
     }
 
     public function test_the_sitemap_lists_city_pages_and_public_profiles(): void

@@ -11,7 +11,8 @@ class GoalkeeperPricing
     public const CURRENCIES = ['EUR', 'ALL', 'MKD', 'USD'];
 
     private const FEATURED_CITIES = [
-        'XK' => ['Prishtinë', 'Prizren', 'Pejë', 'Ferizaj', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri', 'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan'],
+        'XK' => ['Prishtinë', 'Prizren', 'Pejë', 'Ferizaj', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri', 'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan',
+            'Drenas', 'Fushë Kosovë', 'Skënderaj', 'Malishevë', 'Viti', 'Deçan', 'Istog', 'Klinë', 'Kamenicë', 'Kaçanik'],
         'AL' => ['Tiranë', 'Durrës', 'Shkodër', 'Elbasan', 'Vlorë', 'Fier', 'Korçë', 'Berat', 'Lushnjë', 'Lezhë', 'Kamëz', 'Kavajë'],
         'MK' => ['Shkup', 'Tetovo', 'Bitola', 'Kumanovo', 'Prilep', 'Ohrid', 'Gostivar', 'Struga', 'Veles', 'Štip', 'Kičevo', 'Strumica'],
         'ME' => ['Podgoricë', 'Ulqin', 'Tivar', 'Tuz', 'Plavë', 'Budva'],
