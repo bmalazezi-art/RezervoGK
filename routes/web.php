@@ -126,7 +126,7 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         Route::patch('/admins/{user}', [AdminSystemController::class, 'updateAdmin'])->whereNumber('user')->middleware('throttle:20,1')->name('admin.access.update');
     });
     Route::get('/dashboard', [DashboardController::class, 'show'])->name('dashboard');
-    Route::delete('/account', AccountDeletionController::class)->name('account.destroy');
+    Route::delete('/account', AccountDeletionController::class)->middleware('throttle:6,1')->name('account.destroy');
     Route::put('/account/password', [AccountSettingsController::class, 'updatePassword'])->name('account.password.update');
     Route::post('/keepers/{keeper}/photo', [ProfilePhotoController::class, 'update'])
         ->where('keeper', '[1-9][0-9]*')->middleware('throttle:20,1')->name('keepers.photo.update');

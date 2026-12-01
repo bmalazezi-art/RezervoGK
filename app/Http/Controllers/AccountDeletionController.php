@@ -12,7 +12,11 @@ class AccountDeletionController extends Controller
     {
         $user = $request->user();
         abort_unless($user && ! $user->is_admin && ! $user->hasSuperAdminIdentity() && $user->goalkeeperProfile()->exists(), 403);
-        $data = $request->validate(['confirmation' => ['required', 'accepted']]);
+        // The password is asked again so a single click, or someone else on an unlocked phone, cannot delete the account.
+        $request->validate([
+            'confirmation' => ['required', 'accepted'],
+            'password' => ['required', 'string', 'current_password'],
+        ], ['password.current_password' => __('Fjalëkalimi nuk është i saktë.'), 'password.required' => __('Shkruaj fjalëkalimin për ta konfirmuar fshirjen.')]);
 
         $deleter->delete($user);
         auth()->logout();

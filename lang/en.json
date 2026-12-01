@@ -1550,5 +1550,8 @@
   "Shpërndaje": "Share",
   "Shkarko": "Download",
   "Postoje si story dhe vendos linkun e profilit. Ekipet të gjejnë direkt.": "Post it as a story and add your profile link. Teams find you directly.",
-  "Gjuha e kartës": "Card language"
+  "Gjuha e kartës": "Card language",
+  "Fjalëkalimi nuk është i saktë.": "The password is incorrect.",
+  "Shkruaj fjalëkalimin për ta konfirmuar fshirjen.": "Enter your password to confirm the deletion.",
+  "Shkruaj fjalëkalimin për ta konfirmuar": "Enter your password to confirm"
 }

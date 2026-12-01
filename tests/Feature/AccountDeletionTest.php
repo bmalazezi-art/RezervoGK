@@ -44,7 +44,7 @@ class AccountDeletionTest extends TestCase
         Storage::disk('public')->put($photoPath,'photo');
         Storage::disk('receipts')->put($receiptPath,'receipt');
         \Illuminate\Support\Facades\DB::table('goalkeeper_profile_reports')->insert(['goalkeeper_profile_id'=>$profile->id,'reason'=>'fake_profile','details'=>'private reporter detail','status'=>'open','created_at'=>now(),'updated_at'=>now()]);
-        $this->actingAs($user)->delete('/account',['confirmation'=>true])->assertRedirect('/')->assertSessionHas('status');
+        $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertRedirect('/')->assertSessionHas('status');
         $this->assertDatabaseMissing('users',['id'=>$user->id]); $this->assertDatabaseMissing('goalkeeper_profiles',['id'=>$profile->id]);
         $this->assertDatabaseHas('manual_payments',['id'=>$payment->id,'user_id'=>null,'amount_cents'=>1200,'status'=>'approved','sender_note'=>null,'review_note'=>null,'bank_transaction_reference'=>null,'receipt_path'=>null]);
         $this->assertDatabaseHas('payment_audits',['id'=>$audit->id,'actor_id'=>$admin->id]);
@@ -73,7 +73,7 @@ class AccountDeletionTest extends TestCase
             'created_at' => now(),
         ]);
 
-        $this->actingAs($user)->delete('/account', ['confirmation' => true])->assertRedirect('/');
+        $this->actingAs($user)->delete('/account', ['confirmation' => true, 'password' => 'password'])->assertRedirect('/');
 
         $this->assertDatabaseMissing('goalkeeper_profile_reports', ['id' => $report->id]);
         $this->assertDatabaseHas('admin_report_audits', [
@@ -120,7 +120,18 @@ class AccountDeletionTest extends TestCase
         $user->forceFill(['email' => User::SUPER_ADMIN_EMAIL])->save();
         $this->actingAs($user->fresh())->get('/dashboard')->assertOk()
             ->assertInertia(fn (\Inertia\Testing\AssertableInertia $page) => $page->where('canDeleteAccount', false));
-        $this->actingAs($user->fresh())->delete('/account', ['confirmation' => true])->assertForbidden();
+        $this->actingAs($user->fresh())->delete('/account', ['confirmation' => true, 'password' => 'password'])->assertForbidden();
+    }
+
+    public function test_deletion_requires_the_current_password(): void
+    {
+        [$user]=$this->goalkeeper();
+        $this->actingAs($user)->delete('/account',['confirmation'=>true])->assertSessionHasErrors('password');
+        $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'wrong-password'])->assertSessionHasErrors('password');
+        $this->assertDatabaseHas('users',['id'=>$user->id]);
+        $this->assertNotNull($user->fresh()->goalkeeperProfile);
+        $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertRedirect('/');
+        $this->assertDatabaseMissing('users',['id'=>$user->id]);
     }
 
     public function test_deletion_requires_confirmation_and_rejects_admins_and_users_without_profiles(): void
@@ -129,9 +140,9 @@ class AccountDeletionTest extends TestCase
         $this->actingAs($user)->delete('/account')->assertSessionHasErrors('confirmation');
         $this->assertDatabaseHas('users',['id'=>$user->id]);
         $admin=User::factory()->create(['is_admin'=>true]);
-        $this->actingAs($admin)->delete('/account',['confirmation'=>true])->assertForbidden();
+        $this->actingAs($admin)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertForbidden();
         $other=User::factory()->create();
-        $this->actingAs($other)->delete('/account',['confirmation'=>true])->assertForbidden();
+        $this->actingAs($other)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertForbidden();
     }
 
     public function test_failure_inside_deletion_transaction_rolls_back_account_and_retention_changes(): void
@@ -140,7 +151,7 @@ class AccountDeletionTest extends TestCase
         $payment=ManualPayment::create(['user_id'=>$user->id,'reference'=>'REF-ROLLBACK','amount_cents'=>900,'currency'=>'EUR','duration_seconds'=>90,'status'=>'pending','bank_snapshot'=>['account'=>'secret'],'sender_note'=>'private']);
         GoalkeeperProfile::deleting(function () { throw new \RuntimeException('simulated delete failure'); });
         try {
-            $this->actingAs($user)->delete('/account',['confirmation'=>true]);
+            $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'password']);
         } finally {
             GoalkeeperProfile::flushEventListeners();
         }
@@ -163,7 +174,7 @@ class AccountDeletionTest extends TestCase
         Storage::shouldReceive('disk')->with('public')->andReturn($photoDisk);
         Storage::shouldReceive('disk')->with('receipts')->andReturn($receiptDisk);
 
-        $this->actingAs($user)->delete('/account',['confirmation'=>true])->assertRedirect('/')->assertSessionHas('status');
+        $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertRedirect('/')->assertSessionHas('status');
 
         $this->assertDatabaseMissing('users',['id'=>$user->id]);
         $this->assertDatabaseMissing('goalkeeper_profiles',['id'=>$profile->id]);
@@ -183,7 +194,7 @@ class AccountDeletionTest extends TestCase
         $disk->shouldReceive('delete')->once()->with($receiptPath)->andReturn(true);
         Storage::shouldReceive('disk')->with('receipts')->twice()->andReturn($disk);
 
-        $this->actingAs($user)->delete('/account',['confirmation'=>true])->assertRedirect('/');
+        $this->actingAs($user)->delete('/account',['confirmation'=>true,'password'=>'password'])->assertRedirect('/');
         $cleanupId=DB::table('account_deletion_file_cleanups')->where('disk','receipts')->where('path',$receiptPath)->value('id');
         $this->assertNotNull($cleanupId);
         $this->assertDatabaseHas('account_deletion_file_cleanups',['id'=>$cleanupId,'attempts'=>1]);

@@ -74,6 +74,8 @@
 .dashboard-settings .account-delete .account-delete-confirm { display: flex; flex-direction: row; align-items: flex-start; gap: 10px; min-height: 44px; margin: 0; color: #394841; font-size: 11px; line-height: 1.5; cursor: pointer; }
 .dashboard-settings .account-delete .account-delete-confirm input { flex: 0 0 19px; width: 19px; height: 19px; margin: 1px 0 0; padding: 0; accent-color: #a63d35; cursor: pointer; }
 .dashboard-settings .account-delete .account-delete-confirm:focus-within { outline: 3px solid #c8f542; outline-offset: 3px; border-radius: 3px; }
+.dashboard-settings .account-delete .account-delete-password { display: grid; gap: 6px; margin-top: 14px; font-size: 12px; font-weight: 700; }
+.dashboard-settings .account-delete .account-delete-password input { min-height: 44px; }
 .dashboard-settings .account-delete .account-delete-button { justify-self: start; min-height: 44px; padding: 0 17px; border: 1px solid #a63d35; background: #a63d35; color: #fff; font-size: 11px; font-weight: 800; }
 .dashboard-settings .account-delete .account-delete-button:hover:not(:disabled) { border-color: #852e28; background: #852e28; }
 .dashboard-settings .account-delete .account-delete-button:disabled { cursor: not-allowed; opacity: .52; }
