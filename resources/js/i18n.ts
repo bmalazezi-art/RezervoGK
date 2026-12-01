@@ -49,6 +49,11 @@ export function t(key: MessageKey, values: Values = {}) {
     );
 }
 
+/** Like t(), but in a chosen language instead of the page's, e.g. for an image the user shares. */
+export function tIn(locale: Locale, key: MessageKey, values: Values = {}) {
+    return interpolate(locale === 'sq' ? key : (catalogs[locale] as Record<string, string>)[key] || key, values);
+}
+
 const sourceKeys = new Set(Object.values(catalogs).flatMap((catalog) => Object.keys(catalog)));
 const translated = Object.values(catalogs).flatMap((catalog) => Object.entries(catalog as Record<string, string>));
 const reverse = new Map(translated.map(([sq, value]) => [value, sq as MessageKey]));

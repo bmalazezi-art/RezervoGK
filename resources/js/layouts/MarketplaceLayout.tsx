@@ -5,7 +5,7 @@ import { Header, Footer } from "../components/marketplace";
 import { navigate, type Page } from "../navigation";
 
 const pages: Record<string, Page> = {
-  Home: "home", Browse: "browse", Profile: "profile",
+  Home: "home", Browse: "browse", Profile: "profile", CityPage: "browse", CityIndex: "browse",
   Login: "login", AdminVerify: "login", ForgotPassword: "forgotPassword", ResetPassword: "forgotPassword",
   AdminUsers: "dashboard", AdminUserDetails: "dashboard", AdminGoalkeepers: "dashboard", AdminGoalkeeperDetails: "dashboard", AdminReportDetails: "dashboard", AdminAnalytics: "dashboard", AdminVerifications: "dashboard", AdminSystem: "dashboard",
   Register: "register", Dashboard: "dashboard", AdminPayments: "dashboard", AdminReports: "dashboard",

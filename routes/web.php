@@ -19,6 +19,7 @@ use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegistrationController;
 use App\Http\Controllers\Auth\SessionController;
 use App\Http\Controllers\AvailabilityController;
+use App\Http\Controllers\CityPageController;
 use App\Http\Controllers\CountryInterestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalkeeperController;
@@ -41,6 +42,10 @@ Route::post('/locale', LocaleController::class)->middleware('throttle:60,1')->na
 Route::get('/', HomeController::class)->name('home');
 Route::get('/browse', [GoalkeeperController::class, 'index'])->name('browse');
 Route::redirect('/keepers', '/browse')->name('keepers.index');
+Route::get('/portiere', [CityPageController::class, 'index'])->name('cities.index');
+Route::get('/portiere/{slug}', [CityPageController::class, 'show'])
+    ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('cities.show');
+Route::get('/sitemap.xml', [CityPageController::class, 'sitemap'])->name('sitemap');
 Route::get('/p/{slug}', [GoalkeeperController::class, 'showBySlug'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('keepers.public');
 Route::get('/keepers/{keeper}', [GoalkeeperController::class, 'show'])

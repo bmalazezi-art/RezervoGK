@@ -456,3 +456,28 @@ footer { background: var(--navy); color: white; padding: 70px max(5vw, 30px) 28p
 .admin-sidebar { margin-top: 76px; }
 .admin-sidebar ~ .page-main { padding-top: 0; }
 @media (max-width: 640px) { .admin-sidebar { margin-top: 68px; } }
+
+/* City pages: /portiere and /portiere/{city} */
+.city-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 24px; }
+.city-hero-actions .btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; }
+.city-keepers h2, .city-links h2 { font-size: 24px; margin-bottom: 20px; }
+.city-empty { text-align: center; padding: 48px 20px; border: 1px dashed var(--line); border-radius: 16px; background: white; }
+.city-empty span { font-size: 44px; }
+.city-empty h3 { font-size: 20px; margin: 10px 0 6px; }
+.city-empty p { color: var(--muted); margin-bottom: 18px; }
+.city-empty .btn { display: inline-flex; text-decoration: none; }
+.city-more { margin-top: 20px; text-align: center; }
+.city-links { padding-top: 10px; padding-bottom: 50px; }
+.city-chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.city-chips a { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 999px; background: white; color: var(--ink); font-weight: 700; font-size: 14px; text-decoration: none; }
+.city-chips a:hover { border-color: var(--navy); }
+.city-chips b { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 99px; background: var(--lime, #baff29); color: var(--ink); font-size: 12px; display: inline-grid; place-items: center; }
+.city-country h3 { font-size: 15px; color: var(--muted); margin: 6px 0 10px; }
+
+/* Story card for Instagram / TikTok in the dashboard */
+.story-card { margin-top: 12px; }
+.story-card > .btn { width: 100%; }
+.story-card-preview { display: grid; gap: 12px; justify-items: center; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--cream); }
+.story-card-canvas { width: min(260px, 100%); }.story-card-canvas canvas { display: block; width: 100%; height: auto; border-radius: 14px; box-shadow: 0 12px 30px rgb(0 0 0 / 18%); }
+.story-card-languages { display: inline-flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: white; }.story-card-languages button { border: 0; border-radius: 999px; padding: 7px 14px; background: transparent; color: var(--ink); font-size: 13px; font-weight: 700; cursor: pointer; }.story-card-languages button.is-active { background: var(--navy); color: white; }.story-card-languages button:disabled { cursor: wait; }.story-card-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
+.story-card-preview p { color: var(--muted); font-size: 12px; text-align: center; margin: 0; }
