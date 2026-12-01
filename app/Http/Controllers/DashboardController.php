@@ -90,6 +90,15 @@ class DashboardController extends Controller
                     'experience_years' => $data['experience_years'] ?? $profile->experience_years,
                     'languages' => $data['languages'] ?? $profile->languages,
                 ]);
+                // Optional details: only touched when the form sends them, so older forms keep them as they are.
+                foreach (['level', 'current_club', 'preferred_foot', 'height_cm'] as $field) {
+                    if (array_key_exists($field, $data)) {
+                        $profile->{$field} = $data[$field];
+                    }
+                }
+                if (array_key_exists('play_types', $data)) {
+                    $profile->play_types = array_values($data['play_types'] ?? []) ?: null;
+                }
                 if ($path || $removePhoto) {
                     $profile->photo_path = $path;
                     $profile->photo_url = $path ? Storage::disk('public')->url($path) : '/keeper-placeholder.svg';

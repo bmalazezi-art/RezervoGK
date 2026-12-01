@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests;
 
+use App\Models\GoalkeeperProfile;
 use App\Support\ProfilePhoto;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Validator;
 
 class UpdateGoalkeeperRequest extends FormRequest
@@ -36,6 +38,12 @@ class UpdateGoalkeeperRequest extends FormRequest
             'whatsapp' => ['required', 'string', 'regex:/^\+[1-9][0-9]{7,14}$/'],
             'photo' => ProfilePhoto::rules(),
             'remove_photo' => ['sometimes', 'boolean'],
+            'level' => ['sometimes', 'nullable', Rule::in(GoalkeeperProfile::LEVELS)],
+            'play_types' => ['sometimes', 'nullable', 'array', 'max:'.count(GoalkeeperProfile::PLAY_TYPES)],
+            'play_types.*' => ['required', 'distinct', Rule::in(GoalkeeperProfile::PLAY_TYPES)],
+            'current_club' => ['sometimes', 'nullable', 'string', 'max:80'],
+            'preferred_foot' => ['sometimes', 'nullable', Rule::in(GoalkeeperProfile::FEET)],
+            'height_cm' => ['sometimes', 'nullable', 'integer', 'min:140', 'max:220'],
             'photo_path' => ['prohibited'], 'photo_url' => ['prohibited'],
         ];
     }

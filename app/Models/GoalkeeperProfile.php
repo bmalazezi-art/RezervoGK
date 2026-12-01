@@ -18,10 +18,18 @@ class GoalkeeperProfile extends Model
     /** Besides the primary city: at most five cities per profile. */
     public const MAX_ADDITIONAL_CITIES = 4;
 
+    /** Optional details from the dashboard; stored as codes, labelled on the page. */
+    public const LEVELS = ['professional', 'semi_pro', 'amateur', 'recreational'];
+
+    public const PLAY_TYPES = ['futsal', 'veterans', 'sunday_league', 'tournaments'];
+
+    public const FEET = ['right', 'left', 'both'];
+
     protected $fillable = [
         'city_id', 'slug', 'name', 'bio', 'photo_url', 'price_cents', 'currency',
         'experience_years', 'languages', 'rating', 'review_count', 'matches_played',
         'availability_label', 'is_verified', 'is_featured',
+        'level', 'play_types', 'current_club', 'preferred_foot', 'height_cm',
     ];
 
     protected function casts(): array
@@ -32,6 +40,7 @@ class GoalkeeperProfile extends Model
             'user_id' => 'integer', 'price_cents' => 'integer', 'experience_years' => 'integer',
             'languages' => 'array', 'rating' => 'float', 'review_count' => 'integer',
             'matches_played' => 'integer', 'is_verified' => 'boolean', 'is_featured' => 'boolean',
+            'play_types' => 'array', 'height_cm' => 'integer',
         ];
     }
 

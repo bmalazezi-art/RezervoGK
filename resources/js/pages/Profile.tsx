@@ -1,4 +1,5 @@
 import { t, useLocale } from "../i18n";
+import { keeperDetailRows } from "../lib/keeperDetails";
 import { keeperAvailability, keeperCityNames, keeperLocation } from "../lib/keeperLabels";
 import { formatKeeperPrice } from "../lib/pricing";
 import { WeeklySchedule } from "../components/WeeklyHours";
@@ -96,7 +97,7 @@ export default function Profile({ keeper, calendar, selectedDate, today, maxDate
           <span className="profile-share-status" role="status" aria-live="polite">{shareStatus}</span>
         </div>
         <div className="profile-about"><h3>{t("Rreth meje")}</h3><p>{keeper.bio}</p></div>
-        <div className="format-row">{(keeper.cities?.length ?? 0) > 1 && <div><span>{t("QYTETET")}</span><strong>{keeperCityNames(keeper).join(" · ")}</strong></div>}<div><span>{t("FORMATET")}</span><strong>{keeper.formats.join(" · ")}</strong></div><div><span>{t("GJUHËT")}</span><strong>{keeper.languages.join(" · ")}</strong></div></div>
+        <div className="format-row">{(keeper.cities?.length ?? 0) > 1 && <div><span>{t("QYTETET")}</span><strong>{keeperCityNames(keeper).join(" · ")}</strong></div>}<div><span>{t("FORMATET")}</span><strong>{keeper.formats.join(" · ")}</strong></div><div><span>{t("GJUHËT")}</span><strong>{keeper.languages.join(" · ")}</strong></div>{keeperDetailRows(keeper, t).map(([heading, value]) => <div key={heading}><span>{heading}</span><strong>{value}</strong></div>)}</div>
       </div>
       <aside className="booking-card contact-card"><span>{t("Çmimi për ndeshje")}</span><strong>{formatKeeperPrice(keeper)} <small>{t("/ ndeshje")}</small></strong><hr /><h3>{t("Kontakto direkt")}</h3><p className="contact-intro">{t("Pyete për datën, orën dhe lokacionin. Nuk të duhet llogari.")}</p><ContactActions keeper={keeper} /><p>{t("Pa tarifa · Merruni vesh drejtpërdrejt për pagesën")}</p><div className="cash-note"><Icon name="shield" /><span><strong>{t("Kontakt i drejtpërdrejtë")}</strong><small>{t("Portieri do të konfirmojë disponueshmërinë me mesazh ose telefon.")}</small></span></div></aside>
     </section>

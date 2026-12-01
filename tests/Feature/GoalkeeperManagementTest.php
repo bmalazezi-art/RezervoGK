@@ -63,6 +63,32 @@ class GoalkeeperManagementTest extends TestCase
             ->where('keeper.whatsapp', '355681234567'));
     }
 
+    public function test_owner_can_add_optional_keeper_details_and_clear_them_again(): void
+    {
+        $details = ['level' => 'semi_pro', 'play_types' => ['futsal', 'veterans'], 'current_club' => ' KF Drita ', 'preferred_foot' => 'left', 'height_cm' => '188'];
+        $this->actingAs($this->owner)->patch('/keepers/'.$this->profile->id, $this->data($details))->assertRedirect('/dashboard');
+        $profile = $this->profile->fresh();
+        $this->assertSame(['semi_pro', ['futsal', 'veterans'], 'KF Drita', 'left', 188], [$profile->level, $profile->play_types, $profile->current_club, $profile->preferred_foot, $profile->height_cm]);
+        $this->get('/keepers/'.$profile->id)->assertInertia(fn (Assert $page) => $page
+            ->where('keeper.level', 'semi_pro')->where('keeper.playTypes', ['futsal', 'veterans'])
+            ->where('keeper.currentClub', 'KF Drita')->where('keeper.preferredFoot', 'left')->where('keeper.heightCm', 188));
+
+        // Saving without the fields (an older form) keeps them; sending them empty clears them.
+        $this->actingAs($this->owner)->patch('/keepers/'.$this->profile->id, $this->data())->assertRedirect('/dashboard');
+        $this->assertSame('semi_pro', $this->profile->fresh()->level);
+        $this->actingAs($this->owner)->patch('/keepers/'.$this->profile->id, $this->data(['level' => '', 'play_types' => '', 'current_club' => '', 'preferred_foot' => '', 'height_cm' => '']))->assertRedirect('/dashboard');
+        $profile = $this->profile->fresh();
+        $this->assertSame([null, null, null, null, null], [$profile->level, $profile->play_types, $profile->current_club, $profile->preferred_foot, $profile->height_cm]);
+    }
+
+    public function test_optional_keeper_details_are_validated(): void
+    {
+        $this->actingAs($this->owner)->patch('/keepers/'.$this->profile->id, $this->data([
+            'level' => 'legend', 'play_types' => ['futsal', 'beach'], 'current_club' => str_repeat('a', 81), 'preferred_foot' => 'hand', 'height_cm' => 260,
+        ]))->assertSessionHasErrors(['level', 'play_types.1', 'current_club', 'preferred_foot', 'height_cm']);
+        $this->assertNull($this->profile->fresh()->level);
+    }
+
     public function test_owner_can_select_nine_a_side_format(): void
     {
         $this->actingAs($this->owner)->patch('/keepers/'.$this->profile->id, $this->data(['formats' => ['7v7']]))

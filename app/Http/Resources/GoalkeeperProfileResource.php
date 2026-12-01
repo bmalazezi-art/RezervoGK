@@ -61,6 +61,11 @@ class GoalkeeperProfileResource extends JsonResource
             'bio' => $this->bio,
             'languages' => $this->languages,
             'experienceYears' => $this->experience_years,
+            'level' => $this->level,
+            'playTypes' => $this->play_types ?? [],
+            'currentClub' => $this->current_club,
+            'preferredFoot' => $this->preferred_foot,
+            'heightCm' => $this->height_cm,
         ];
     }
 }

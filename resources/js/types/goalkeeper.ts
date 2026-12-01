@@ -35,9 +35,18 @@ export interface PublicKeeper extends Keeper {
   bio: string;
   languages: string[];
   experienceYears: number;
+  level?: KeeperLevel | null;
+  playTypes?: KeeperPlayType[];
+  currentClub?: string | null;
+  preferredFoot?: KeeperFoot | null;
+  heightCm?: number | null;
   weeklyHours: WeeklyHour[];
   availabilityDates: string[];
 }
+
+export type KeeperLevel = "professional" | "semi_pro" | "amateur" | "recreational";
+export type KeeperPlayType = "futsal" | "veterans" | "sunday_league" | "tournaments";
+export type KeeperFoot = "right" | "left" | "both";
 
 export interface KeeperCity { id: number; name: string }
 export interface CityOption { id: number; name: string; country_id: number; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency }
