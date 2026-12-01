@@ -99,6 +99,10 @@
 .profile-savebar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; padding: 13px 15px; border: 1px solid var(--line); border-radius: 11px; background: #fbfcfa; }
 .profile-savebar > span { color: #365b12; font-size: 11px; font-weight: 700; }
 .profile-savebar.is-dirty > span { color: #795a0b; }
+/* With unsaved changes the bar floats at the bottom of the screen, so "Save" is reachable from any field.
+ * Fixed rather than sticky: .app clips overflow, which stops sticky from working. */
+.profile-savebar.is-dirty { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 30; width: min(760px, calc(100% - 28px)); margin: 0; transform: translateX(-50%); border-color: #e6cf7a; background: #fffbea; box-shadow: 0 14px 34px rgb(7 26 24 / 18%); }
+.profile-editor:has(.profile-savebar.is-dirty) { padding-bottom: 96px; }
 .profile-savebar button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 8px; background: #c8f542; color: #071a18; font-size: 11px; font-weight: 800; cursor: pointer; }
 .profile-savebar button:disabled { cursor: default; opacity: .58; }
 .availability-workspace { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr); gap: 16px; align-items: start; }
