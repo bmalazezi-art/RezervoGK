@@ -1,7 +1,7 @@
 import { t, useLocale } from "../i18n";
 import type { CityOption, CountryOption } from "../types/goalkeeper";
 
-const REGIONS: [NonNullable<CountryOption["region"]>, string][] = [["balkans", "Ballkan"], ["europe", "Evropë"], ["america", "Amerikë"]];
+const REGIONS: [NonNullable<CountryOption["region"]>, string][] = [["balkans", "Ballkan"], ["europe", "Evropë"], ["america", "Amerikë"], ["oceania", "Australi"]];
 
 /** Country <option>s grouped as Balkans / Europe / America, in the order the server sends them. */
 export function CountryOptions({ countries }: { countries: CountryOption[] }) {

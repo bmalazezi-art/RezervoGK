@@ -30,7 +30,7 @@ class CityPageController extends Controller
                 'cities' => $cities->map(fn (City $city) => $this->cityData($city) + ['keepers' => $counts[$city->id] ?? 0])->values()->all(),
             ])->values()->all();
         $title = __('Portierë sipas qytetit').' | Gjej portier';
-        $description = __('Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Holandë dhe SHBA. Kontakto direkt në WhatsApp, falas.');
+        $description = __('Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Kontakto direkt në WhatsApp, falas.');
 
         return Inertia::render('CityIndex', ['countries' => $countries, 'shareTitle' => $title, 'shareDescription' => $description])
             ->withViewData(['shareTitle' => $title, 'shareDescription' => $description]);

@@ -8,7 +8,7 @@ use App\Models\GoalkeeperProfile;
 
 class GoalkeeperPricing
 {
-    public const CURRENCIES = ['EUR', 'ALL', 'MKD', 'USD'];
+    public const CURRENCIES = ['EUR', 'ALL', 'MKD', 'USD', 'AUD', 'CAD'];
 
     private const FEATURED_CITIES = [
         'XK' => ['Prishtinë', 'Prizren', 'Pejë', 'Ferizaj', 'Gjilan', 'Gjakovë', 'Mitrovicë', 'Vushtrri', 'Suharekë', 'Rahovec', 'Podujevë', 'Lipjan',
@@ -18,23 +18,28 @@ class GoalkeeperPricing
         'ME' => ['Podgoricë', 'Ulqin', 'Tivar', 'Tuz', 'Plavë', 'Budva'],
         'NL' => ['Amsterdam', 'Rotterdam', 'Bussum'],
         'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville', 'Atlanta', 'San Diego'],
+        'AU' => ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide'],
+        'CA' => ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Ottawa'],
+        'DE' => ['Berlin', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Dortmund', 'Düsseldorf'],
+        'AT' => ['Wien', 'Graz', 'Linz', 'Salzburg', 'Innsbruck'],
     ];
 
     /** The Balkan countries first, then the newer ones further down the list. */
     public const COUNTRY_ORDER = "CASE code WHEN 'XK' THEN 1 WHEN 'AL' THEN 2 WHEN 'MK' THEN 3 WHEN 'ME' THEN 4 ELSE 5 END";
 
-    /** Groups the country list: the Balkans, the rest of Europe, and America. */
+    /** Groups the country list: the Balkans, the rest of Europe, America and Australia. */
     public static function region(?string $country): string
     {
         return match ($country) {
-            'XK', 'AL', 'MK', 'ME' => 'balkans', 'US' => 'america', default => 'europe',
+            'XK', 'AL', 'MK', 'ME' => 'balkans', 'US', 'CA' => 'america', 'AU' => 'oceania', default => 'europe',
         };
     }
 
     public static function allowed(?string $country): array
     {
         return match ($country) {
-            'XK' => ['EUR'], 'AL' => ['ALL', 'EUR'], 'MK' => ['MKD', 'EUR'], 'ME' => ['EUR'], 'NL' => ['EUR'], 'US' => ['USD'], default => [],
+            'XK' => ['EUR'], 'AL' => ['ALL', 'EUR'], 'MK' => ['MKD', 'EUR'], 'ME' => ['EUR'], 'NL' => ['EUR'], 'US' => ['USD'], 'AU' => ['AUD'],
+            'CA' => ['CAD'], 'DE' => ['EUR'], 'AT' => ['EUR'], default => [],
         };
     }
 
@@ -84,7 +89,12 @@ class GoalkeeperPricing
 
     public static function filterDefault(string $currency): int
     {
-        return in_array($currency, ['EUR', 'USD'], true) ? 15 : 10000;
+        return match ($currency) {
+            'EUR', 'USD' => 15,
+            'CAD' => 20,
+            'AUD' => 25, // about the same as 15 € / $15
+            default => 10000,
+        };
     }
 
     /**

@@ -34,7 +34,7 @@ class GoalkeeperDatabaseTest extends TestCase
     public function test_demo_seeding_is_repeatable_and_relationships_are_preserved(): void
     {
         $this->seed(GoalkeeperDemoSeeder::class);
-        $this->assertDatabaseCount('countries', 6);
+        $this->assertDatabaseCount('countries', 10);
         $curatedCityCount = collect(MarketplaceCitySeeder::locations())->sum(fn (array $cities) => count($cities));
         $this->assertDatabaseCount('cities', $curatedCityCount);
         $this->assertDatabaseCount('match_formats', 4);

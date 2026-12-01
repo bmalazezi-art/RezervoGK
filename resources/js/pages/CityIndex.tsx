@@ -1,9 +1,9 @@
 import { Head, Link } from "@inertiajs/react";
 import { t, useLocale } from "../i18n";
 
-type CityGroup = { country: string; region: "balkans" | "europe" | "america"; cities: { id: number; name: string; slug: string; keepers: number }[] };
+type CityGroup = { country: string; region: "balkans" | "europe" | "america" | "oceania"; cities: { id: number; name: string; slug: string; keepers: number }[] };
 
-const REGIONS: [CityGroup["region"], string][] = [["balkans", "Ballkan"], ["europe", "Evropë"], ["america", "Amerikë"]];
+const REGIONS: [CityGroup["region"], string][] = [["balkans", "Ballkan"], ["europe", "Evropë"], ["america", "Amerikë"], ["oceania", "Australi"]];
 
 /** Every open city, grouped by region and country, each linking to its own page. */
 export default function CityIndex({ countries, shareTitle, shareDescription }: { countries: CityGroup[]; shareTitle: string; shareDescription: string }) {

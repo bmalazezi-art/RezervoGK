@@ -168,6 +168,14 @@ class GoalkeeperCurrencyTest extends TestCase
         $this->getJson('/browse?verified=yes')->assertJsonValidationErrors('verified');
     }
 
+    public function test_australia_uses_aud_and_shows_on_its_own_country_filter(): void
+    {
+        $sydney = $this->keeper('AU', 'AUD', 3000);
+        $this->get('/browse?country_id='.$sydney->city->country_id)->assertInertia(fn (Assert $page) => $page
+            ->where('filters.currency', 'AUD')->where('filters.max_price', 30)->has('keepers', 1)->where('keepers.0.id', $sydney->id));
+        $this->getJson('/browse?country_id='.$sydney->city->country_id.'&currency=EUR')->assertJsonValidationErrors('currency');
+    }
+
     public function test_region_defaults_local_currency_and_eur_remains_an_option(): void
     {
         $local = $this->keeper('AL', 'ALL', 100000);

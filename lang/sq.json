@@ -424,7 +424,6 @@
   "Çfarë tregon orari javor?": "Çfarë tregon orari javor?",
   "Orari javor është orientues, jo konfirmim për një datë ose rezervim. Kur ora e përfundimit është më e hershme se ora e fillimit, orari përfundon ditën tjetër. Kërkimi sipas datës përdor vetëm datat e lira të publikuara veçmas nga portieri.": "Orari javor është orientues, jo konfirmim për një datë ose rezervim. Kur ora e përfundimit është më e hershme se ora e fillimit, orari përfundon ditën tjetër. Kërkimi sipas datës përdor vetëm datat e lira të publikuara veçmas nga portieri.",
   "Në cilën monedhë shfaqet çmimi?": "Në cilën monedhë shfaqet çmimi?",
-  "Profilet në Kosovë, Mal të Zi dhe Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profilet në Kosovë, Mal të Zi dhe Holandë përdorin EUR, ndërsa në SHBA USD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.",
   "Filtri i çmimit zbatohet vetëm brenda monedhës së zgjedhur. Platforma nuk konverton dhe nuk krahason çmime ndërmjet monedhave. Konfirmoni shumën dhe monedhën drejtpërdrejt me portierin. Qasja publike e portierit mbetet €7 EUR për 30 ditë.": "Filtri i çmimit zbatohet vetëm brenda monedhës së zgjedhur. Platforma nuk konverton dhe nuk krahason çmime ndërmjet monedhave. Konfirmoni shumën dhe monedhën drejtpërdrejt me portierin. Qasja publike e portierit mbetet €7 EUR për 30 ditë.",
   "A verifikohen profilet dhe vlerësimet?": "A verifikohen profilet dhe vlerësimet?",
   "Platforma nuk verifikon identitetin, numrin e telefonit ose përvojën e portierit. Nuk ofrohet sistem vlerësimesh. Informacioni i profilit plotësohet nga vetë portieri.": "Platforma nuk verifikon identitetin, numrin e telefonit ose përvojën e portierit. Nuk ofrohet sistem vlerësimesh. Informacioni i profilit plotësohet nga vetë portieri.",
@@ -1569,7 +1568,6 @@
   "Shteti yt nuk është këtu ende?": "Shteti yt nuk është këtu ende?",
   "Sipas qytetit": "Sipas qytetit",
   "Ta fshish këtë kërkesë? Nëse ka kontakt, fshihet edhe ai. Kjo nuk kthehet mbrapsht.": "Ta fshish këtë kërkesë? Nëse ka kontakt, fshihet edhe ai. Kjo nuk kthehet mbrapsht.",
-  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Holandë dhe SHBA. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.",
   "p.sh. Zvicër": "p.sh. Zvicër",
   "p.sh. Zürich": "p.sh. Zürich",
   "⚽ Organizator, kërkoj portier": "⚽ Organizator, kërkoj portier",
@@ -1611,7 +1609,6 @@
   "Gjatësia (cm)": "Gjatësia (cm)",
   "Luan edhe në": "Luan edhe në",
   "Portierë sipas qytetit": "Portierë sipas qytetit",
-  "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Holandë dhe SHBA. Kontakto direkt në WhatsApp, falas.": "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Holandë dhe SHBA. Kontakto direkt në WhatsApp, falas.",
   "Portierë në :city": "Portierë në :city",
   ":count portierë në :city. Gjej portier për ndeshjen tënde dhe kontakto direkt në WhatsApp, falas.": ":count portierë në :city. Gjej portier për ndeshjen tënde dhe kontakto direkt në WhatsApp, falas.",
   "Gjej portier për ndeshjen tënde në :city. Kontakto direkt në WhatsApp, falas. Je portier? Krijo profilin falas.": "Gjej portier për ndeshjen tënde në :city. Kontakto direkt në WhatsApp, falas. Je portier? Krijo profilin falas.",
@@ -1639,5 +1636,12 @@
   "Gjuha e kartës": "Gjuha e kartës",
   "Fjalëkalimi nuk është i saktë.": "Fjalëkalimi nuk është i saktë.",
   "Shkruaj fjalëkalimin për ta konfirmuar fshirjen.": "Shkruaj fjalëkalimin për ta konfirmuar fshirjen.",
-  "Shkruaj fjalëkalimin për ta konfirmuar": "Shkruaj fjalëkalimin për ta konfirmuar"
+  "Shkruaj fjalëkalimin për ta konfirmuar": "Shkruaj fjalëkalimin për ta konfirmuar",
+  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.",
+  "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Kontakto direkt në WhatsApp, falas.": "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Kontakto direkt në WhatsApp, falas.",
+  "Profilet në Kosovë, Mal të Zi, Gjermani, Austri dhe Holandë përdorin EUR, në SHBA USD, në Kanada CAD dhe në Australi AUD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profilet në Kosovë, Mal të Zi, Gjermani, Austri dhe Holandë përdorin EUR, në SHBA USD, në Kanada CAD dhe në Australi AUD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.",
+  "Australi": "Australi",
+  "Kanada": "Kanada",
+  "Gjermani": "Gjermani",
+  "Austri": "Austri"
 }

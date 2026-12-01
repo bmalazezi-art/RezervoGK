@@ -33,7 +33,7 @@ trait ProfileFields
         $this->merge($normalized);
     }
 
-    private const DIAL_CODES = ['XK' => '383', 'AL' => '355', 'MK' => '389', 'ME' => '382', 'NL' => '31', 'US' => '1'];
+    private const DIAL_CODES = ['XK' => '383', 'AL' => '355', 'MK' => '389', 'ME' => '382', 'NL' => '31', 'US' => '1', 'AU' => '61', 'CA' => '1', 'DE' => '49', 'AT' => '43'];
 
     /**
      * People type their number the way they say it ("044 123 456", "00383 44…", "38344…"), and the plain "+383…"

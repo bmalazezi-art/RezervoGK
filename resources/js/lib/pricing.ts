@@ -1,7 +1,7 @@
 import { getLocale, localeTag } from "../i18n";
-export type PriceCurrency = "EUR" | "ALL" | "MKD" | "USD";
-export const priceCurrencies: PriceCurrency[] = ["EUR", "ALL", "MKD", "USD"];
-export const defaultPriceLimit = (currency: PriceCurrency) => currency === "EUR" || currency === "USD" ? 15 : 10000;
+export type PriceCurrency = "EUR" | "ALL" | "MKD" | "USD" | "AUD" | "CAD";
+export const priceCurrencies: PriceCurrency[] = ["EUR", "ALL", "MKD", "USD", "AUD", "CAD"];
+export const defaultPriceLimit = (currency: PriceCurrency) => currency === "EUR" || currency === "USD" ? 15 : currency === "CAD" ? 20 : currency === "AUD" ? 25 : 10000;
 // Used only when the browser lacks Intl data for the language.
 const manualFormats = { sq: { group: "\u00a0", minGroup: 5 }, mk: { group: ".", minGroup: 4 } };
 export function formatPrice(amount: string, currency: PriceCurrency): string {

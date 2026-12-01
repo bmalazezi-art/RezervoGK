@@ -110,6 +110,10 @@ class GoalkeeperAuthenticationTest extends TestCase
     {
         $tirana = City::where('name', 'Tiranë')->firstOrFail();
         $skopje = City::where('name', 'Shkup')->firstOrFail();
+        $sydney = City::where('name', 'Sydney')->firstOrFail();
+        $vienna = City::where('name', 'Wien')->firstOrFail();
+        $berlin = City::where('name', 'Berlin')->firstOrFail();
+        $toronto = City::where('name', 'Toronto')->firstOrFail();
         $amsterdam = City::where('name', 'Amsterdam')->firstOrFail();
         $ulcinj = City::where('name', 'Ulqin')->firstOrFail();
         $newYork = City::where('name', 'New York')->firstOrFail();
@@ -119,6 +123,10 @@ class GoalkeeperAuthenticationTest extends TestCase
             ['38344123456', [], '+38344123456'],
             ['069 123 4567', ['country_id' => $tirana->country_id, 'city_id' => $tirana->id, 'currency' => 'ALL', 'price' => '1500'], '+355691234567'],
             ['070-123-456', ['country_id' => $skopje->country_id, 'city_id' => $skopje->id, 'currency' => 'MKD', 'price' => '600'], '+38970123456'],
+            ['0412 345 678', ['country_id' => $sydney->country_id, 'city_id' => $sydney->id, 'currency' => 'AUD', 'price' => '30'], '+61412345678'],
+            ['0664 123 4567', ['country_id' => $vienna->country_id, 'city_id' => $vienna->id, 'currency' => 'EUR', 'price' => '15'], '+436641234567'],
+            ['0151 2345 6789', ['country_id' => $berlin->country_id, 'city_id' => $berlin->id, 'currency' => 'EUR', 'price' => '15'], '+4915123456789'],
+            ['416 555 0123', ['country_id' => $toronto->country_id, 'city_id' => $toronto->id, 'currency' => 'CAD', 'price' => '25'], '+14165550123'],
             ['067 123 456', ['country_id' => $ulcinj->country_id, 'city_id' => $ulcinj->id, 'currency' => 'EUR', 'price' => '10'], '+38267123456'],
             ['06 1234 5678', ['country_id' => $amsterdam->country_id, 'city_id' => $amsterdam->id, 'currency' => 'EUR', 'price' => '15'], '+31612345678'],
             ['(212) 555-0123', ['country_id' => $newYork->country_id, 'city_id' => $newYork->id, 'currency' => 'USD', 'price' => '20'], '+12125550123'],
