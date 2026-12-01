@@ -41,6 +41,37 @@ class LocaleTest extends TestCase
         $this->withCookie(SetLocale::COOKIE, 'mk')->get('/')->assertSee('<html lang="mk">', false)->assertInertia(fn (Assert $page) => $page->where('locale', 'mk'));
     }
 
+    /** @return array<string, array{0: string|null, 1: string}> */
+    public static function browserLanguages(): array
+    {
+        return [
+            'Albanian phone' => ['sq-AL,sq;q=0.9,en;q=0.8', 'sq'],
+            'Kosovo phone' => ['sq-XK', 'sq'],
+            'Macedonian phone' => ['mk-MK,mk;q=0.9', 'mk'],
+            'US phone' => ['en-US,en;q=0.9', 'en'],
+            'Dutch phone' => ['nl-NL,nl;q=0.9', 'en'],
+            'German first, Albanian second' => ['de-DE,de;q=0.9,sq;q=0.8', 'sq'],
+            'search engine without a language' => [null, 'sq'],
+        ];
+    }
+
+    #[DataProvider('browserLanguages')]
+    public function test_first_visit_follows_the_browser_language(?string $header, string $expected): void
+    {
+        $this->flushHeaders();
+        $request = $header === null ? $this->withServerVariables(['HTTP_ACCEPT_LANGUAGE' => '']) : $this->withHeader('Accept-Language', $header);
+        $request->get('/')->assertHeader('Vary')->assertSee('<html lang="'.$expected.'">', false)
+            ->assertInertia(fn (Assert $page) => $page->where('locale', $expected));
+    }
+
+    public function test_a_chosen_language_beats_the_browser_language(): void
+    {
+        $this->withHeader('Accept-Language', 'en-US')->withCookie(SetLocale::COOKIE, 'sq')->get('/')
+            ->assertInertia(fn (Assert $page) => $page->where('locale', 'sq'));
+        $this->withHeader('Accept-Language', 'sq-AL')->withCookie(SetLocale::COOKIE, 'en')->get('/')
+            ->assertInertia(fn (Assert $page) => $page->where('locale', 'en'));
+    }
+
     public function test_macedonian_can_be_chosen_and_translates_server_messages_and_validation(): void
     {
         $this->postJson('/locale', ['locale' => 'mk'])->assertOk()->assertExactJson(['locale' => 'mk'])->assertCookie(SetLocale::COOKIE, 'mk');

@@ -19,9 +19,9 @@ class SetLocale
         if (Locales::supports($linkLocale)) {
             $locale = $linkLocale;
         }
-        app()->setLocale(Locales::resolve($locale));
+        app()->setLocale(Locales::supports($locale) ? $locale : Locales::fromBrowser($request->getLanguages()));
         $response = $next($request);
-        $response->setVary('Cookie', false);
+        $response->setVary(['Cookie', 'Accept-Language'], false);
         if (Locales::supports($linkLocale)) {
             $response->headers->setCookie(cookie(self::COOKIE, $linkLocale, 525600, '/', null, $request->isSecure(), true, false, 'lax'));
         }

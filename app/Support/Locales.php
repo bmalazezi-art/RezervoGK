@@ -23,6 +23,28 @@ final class Locales
         return self::supports($locale) ? $locale : self::DEFAULT;
     }
 
+    /**
+     * First visit, no language chosen yet: follow the phone or browser. Albanian and Macedonian
+     * keep their language, everyone else (diaspora, US, Netherlands…) gets English. With no
+     * header at all (search engines, link previews) the site stays Albanian.
+     *
+     * @param  list<string>  $preferred  Browser languages in order of preference, e.g. ['en_US', 'sq'].
+     */
+    public static function fromBrowser(array $preferred): string
+    {
+        if ($preferred === []) {
+            return self::DEFAULT;
+        }
+        foreach ($preferred as $language) {
+            $primary = strtolower(strtok(str_replace('-', '_', $language), '_'));
+            if (self::supports($primary)) {
+                return $primary;
+            }
+        }
+
+        return 'en';
+    }
+
     /** English uses d/m/Y; Albanian and Macedonian write dates with dots. */
     public static function dateFormat(?string $locale = null, bool $withTime = false): string
     {
