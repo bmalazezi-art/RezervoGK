@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Support\Locales;
+use App\Support\SharePreview;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -16,6 +17,14 @@ class SetLocale
         $locale = $request->cookie(self::COOKIE);
         // Recovery links carry a whitelisted language, never a user-supplied origin.
         $linkLocale = $request->isMethod('GET') && $request->routeIs('password.reset') ? $request->query('locale') : null;
+        // Shared links can choose the language too (?lang=en). German only has a link card, so the page opens in English.
+        $shareLanguage = SharePreview::language($request);
+        if (! Locales::supports($linkLocale) && $shareLanguage !== null) {
+            $linkLocale = Locales::supports($shareLanguage) ? $shareLanguage : null;
+            if ($shareLanguage === 'de' && ! Locales::supports($locale)) {
+                $locale = 'en';
+            }
+        }
         if (Locales::supports($linkLocale)) {
             $locale = $linkLocale;
         }
