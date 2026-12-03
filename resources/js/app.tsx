@@ -1,5 +1,6 @@
 import "../css/app.css";
 import "../css/header.css";
+import "../css/mobile.css";
 import { createInertiaApp, router } from "@inertiajs/react";
 import { createRoot } from "react-dom/client";
 import { StrictMode, type ComponentType, type ReactNode } from "react";

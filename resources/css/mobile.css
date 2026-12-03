@@ -1,0 +1,120 @@
+/* Phone layout fixes. Most visitors come from a phone, so these rules win over the older per-page ones. */
+/* Phone menu: a full-height panel with the secondary links the footer has. */
+.header .nav-links .mobile-more { display: none; }
+
+@media (max-width: 900px) {
+  /* .header has a backdrop-filter, so fixed children are placed relative to it: size the panel from the viewport. */
+  .header .nav-links.open {
+    height: calc(100dvh - 76px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+    z-index: 60;
+  }
+
+  .header .nav-links .mobile-more {
+    display: flex;
+    flex-direction: column;
+    margin-top: 22px;
+    padding-top: 14px;
+    border-top: 1px solid #1e3531;
+  }
+
+  .header .nav-links .mobile-more > button,
+  .header .nav-links .mobile-more > a {
+    border: 0;
+    background: none;
+    color: #bdc8c5;
+    text-align: left;
+    text-decoration: none;
+    padding: 12px 0;
+    min-height: 44px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .header .nav-links .mobile-more > button:hover,
+  .header .nav-links .mobile-more > a:hover { color: white; }
+
+  .header .nav-links .mobile-social { display: flex; gap: 10px; margin-top: 16px; }
+  .header .nav-links .mobile-social a { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1px solid #1c3430; color: #c1cbc8; }
+}
+
+@media (max-width: 640px) {
+  .header .nav-links.open { height: calc(100dvh - 68px); }
+}
+
+/* Profile week strip: seven days never fit "Unavailable" on a phone. Show a coloured dot instead
+   (the button's aria-label still says the status) and let the strip use the full width, also on small phones. */
+@media (max-width: 640px) {
+  .week { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+  .week button { min-height: 66px; padding: 8px 0; gap: 5px; }
+  .week button > small:not(.week-city) { font-size: 0; line-height: 0; width: 8px; height: 8px; border-radius: 50%; background: #cfd8d1; flex: none; }
+  .week button.selected > small:not(.week-city) { background: var(--green); box-shadow: 0 0 8px rgba(186,255,41,.7); }
+  .week span { font-size: 10px; letter-spacing: .02em; }
+  .week strong { font-size: 15px; }
+}
+
+/* Footer: ten flags instead of a three-country list. */
+.footer-top .footer-flags { font-size: 15px; letter-spacing: 2px; line-height: 1.6; max-width: 190px; }
+
+/* "Your country isn't here yet?": globe above the text on phones, so the text gets the full width. */
+@media (max-width: 640px) {
+  .country-interest-intro { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .country-interest-globe { width: 52px; height: 52px; border-radius: 15px; font-size: 28px; }
+  .country-interest-intro h2 { font-size: 24px; line-height: 1.15; }
+  .country-interest-intro p { font-size: 15px; }
+  .country-interest-intro .btn { width: 100%; min-height: 50px; }
+}
+
+/* Search page: tighter headline, and the result count on its own line above the two buttons. */
+@media (max-width: 640px) {
+  .browse-hero h1 { line-height: 1.06; }
+  .results-head { flex-wrap: wrap; gap: 10px; }
+  .results-head > div:first-child { flex: 1 1 100%; flex-direction: row; align-items: baseline; gap: 8px; }
+  .results-head > div:first-child strong { font-size: 20px; }
+  .results-head > div:first-child span { font-size: 13px; }
+  .results-head .saved-keepers-toggle, .results-head .mobile-filter { flex: 1 1 0; min-height: 46px; white-space: nowrap; justify-content: center; }
+}
+
+/* Two keeper cards per row on a phone: put the availability label at the bottom of the photo,
+   where the heart cannot cut it, and keep the heart a round 40px target. */
+@media (max-width: 640px) {
+  .keeper-grid .available-dot { top: auto; bottom: 8px; left: 8px; max-width: calc(100% - 16px); font-size: 9.5px; padding: 5px 7px; letter-spacing: -.01em; }
+  .keeper-grid .heart { width: 40px; height: 40px; min-width: 40px; min-height: 40px; top: 8px; right: 8px; border-radius: 50%; display: grid; place-items: center; padding: 0; }
+}
+
+/* Profile on a phone: price, WhatsApp and Call stay pinned to the bottom of the screen, where the thumb is.
+   Before, the card was sticky only inside the photo section and scrolled away with it. */
+@media (max-width: 640px) {
+  .profile-page + footer { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+  .profile-hero > .booking-card {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 40; margin: 0;
+    display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    border-radius: 18px 18px 0 0; border-top: 1px solid var(--line);
+    box-shadow: 0 -12px 30px rgba(7, 26, 24, .14);
+  }
+  .profile-hero > .booking-card > span,
+  .profile-hero > .booking-card > p,
+  .profile-hero > .booking-card > .sp { display: none; }
+  .profile-hero > .booking-card > strong { grid-column: 1; grid-row: 1; min-width: 64px; margin: 0; display: flex; flex-direction: column; line-height: 1; font-size: 24px; }
+  .profile-hero > .booking-card > strong small { margin-top: 3px; font-size: 11px; font-weight: 600; color: var(--muted); }
+  .profile-hero > .booking-card .contact-actions { grid-column: 2; grid-row: 1; margin: 0; gap: 8px; }
+  .profile-hero > .booking-card .contact-actions a { min-height: 50px; border-radius: 12px; font-size: 14px; }
+}
+
+/* Header sign-up button on phones: a slim outlined pill instead of a big lime block,
+   so the logo and the page lead and the button does not shout on every screen. */
+@media (max-width: 900px) {
+  .header .mobile-header-cta {
+    min-height: 36px !important; height: 36px; padding: 0 14px; border-radius: 999px;
+    background: transparent; color: var(--green); border: 1.5px solid rgba(186, 255, 41, .65);
+    font-size: 13px; font-weight: 800; box-shadow: none;
+  }
+  .header .mobile-header-cta:hover, .header .mobile-header-cta:active { background: rgba(186, 255, 41, .12); }
+}
+@media (max-width: 380px) {
+  .header .mobile-header-cta { padding: 0 11px; font-size: 12px; }
+}

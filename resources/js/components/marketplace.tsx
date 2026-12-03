@@ -4,7 +4,7 @@ import { keeperAvailability, keeperLocation } from "../lib/keeperLabels";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { formatKeeperPrice } from "../lib/pricing";
 import { Link } from "@inertiajs/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { Page } from "../navigation";
 import { dateFromToday } from "../lib/dates";
 import { whatsappMessage } from "../lib/contactMessage";
@@ -58,6 +58,15 @@ export function Header({ page, setPage, authenticated, onLogout }: { page: Page;
   useLocale();
   const [open, setOpen] = useState(false);
   const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
+  // The phone menu covers the screen; keep the page behind it from scrolling.
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => { document.body.style.overflow = previous; window.removeEventListener("keydown", close); };
+  }, [open]);
   const go = (p: Page) => { setPage(p); setOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); };
   const confirmLogout = () => {
     setOpen(false);
@@ -71,10 +80,18 @@ export function Header({ page, setPage, authenticated, onLogout }: { page: Page;
         <button className={page === "browse" ? "active" : ""} onClick={() => go("browse")}>{t("Gjej portier")}</button>
         {authenticated ? <button className={page === "dashboard" ? "active" : ""} onClick={() => go("dashboard")}>{t("Paneli i portierit")}</button> : <button className="mobile-account-link" onClick={() => go("login")}>{t("Kyçu")}</button>}
         <div className="mobile-actions"><Button variant="primary" onClick={() => authenticated ? confirmLogout() : go("register")}>{authenticated ? t("Dil") : t("Bëhu portier")}</Button></div>
+        <div className="mobile-more">
+          <button onClick={() => go("howItWorks")}>{t("Si funksionon")}</button>
+          <Link href="/portiere" onClick={() => setOpen(false)}>{t("Portierë sipas qytetit")}</Link>
+          <button onClick={() => go("faq")}>{t("Pyetje të shpeshta")}</button>
+          <button onClick={() => go("contact")}>{t("Kontakti")}</button>
+          <SocialLinks className="mobile-social" />
+        </div>
       </nav>
       <div className="nav-actions">
         <div className="header-lang"><LanguageSwitcher /></div>
-        <Button className="mobile-header-cta" onClick={() => go(authenticated ? "dashboard" : page === "register" ? "login" : "register")}>{authenticated ? t("Paneli") : page === "register" ? t("Kyçu") : t("Bëhu portier")}</Button>
+        {/* On a profile the bottom WhatsApp/Call bar is the action that matters, so the sign-up button steps aside there. */}
+        {(authenticated || page !== "profile") && <Button className="mobile-header-cta" onClick={() => go(authenticated ? "dashboard" : page === "register" ? "login" : "register")}>{authenticated ? t("Paneli") : page === "register" ? t("Kyçu") : t("Regjistrohu falas")}</Button>}
         {!authenticated && <button className="desktop-account-link" onClick={() => go("login")}>{t("Kyçu")}</button>}
         <Button className="desktop-cta" onClick={() => authenticated ? confirmLogout() : go("register")}>{authenticated ? t("Dil") : t("Bëhu portier")}</Button>
         <button className="menu-btn" onClick={() => setOpen(!open)} aria-label={open ? t("Mbyll menynë") : t("Hap menynë")} aria-expanded={open}><Icon name={open ? "close" : "menu"} /></button>
@@ -158,6 +175,6 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
 
 export function Footer({ setPage }: { setPage: (p: Page) => void }) {
   useLocale();
-  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span>{t("🇽🇰 Kosovë")}</span><span>{t("🇦🇱 Shqipëri")}</span><span>{t("🇲🇰 Maqedoni e Veriut")}</span></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
+  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span className="footer-flags" aria-hidden="true">🇽🇰 🇦🇱 🇲🇰 🇲🇪 🇩🇪 🇦🇹 🇳🇱 🇺🇸 🇨🇦 🇦🇺</span><Link className="text-inherit no-underline" href="/portiere">{t("10 shtete · shiko qytetet")}</Link></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
 }
 
