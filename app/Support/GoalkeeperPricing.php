@@ -22,6 +22,7 @@ class GoalkeeperPricing
         'CA' => ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Ottawa'],
         'DE' => ['Berlin', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Dortmund', 'Düsseldorf'],
         'AT' => ['Wien', 'Graz', 'Linz', 'Salzburg', 'Innsbruck'],
+        'FR' => ['Paris', 'Lyon', 'Marseille', 'Toulouse', 'Strasbourg'],
     ];
 
     /** The Balkan countries first, then the newer ones further down the list. */
@@ -39,7 +40,7 @@ class GoalkeeperPricing
     {
         return match ($country) {
             'XK' => ['EUR'], 'AL' => ['ALL', 'EUR'], 'MK' => ['MKD', 'EUR'], 'ME' => ['EUR'], 'NL' => ['EUR'], 'US' => ['USD'], 'AU' => ['AUD'],
-            'CA' => ['CAD'], 'DE' => ['EUR'], 'AT' => ['EUR'], default => [],
+            'CA' => ['CAD'], 'DE' => ['EUR'], 'AT' => ['EUR'], 'FR' => ['EUR'], default => [],
         };
     }
 

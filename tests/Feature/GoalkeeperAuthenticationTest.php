@@ -114,6 +114,7 @@ class GoalkeeperAuthenticationTest extends TestCase
         $vienna = City::where('name', 'Wien')->firstOrFail();
         $berlin = City::where('name', 'Berlin')->firstOrFail();
         $toronto = City::where('name', 'Toronto')->firstOrFail();
+        $paris = City::where('name', 'Paris')->firstOrFail();
         $amsterdam = City::where('name', 'Amsterdam')->firstOrFail();
         $ulcinj = City::where('name', 'Ulqin')->firstOrFail();
         $newYork = City::where('name', 'New York')->firstOrFail();
@@ -127,6 +128,7 @@ class GoalkeeperAuthenticationTest extends TestCase
             ['0664 123 4567', ['country_id' => $vienna->country_id, 'city_id' => $vienna->id, 'currency' => 'EUR', 'price' => '15'], '+436641234567'],
             ['0151 2345 6789', ['country_id' => $berlin->country_id, 'city_id' => $berlin->id, 'currency' => 'EUR', 'price' => '15'], '+4915123456789'],
             ['416 555 0123', ['country_id' => $toronto->country_id, 'city_id' => $toronto->id, 'currency' => 'CAD', 'price' => '25'], '+14165550123'],
+            ['06 12 34 56 78', ['country_id' => $paris->country_id, 'city_id' => $paris->id, 'currency' => 'EUR', 'price' => '15'], '+33612345678'],
             ['067 123 456', ['country_id' => $ulcinj->country_id, 'city_id' => $ulcinj->id, 'currency' => 'EUR', 'price' => '10'], '+38267123456'],
             ['06 1234 5678', ['country_id' => $amsterdam->country_id, 'city_id' => $amsterdam->id, 'currency' => 'EUR', 'price' => '15'], '+31612345678'],
             ['(212) 555-0123', ['country_id' => $newYork->country_id, 'city_id' => $newYork->id, 'currency' => 'USD', 'price' => '20'], '+12125550123'],

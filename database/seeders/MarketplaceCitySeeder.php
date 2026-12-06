@@ -37,6 +37,7 @@ class MarketplaceCitySeeder extends Seeder
             'CA' => ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Ottawa'],
             'DE' => ['Berlin', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Dortmund', 'Düsseldorf'],
             'AT' => ['Wien', 'Graz', 'Linz', 'Salzburg', 'Innsbruck'],
+            'FR' => ['Paris', 'Lyon', 'Marseille', 'Toulouse', 'Strasbourg'],
         ];
     }
 
@@ -54,6 +55,7 @@ class MarketplaceCitySeeder extends Seeder
             ['code' => 'CA', 'name' => 'Kanada', 'created_at' => $now, 'updated_at' => $now],
             ['code' => 'DE', 'name' => 'Gjermani', 'created_at' => $now, 'updated_at' => $now],
             ['code' => 'AT', 'name' => 'Austri', 'created_at' => $now, 'updated_at' => $now],
+            ['code' => 'FR', 'name' => 'Francë', 'created_at' => $now, 'updated_at' => $now],
         ]);
         $countries = DB::table('countries')->whereIn('code', array_keys(self::locations()))->pluck('id', 'code');
 

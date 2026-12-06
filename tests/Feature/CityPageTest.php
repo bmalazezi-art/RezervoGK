@@ -58,7 +58,7 @@ class CityPageTest extends TestCase
             ->where('countries.0.country', 'Kosovë')->where('countries.0.region', 'balkans')
             ->where('countries', fn ($countries) => collect($countries)->firstWhere('country', 'SHBA')['region'] === 'america'
                 && collect($countries)->firstWhere('country', 'Australi')['region'] === 'oceania'
-                && collect($countries)->sum(fn ($country) => count($country['cities'])) === 85));
+                && collect($countries)->sum(fn ($country) => count($country['cities'])) === 90));
     }
 
     public function test_the_sitemap_lists_city_pages_and_public_profiles(): void

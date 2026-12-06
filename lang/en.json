@@ -1551,14 +1551,15 @@
   "Fjalëkalimi nuk është i saktë.": "The password is incorrect.",
   "Shkruaj fjalëkalimin për ta konfirmuar fshirjen.": "Enter your password to confirm the deletion.",
   "Shkruaj fjalëkalimin për ta konfirmuar": "Enter your password to confirm",
-  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "We're in Kosovo, Albania, North Macedonia, Montenegro, Germany, Austria, the Netherlands, the United States, Canada and Australia for now. Tell us where you are and we'll open your city once enough goalkeepers and organisers ask for it.",
-  "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Gjermani, Austri, Holandë, SHBA, Kanada dhe Australi. Kontakto direkt në WhatsApp, falas.": "Find a goalkeeper in your city: Kosovo, Albania, North Macedonia, Montenegro, Germany, Austria, the Netherlands, the USA, Canada and Australia. Contact them directly on WhatsApp, free.",
-  "Profilet në Kosovë, Mal të Zi, Gjermani, Austri dhe Holandë përdorin EUR, në SHBA USD, në Kanada CAD dhe në Australi AUD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profiles in Kosovo, Montenegro, Germany, Austria and the Netherlands use EUR, in the United States USD, in Canada CAD and in Australia AUD. In Albania the default currency is ALL, with EUR as an option; in North Macedonia it is MKD, with EUR as an option. The published price shows the goalkeeper's selected currency; existing EUR prices are preserved.",
+  "Tani jemi në Kosovë, Shqipëri, Maqedoninë e Veriut, Mal të Zi, Gjermani, Austri, Francë, Holandë, SHBA, Kanada dhe Australi. Na trego ku je dhe e hapim qytetin tënd kur të ketë mjaft portierë dhe organizatorë.": "We're in Kosovo, Albania, North Macedonia, Montenegro, Germany, Austria, France, the Netherlands, the United States, Canada and Australia for now. Tell us where you are and we'll open your city once enough goalkeepers and organisers ask for it.",
+  "Gjej portier në qytetin tënd: Kosovë, Shqipëri, Maqedoni e Veriut, Mal i Zi, Gjermani, Austri, Francë, Holandë, SHBA, Kanada dhe Australi. Kontakto direkt në WhatsApp, falas.": "Find a goalkeeper in your city: Kosovo, Albania, North Macedonia, Montenegro, Germany, Austria, France, the Netherlands, the USA, Canada and Australia. Contact them directly on WhatsApp, free.",
+  "Profilet në Kosovë, Mal të Zi, Gjermani, Austri, Francë dhe Holandë përdorin EUR, në SHBA USD, në Kanada CAD dhe në Australi AUD. Në Shqipëri monedha fillestare është ALL, me mundësi EUR; në Maqedoninë e Veriut është MKD, me mundësi EUR. Çmimi i publikuar tregon monedhën e zgjedhur nga portieri; çmimet ekzistuese në EUR ruhen.": "Profiles in Kosovo, Montenegro, Germany, Austria, France and the Netherlands use EUR, in the United States USD, in Canada CAD and in Australia AUD. In Albania the default currency is ALL, with EUR as an option; in North Macedonia it is MKD, with EUR as an option. The published price shows the goalkeeper's selected currency; existing EUR prices are preserved.",
   "Australi": "Australia",
   "Kanada": "Canada",
   "Gjermani": "Germany",
   "Austri": "Austria",
   "Shtete në Ballkan, Evropë, Amerikë dhe Australi": "Countries across the Balkans, Europe, North America and Australia",
   "10 shtete · shiko qytetet": "10 countries · see the cities",
-  "Regjistrohu falas": "Join free"
+  "Regjistrohu falas": "Join free",
+  "Francë": "France"
 }
