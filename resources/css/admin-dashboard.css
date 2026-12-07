@@ -211,3 +211,21 @@
 .interest-row-actions { display: flex; align-items: center; gap: 14px; }
 .interest-row-actions .text-link { border: 0; background: none; color: #b42318; font-size: 12px; font-weight: 700; cursor: pointer; }
 .admin-record-list li > .interest-row-actions { flex-direction: row; flex: none; }
+/* Bookings: how goalkeepers use Got Booked */
+.match-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 16px; }
+.match-metrics strong { white-space: nowrap; }
+.match-search { display: flex; gap: 8px; margin: 14px 0; }
+.match-search input { flex: 1; min-width: 0; max-width: 320px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 9px; font: inherit; font-size: 16px; }
+.match-table { font-size: 12px; }
+.match-table td small { display: block; color: var(--muted); font-size: 11px; }
+.match-table td:first-child, .match-table th:first-child { position: sticky; left: 0; background: white; }
+.match-recent { display: grid; margin: 8px 0 0; padding: 0; list-style: none; }
+.match-recent li { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--soft); font-size: 12px; }
+.match-recent li > div { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.match-recent li > div:last-child { flex: none; align-items: flex-end; }
+.match-recent a { color: var(--ink); font-weight: 700; }
+.match-recent span, .match-recent small { color: var(--muted); font-size: 11px; }
+.match-recent b { padding: 3px 9px; border-radius: 99px; background: #eef1ef; color: #5b6b66; font-size: 11px; }
+.match-recent b.is-completed { background: #e4f3c6; color: #3f5a07; }
+.match-recent b.is-unconfirmed, .match-recent b.is-review { background: #fff1db; color: #8a5300; }
+@media (max-width: 760px) { .match-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); } .match-metrics > :last-child { grid-column: 1 / -1; } }

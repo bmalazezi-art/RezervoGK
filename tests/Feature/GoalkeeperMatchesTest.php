@@ -159,6 +159,26 @@ class GoalkeeperMatchesTest extends TestCase
         }
     }
 
+    public function test_admins_see_how_goalkeepers_use_got_booked(): void
+    {
+        $other = $this->keeper('Prizren', ['name' => 'Bajram']);
+        $this->keeper('Prizren');
+        $this->record($other, '2026-12-01')->forceFill(['created_at' => '2026-12-01 10:00'])->save();
+        // 23:30 UTC on the 14th is already the 15th in Kosovo.
+        $this->record($other, '2026-12-15')->forceFill(['created_at' => '2026-12-14 23:30'])->save();
+        $this->record($other, '2026-12-15', ['status' => 'upcoming', 'starts_at' => '22:00'])->forceFill(['created_at' => '2026-12-15 10:00'])->save();
+        $this->record($other, '2026-12-16', ['status' => 'cancelled']);
+        $this->record($this->keeper, '2026-12-17', ['status' => 'upcoming']);
+
+        $this->actingAs(User::factory()->create(['is_admin' => true]))->get('/admin/matches')->assertInertia(fn (Assert $page) => $page->component('AdminMatches')->has('matches', 0)
+            ->where('totals', ['today' => 2, 'week' => 4, 'recorded' => 5, 'played' => 2, 'keepers' => 2, 'allKeepers' => 3])
+            ->has('days', 14)->where('days.0', ['date' => '2026-12-16', 'count' => 2])->where('days.1', ['date' => '2026-12-15', 'count' => 2])
+            ->has('keepers.data', 2)->where('keepers.data.0', ['id' => $other->id, 'name' => 'Bajram', 'city' => 'Prizren', 'recorded' => 4, 'week' => 3, 'played' => 2,
+                'upcoming' => 0, 'unconfirmed' => 1, 'cancelled' => 1, 'last' => '2026-12-16'])
+            ->has('recent', 5)->where('recent.0.status', 'upcoming')->where('recent.1.status', 'cancelled')->where('recent.2.status', 'unconfirmed')->missing('recent.0.venue'));
+        $this->get('/admin/matches?search=bajr')->assertInertia(fn (Assert $page) => $page->has('keepers.data', 1)->where('totals.keepers', 2));
+    }
+
     public function test_goalkeepers_can_only_touch_their_own_matches(): void
     {
         $match = $this->record($this->keeper, '2026-12-10');
