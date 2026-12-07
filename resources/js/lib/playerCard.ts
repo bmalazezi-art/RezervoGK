@@ -41,25 +41,33 @@ function net(ctx: CanvasRenderingContext2D, width: number, height: number, color
 
 export const hasPhoto = (photo: string) => Boolean(photo) && !photo.includes("keeper-placeholder");
 
-/** Goalkeepers without a photo get a keeper with both gloves up instead of an empty card. */
-function silhouette(ctx: CanvasRenderingContext2D, theme: Theme) {
-  const x = 450;
-  const light = ctx.createRadialGradient(x, 300, 20, x, 300, 380); light.addColorStop(0, `${theme.edge[0]}b0`); light.addColorStop(1, `${theme.edge[0]}00`);
+/** Goalkeepers without a photo get a plain bust without a face. */
+function bust(ctx: CanvasRenderingContext2D, theme: Theme) {
+  const x = 452;
+  const light = ctx.createRadialGradient(x, 330, 20, x, 330, 400); light.addColorStop(0, `${theme.edge[0]}a0`); light.addColorStop(1, `${theme.edge[0]}00`);
   ctx.fillStyle = light; ctx.fillRect(0, 0, CARD_W, 700);
-  ctx.save(); ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.fillStyle = ctx.strokeStyle = "#06110f";
-  ctx.beginPath(); ctx.ellipse(x, 262, 56, 70, 0, 0, Math.PI * 2); ctx.fill();
-  ctx.fillRect(x - 28, 310, 56, 60);
-  ctx.beginPath(); ctx.moveTo(x - 28, 346); ctx.quadraticCurveTo(x - 125, 362, x - 138, 420); ctx.lineTo(x - 98, 680); ctx.lineTo(x + 98, 680); ctx.lineTo(x + 138, 420); ctx.quadraticCurveTo(x + 125, 362, x + 28, 346); ctx.fill();
+  const skin = "#929baa", hair = "#656d79", shadow = "#414754", shirt = "#30333f", collar = "#262935";
+  const part = (color: string, path: () => void) => { ctx.beginPath(); path(); ctx.closePath(); ctx.fillStyle = color; ctx.fill(); };
+  // Shoulders and collar.
+  part(shirt, () => { ctx.moveTo(x - 92, 520); ctx.bezierCurveTo(x - 170, 548, x - 250, 566, x - 282, 700); ctx.lineTo(x + 282, 700); ctx.bezierCurveTo(x + 250, 566, x + 170, 548, x + 92, 520); });
+  part(collar, () => { ctx.moveTo(x - 94, 506); ctx.quadraticCurveTo(x - 122, 600, x - 92, 700); ctx.lineTo(x + 92, 700); ctx.quadraticCurveTo(x + 122, 600, x + 94, 506); });
+  // Neck, and the shadow of the chin on it.
+  part(skin, () => { ctx.moveTo(x - 84, 400); ctx.lineTo(x - 86, 520); ctx.quadraticCurveTo(x - 84, 620, x - 62, 700); ctx.lineTo(x + 62, 700); ctx.quadraticCurveTo(x + 84, 620, x + 86, 520); ctx.lineTo(x + 84, 400); });
+  part(shadow, () => { ctx.moveTo(x - 86, 448); ctx.bezierCurveTo(x - 76, 540, x - 34, 572, x, 572); ctx.bezierCurveTo(x + 34, 572, x + 76, 540, x + 86, 448); });
   for (const side of [-1, 1]) {
-    ctx.strokeStyle = "#06110f"; ctx.lineWidth = 64; ctx.beginPath(); ctx.moveTo(x + side * 104, 408); ctx.lineTo(x + side * 188, 362); ctx.lineTo(x + side * 172, 262); ctx.stroke();
-    // Glove: cuff, palm, four fingers and the thumb towards the head.
-    const gx = x + side * 170; ctx.fillStyle = ctx.strokeStyle = "#baff29";
-    roundRect(ctx, gx - 38, 176, 76, 72, 22); ctx.fill();
-    ctx.lineWidth = 18; [-28, -9.5, 9.5, 28].forEach((dx, index) => { ctx.beginPath(); ctx.moveTo(gx + dx, 190); ctx.lineTo(gx + dx * 1.22, index % 3 ? 136 : 150); ctx.stroke(); });
-    ctx.lineWidth = 20; ctx.beginPath(); ctx.moveTo(gx - side * 30, 226); ctx.lineTo(gx - side * 58, 192); ctx.stroke();
-    ctx.fillStyle = "#06110f"; roundRect(ctx, gx - 34, 252, 68, 12, 6); ctx.fill();
+    part(skin, () => ctx.ellipse(x + side * 117, 338, 18, 42, side * .14, 0, Math.PI * 2));
+    part(shadow, () => ctx.ellipse(x + side * 117, 336, 7, 22, side * .14, 0, Math.PI * 2));
   }
-  ctx.restore();
+  // Short sides behind the face, then the face and the hair on top.
+  part(hair, () => { ctx.moveTo(x - 112, 346); ctx.lineTo(x - 118, 210); ctx.lineTo(x + 118, 210); ctx.lineTo(x + 112, 346); });
+  part(skin, () => { ctx.moveTo(x - 98, 236); ctx.bezierCurveTo(x - 112, 300, x - 108, 372, x - 96, 420); ctx.bezierCurveTo(x - 72, 484, x - 34, 522, x, 522); ctx.bezierCurveTo(x + 34, 522, x + 72, 484, x + 96, 420); ctx.bezierCurveTo(x + 108, 372, x + 112, 300, x + 98, 236); });
+  part(shadow, () => { ctx.moveTo(x - 104, 268); ctx.lineTo(x - 108, 170); ctx.lineTo(x + 108, 170); ctx.lineTo(x + 104, 268); ctx.quadraticCurveTo(x + 92, 238, x + 72, 228); ctx.quadraticCurveTo(x, 242, x - 66, 230); ctx.quadraticCurveTo(x - 92, 240, x - 104, 268); });
+  part(hair, () => {
+    ctx.moveTo(x - 118, 250); ctx.bezierCurveTo(x - 124, 190, x - 112, 130, x - 72, 108); ctx.bezierCurveTo(x - 30, 88, x + 48, 88, x + 84, 112); ctx.bezierCurveTo(x + 120, 138, x + 126, 196, x + 118, 250);
+    for (const [dx, y] of [[108, 214], [96, 198], [78, 206], [66, 192], [34, 200], [20, 188], [-8, 202], [-2, 184], [-34, 206], [-48, 194], [-70, 216], [-74, 200], [-100, 226], [-106, 212]]) ctx.lineTo(x + dx, y);
+  });
+  // One parted lock, so the hair is not a flat cap.
+  part(shadow, () => { ctx.moveTo(x - 40, 190); ctx.quadraticCurveTo(x - 34, 152, x - 2, 126); ctx.quadraticCurveTo(x - 14, 152, x - 10, 170); ctx.quadraticCurveTo(x + 2, 160, x + 14, 158); ctx.quadraticCurveTo(x - 6, 176, x - 12, 194); });
 }
 
 async function ready() {
@@ -100,7 +108,7 @@ export async function drawPlayerCard(canvas: HTMLCanvasElement, keeper: Keeper, 
     const layer = document.createElement("canvas"); layer.width = CARD_W; layer.height = photoH;
     const p = layer.getContext("2d");
     if (p) {
-      silhouette(p, theme); p.globalCompositeOperation = "destination-in";
+      bust(p, theme); p.globalCompositeOperation = "destination-in";
       p.fillStyle = gradient(p, ["#000", "#000", "#000", "rgba(0,0,0,0)"], 0, 0, 0, photoH); p.fillRect(0, 0, CARD_W, photoH); ctx.drawImage(layer, 0, 0);
     }
   }

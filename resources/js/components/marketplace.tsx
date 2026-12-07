@@ -170,6 +170,7 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
     </div>
     <div className="keeper-info">
       <div className="card-top"><div><h3>{keeper.name}</h3><p><Icon name="pin" size={15} /> {keeperLocation(keeper)}</p></div><strong>{formatKeeperPrice(keeper)}<small>{t("/ndeshje")}</small></strong></div>
+      {card?.verified && <span className="card-verified" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={13} /> {t("Portier i verifikuar")}</span>}
       {booked && <p className="keeper-booked"><Icon name="clock" size={14} /> {booked}</p>}
       <div className="card-meta"><span>{t("Formatet e lojës")}</span><span>{keeper.formats.join(" · ")}</span></div>
       {/* Cards send people into the profile (WhatsApp and call live there), so every visit counts as a profile view. */}
