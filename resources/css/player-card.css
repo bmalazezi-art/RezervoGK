@@ -1,0 +1,106 @@
+/* Collectible goalkeeper card. The artwork is a canvas (lib/playerCard.ts); this adds depth, shine and the pages around it. */
+.player-card { position: relative; width: 100%; max-width: 340px; margin: 0 auto; perspective: 1100px; touch-action: pan-y; }
+/* A plain gradient instead of a blur, and only transforms and opacity move, so cheap phones keep up. */
+.player-card::before { content: ""; position: absolute; inset: -14% -18%; background: radial-gradient(closest-side, var(--card-glow), transparent); opacity: .38; }
+.tier-bronze { --card-glow: #c9804b; } .tier-silver { --card-glow: #b7c8d1; } .tier-gold { --card-glow: #f2c230; } .tier-elite { --card-glow: #baff29; } .tier-special { --card-glow: #8f5bff; }
+.player-card-frame { position: relative; transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transform-style: preserve-3d; transition: transform .18s ease-out; animation: card-arrive .55s cubic-bezier(.2, .9, .3, 1.1); }
+.player-card canvas { display: block; width: 100%; height: auto; aspect-ratio: 760 / 1080; }
+.player-card-shine { position: absolute; inset: 0; overflow: hidden; pointer-events: none; clip-path: polygon(9% 0, 36% 0, 41% 2.6%, 59% 2.6%, 64% 0, 91% 0, 100% 6.5%, 100% 86%, 50% 100%, 0 86%, 0 6.5%); }
+.player-card-shine::after { content: ""; position: absolute; inset: -10% -50%; background: linear-gradient(105deg, transparent 36%, rgba(255, 255, 255, .26) 50%, transparent 64%); transform: translateX(-80%); animation: card-shine 5.5s ease-in-out .6s infinite; }
+.player-card:hover .player-card-shine::after { animation: none; transform: translateX(var(--shine, -80%)); }
+.tier-special .player-card-shine::after { background: linear-gradient(105deg, transparent 28%, rgba(186, 255, 41, .24) 40%, rgba(255, 255, 255, .3) 50%, rgba(79, 240, 224, .28) 60%, transparent 72%); }
+@keyframes card-shine { 0%, 55% { transform: translateX(-80%); } 85%, 100% { transform: translateX(80%); } }
+@keyframes card-arrive { from { opacity: .2; transform: translateY(24px) rotateY(-30deg) scale(.94); } }
+
+.profile-card-band { margin: 34px 0 0; background: radial-gradient(700px 500px at 20% 0, #17463d, transparent 70%), radial-gradient(600px 480px at 100% 100%, #123a32, transparent 70%), var(--navy); color: white; overflow: hidden; }
+.profile-card-inner { display: grid; gap: 26px; justify-items: center; padding-top: 44px; padding-bottom: 48px; }
+.profile-card-open { width: min(300px, 82vw); padding: 0; border: 0; background: none; cursor: zoom-in; }
+.profile-card-copy { width: 100%; max-width: 460px; }
+.profile-card-copy h2 { margin: 12px 0 18px; font-size: 30px; line-height: 1.1; }
+.profile-card-copy dl { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+.profile-card-copy dl > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 4px; min-width: 0; padding: 14px; border: 1px solid rgba(255, 255, 255, .1); border-radius: 14px; background: rgba(255, 255, 255, .05); }
+.profile-card-copy dt { color: #a9bab4; font-size: 12px; }
+.profile-card-copy dd { margin: 0; color: var(--green); font: 800 18px Manrope, sans-serif; overflow-wrap: anywhere; }
+.profile-card-copy > p { margin: 14px 0 0; color: #a9bab4; font-size: 13px; line-height: 1.5; }
+.profile-card-copy .btn { width: 100%; margin-top: 18px; }
+
+.card-dialog { position: fixed; inset: 0; z-index: 120; display: flex; flex-direction: column; align-items: center; gap: 20px; overflow-y: auto; padding: 66px 18px calc(24px + env(safe-area-inset-bottom)); background: radial-gradient(620px 520px at 50% 34%, #1a4e43, transparent), #030c0b; color: white; animation: card-fade .25s ease-out; }
+.card-dialog > * { flex: none; }
+.card-dialog::before, .card-dialog::after { content: ""; margin: auto; }
+.card-dialog .player-card { max-width: min(400px, calc((100dvh - 290px) * .7037)); min-width: 230px; }
+.card-dialog-close { position: fixed; top: 14px; right: 14px; z-index: 2; display: grid; place-items: center; width: 46px; height: 46px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 50%; background: rgba(3, 12, 11, .8); color: white; cursor: pointer; }
+@keyframes card-fade { from { opacity: 0; } }
+.card-share { width: 100%; max-width: 360px; margin: 0 auto; }
+.card-share-formats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 13px; background: rgba(255, 255, 255, .09); }
+.card-share-formats button { min-height: 42px; border: 0; border-radius: 10px; background: none; color: #c7d4d0; font-size: 14px; font-weight: 700; cursor: pointer; }
+.card-share-formats button[aria-pressed="true"] { background: white; color: var(--ink); }
+.card-share-actions { display: grid; grid-template-columns: 1fr auto; gap: 8px; margin-top: 10px; }
+.card-share-actions .btn-outline { border-color: rgba(255, 255, 255, .28); background: transparent; color: white; }
+.card-share p { margin: 10px 0 0; color: #c7d4d0; font-size: 13px; text-align: center; }
+
+.card-editor, .card-editor-side { display: grid; gap: 16px; min-width: 0; }
+.card-editor .panel { min-width: 0; margin: 0; }
+.card-editor-stage { display: grid; gap: 22px; align-content: center; padding: 34px 18px 24px; border-radius: 22px; background: radial-gradient(460px 420px at 50% 30%, #1a4e43, transparent), var(--navy); color: white; overflow: hidden; }
+.card-editor-stage .player-card { max-width: 290px; }
+.card-editor-stage > p { margin: 0; color: #c7d4d0; font-size: 14px; text-align: center; }
+.card-editor-head { display: flex; justify-content: space-between; gap: 14px; margin-bottom: 14px; }
+.card-editor h2 { margin: 0; font-size: 20px; }
+.card-editor-head p, .card-tiers > p, .card-editor-form details { margin: 6px 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.card-points { flex: none; display: grid; place-content: center; width: 84px; height: 76px; border-radius: 15px; background: var(--navy); color: #c7d4d0; text-align: center; }
+.card-points strong { color: var(--green); font: 800 25px Manrope, sans-serif; }
+.card-points span { font-size: 10px; line-height: 1.15; }
+.card-slider { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 10px; padding: 8px 0; font-size: 14px; }
+.card-slider b { display: inline-block; width: 38px; font-family: Manrope, sans-serif; }
+.card-slider output { font: 800 20px Manrope, sans-serif; }
+.card-slider input { grid-column: 1 / -1; width: 100%; height: 34px; margin: 0; accent-color: #6f9d10; touch-action: pan-y; }
+.card-editor-form .btn { width: 100%; margin-top: 12px; }
+.card-editor-form summary { display: flex; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.card-editor-error { margin: 8px 0 0; color: #b42318; font-size: 13px; font-weight: 700; }
+.card-tiers ul { display: grid; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.card-tiers li { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--soft); border-radius: 13px; }
+.card-tiers li.is-current { border-color: var(--green-dark); background: #f7fce9; }
+.card-tiers li span { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.card-tiers small { color: var(--muted); font-size: 13px; }
+.card-tiers li > b { font-size: 12px; color: #45620d; }
+.card-tiers i { flex: none; width: 28px; height: 38px; border-radius: 6px 6px 10px 10px; background: linear-gradient(135deg, var(--card-glow), #0b1d1a 150%); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .45); }
+.card-tiers i.tier-elite { background: linear-gradient(135deg, #13493f, #03100e); box-shadow: inset 0 0 0 2px #baff29; }
+.card-tiers i.tier-special { background: linear-gradient(135deg, #4a1290, #0f7f86); box-shadow: inset 0 0 0 2px #4ff0e0; }
+
+@media (min-width: 820px) {
+  .profile-card-inner { grid-template-columns: 340px minmax(0, 460px); align-items: center; justify-content: center; gap: 70px; padding-top: 60px; padding-bottom: 66px; }
+  .profile-card-open { width: 340px; }
+  .profile-card-copy .btn { width: auto; }
+  .card-editor { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: start; }
+  .card-editor-stage { position: sticky; top: 96px; }
+  .card-editor-stage .player-card { max-width: 330px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .player-card-frame, .player-card-shine::after, .card-dialog { animation: none; }
+  .player-card-frame { transform: none; }
+}
+
+/* Search results: the player card takes the place of the photo, on a dark stage so it stands out between photos.
+   Photos in the same row grow to the same height. */
+.keeper-grid.browse-grid .keeper-card:nth-child(n) { display: flex; flex-direction: column; }
+.keeper-grid.browse-grid .keeper-card .keeper-image { flex: 1 0 auto; }
+.keeper-grid.browse-grid .keeper-card .keeper-image > img { position: absolute; inset: 0; }
+.keeper-card.has-player-card { background: var(--navy); color: white; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--card-glow) 55%, transparent), 0 12px 32px rgba(7, 26, 24, .22); }
+.keeper-grid.browse-grid .has-player-card .keeper-image { display: grid; place-items: center; height: auto; padding: 50px 14px 2px; background: radial-gradient(90% 70% at 50% 45%, #1d574a, transparent), var(--navy); }
+.has-player-card .player-card { max-width: 172px; }
+:where(.has-player-card) .heart { color: var(--ink); }
+.has-player-card .card-top h3 { color: white; }
+.has-player-card .card-top p, .has-player-card .card-top strong small, .has-player-card .card-meta { color: #a9bab4; }
+.has-player-card .card-meta { border-color: rgba(255, 255, 255, .12); }
+.has-player-card .card-view-profile { background: var(--green); color: var(--navy); }
+
+.card-search-choice > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.card-search-choice button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 64px; padding: 9px 11px; border: 2px solid var(--soft); border-radius: 13px; background: white; color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+.card-search-choice button[aria-pressed="true"] { border-color: var(--green-dark); background: #f7fce9; }
+.card-search-choice img, .card-search-choice i { flex: none; width: 32px; height: 42px; border-radius: 7px; object-fit: cover; }
+.card-search-choice i { border-radius: 6px 6px 11px 11px; background: linear-gradient(135deg, var(--card-glow), #0b1d1a 150%); }
+
+@media (max-width: 640px) {
+  .keeper-grid.browse-grid .has-player-card .keeper-image { padding: 50px 8px 0; }
+  .has-player-card .player-card { max-width: 128px; }
+  .keeper-grid .has-player-card .available-dot { top: 14px; bottom: auto; max-width: calc(100% - 62px); }
+}

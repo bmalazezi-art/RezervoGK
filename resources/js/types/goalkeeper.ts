@@ -1,3 +1,4 @@
+import type { CardData } from "./card";
 import type { PriceCurrency } from "../lib/pricing";
 import type { WeeklyHour } from "../components/WeeklyHours";
 
@@ -22,11 +23,16 @@ export interface Keeper {
   currency: PriceCurrency;
   formats: string[];
   photo: string;
+  /** Shown in search instead of the photo when the goalkeeper chose the card. */
+  searchCard?: CardData | null;
+  experienceYears?: number;
   available: string;
   phone: string;
   whatsapp?: string | null;
   featured: boolean;
   availabilityDates?: string[];
+  /** When the goalkeeper is already taken: day, time and city, never the pitch. */
+  bookedSlots?: BookedSlot[];
   requestedDate?: string | null;
   availableOnRequestedDate?: boolean | null;
 }
@@ -48,6 +54,7 @@ export type KeeperLevel = "professional" | "semi_pro" | "amateur" | "recreationa
 export type KeeperPlayType = "futsal" | "veterans" | "sunday_league" | "tournaments";
 export type KeeperFoot = "right" | "left" | "both";
 
+export interface BookedSlot { date: string; day: "today" | "tomorrow" | "date"; time: string; city: string | null }
 export interface KeeperCity { id: number; name: string }
 export interface CityOption { id: number; name: string; country_id: number; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency }
 export interface CountryOption { id: number; name: string; region?: "balkans" | "europe" | "america" | "oceania"; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency }

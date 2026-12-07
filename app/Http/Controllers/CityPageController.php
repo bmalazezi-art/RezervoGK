@@ -42,7 +42,7 @@ class CityPageController extends Controller
         abort_unless($city, 404);
         $query = GoalkeeperProfile::publiclyVisible()->servingCity($city->id);
         $total = (clone $query)->count();
-        $keepers = $query->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'weeklyHours'])
+        $keepers = $query->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours'])->withCompletedMatches()
             ->orderByDesc('is_featured')->orderByRaw('verified_at IS NULL')->orderBy('id')->limit(self::MAX_KEEPERS)->get();
         $nearby = $this->cities()->where('country_id', $city->country_id)->reject(fn (City $other) => $other->is($city))
             ->map(fn (City $other) => $this->cityData($other))->values()->all();
@@ -67,7 +67,7 @@ class CityPageController extends Controller
     public function sitemap(): HttpResponse
     {
         $base = rtrim(config('app.url'), '/');
-        $paths = ['/', '/browse', '/portiere', '/how-it-works', '/faq', '/contact'];
+        $paths = ['/', '/browse', '/portiere', '/rankings', '/how-it-works', '/faq', '/contact'];
         foreach ($this->cities() as $city) {
             $paths[] = '/portiere/'.self::slug($city);
         }

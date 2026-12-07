@@ -8,7 +8,9 @@ use App\Models\GoalkeeperProfile;
 use App\Models\MatchFormat;
 use App\Support\AvailabilityCalendar;
 use App\Support\BankTransfer;
+use App\Support\GoalkeeperCard;
 use App\Support\GoalkeeperEligibility;
+use App\Support\GoalkeeperMatches;
 use App\Support\GoalkeeperPricing;
 use App\Support\GoalkeeperTrial;
 use App\Support\LaunchModel;
@@ -26,7 +28,7 @@ use Throwable;
 
 class DashboardController extends Controller
 {
-    public function show(Request $request, ProfileAnalytics $analytics): Response|RedirectResponse
+    public function show(Request $request, ProfileAnalytics $analytics, GoalkeeperMatches $matches, GoalkeeperCard $card): Response|RedirectResponse
     {
         $profile = $request->user()->goalkeeperProfile;
         if (! $profile && $request->user()->is_admin) {
@@ -35,7 +37,7 @@ class DashboardController extends Controller
         }
         abort_unless($profile, 403);
         Gate::authorize('update', $profile);
-        $profile->load(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'weeklyHours']);
+        $profile->load(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours']);
 
         return Inertia::render('Dashboard', [
             'keeper' => (new GoalkeeperProfileResource($profile))->resolve(),
@@ -46,6 +48,8 @@ class DashboardController extends Controller
                 'reviewNote' => $profile->verificationRequest->review_note,
             ] : null,
             'analytics' => $analytics->dashboard($profile),
+            'matches' => $matches->dashboard($profile),
+            'card' => $card->for($profile), 'cardRules' => GoalkeeperCard::rules(),
             'cities' => GoalkeeperPricing::cities(),
             'cityId' => $profile->city_id,
             'extraCityIds' => $profile->additionalCities->pluck('id')->map(fn ($id) => (int) $id)->values()->all(),

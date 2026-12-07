@@ -1,6 +1,6 @@
 import { t, useLocale } from "../i18n";
 import { Logo } from "./BrandLogo";
-import { keeperAvailability, keeperLocation } from "../lib/keeperLabels";
+import { keeperAvailability, keeperBooked, keeperLocation } from "../lib/keeperLabels";
 import LanguageSwitcher from "./LanguageSwitcher";
 import { formatKeeperPrice } from "../lib/pricing";
 import { Link } from "@inertiajs/react";
@@ -9,6 +9,7 @@ import type { Page } from "../navigation";
 import { dateFromToday } from "../lib/dates";
 import { whatsappMessage } from "../lib/contactMessage";
 import { CityOptionsByCountry, CountryOptions } from "./CountryOptions";
+import { PlayerCard } from "./PlayerCard";
 import type { Keeper, CityOption, CountryOption } from "../types/goalkeeper";
 
 export const Icon = ({ name, size = 20 }: { name: string; size?: number }) => {
@@ -78,6 +79,7 @@ export function Header({ page, setPage, authenticated, onLogout }: { page: Page;
       <nav className={open ? "nav-links open" : "nav-links"}>
         <div className="mobile-lang"><LanguageSwitcher /></div>
         <button className={page === "browse" ? "active" : ""} onClick={() => go("browse")}>{t("Gjej portier")}</button>
+        <button className={page === "rankings" ? "active" : ""} onClick={() => go("rankings")}>{t("Renditja")}</button>
         {authenticated ? <button className={page === "dashboard" ? "active" : ""} onClick={() => go("dashboard")}>{t("Paneli i portierit")}</button> : <button className="mobile-account-link" onClick={() => go("login")}>{t("Kyçu")}</button>}
         <div className="mobile-actions"><Button variant="primary" onClick={() => authenticated ? confirmLogout() : go("register")}>{authenticated ? t("Dil") : t("Bëhu portier")}</Button></div>
         <div className="mobile-more">
@@ -157,15 +159,18 @@ export function ContactActions({ keeper, compact = false }: { keeper: Keeper; co
 
 export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; onOpen: () => void; requestedDate?: string }) {
   useLocale();
-  return <article className="keeper-card" onClick={onOpen}>
+  const booked = keeperBooked(keeper, requestedDate);
+  const card = keeper.searchCard;
+  return <article className={`keeper-card${card ? ` has-player-card tier-${card.tier}` : ""}`} onClick={onOpen}>
     <div className="keeper-image">
-      <img src={keeper.photo} alt={t(":name, portier në :city", { name: keeper.name, city: keeperLocation(keeper) })} />
+      {card ? <PlayerCard keeper={keeper} card={card} compact /> : <img src={keeper.photo} alt={t(":name, portier në :city", { name: keeper.name, city: keeperLocation(keeper) })} />}
       <span className={`available-dot${requestedDate && !keeper.availableOnRequestedDate ? " unavailable" : ""}`}><i /> {keeperAvailability(keeper, requestedDate)}</span>
-      {keeper.verifiedByAdmin && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={15} /> {t("Portier i verifikuar")}</span>}
+      {keeper.verifiedByAdmin && !card && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={15} /> {t("Portier i verifikuar")}</span>}
       <button className="heart" aria-label={t("Ruaje")} onClick={(e) => e.stopPropagation()}><Icon name="heart" size={19} /></button>
     </div>
     <div className="keeper-info">
       <div className="card-top"><div><h3>{keeper.name}</h3><p><Icon name="pin" size={15} /> {keeperLocation(keeper)}</p></div><strong>{formatKeeperPrice(keeper)}<small>{t("/ndeshje")}</small></strong></div>
+      {booked && <p className="keeper-booked"><Icon name="clock" size={14} /> {booked}</p>}
       <div className="card-meta"><span>{t("Formatet e lojës")}</span><span>{keeper.formats.join(" · ")}</span></div>
       {/* Cards send people into the profile (WhatsApp and call live there), so every visit counts as a profile view. */}
       <button type="button" className="card-view-profile" onClick={(e) => { e.stopPropagation(); onOpen(); }}>{t("Shiko profilin")} <Icon name="arrow" size={18} /></button>
@@ -175,6 +180,6 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
 
 export function Footer({ setPage }: { setPage: (p: Page) => void }) {
   useLocale();
-  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span className="footer-flags" aria-hidden="true">🇽🇰 🇦🇱 🇲🇰 🇲🇪 🇩🇪 🇦🇹 🇳🇱 🇺🇸 🇨🇦 🇦🇺</span><Link className="text-inherit no-underline" href="/portiere">{t("10 shtete · shiko qytetet")}</Link></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
+  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link><Link className="text-inherit no-underline" href="/rankings">{t("Top portierët")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span className="footer-flags" aria-hidden="true">🇽🇰 🇦🇱 🇲🇰 🇲🇪 🇩🇪 🇦🇹 🇳🇱 🇺🇸 🇨🇦 🇦🇺</span><Link className="text-inherit no-underline" href="/portiere">{t("10 shtete · shiko qytetet")}</Link></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
 }
 

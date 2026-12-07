@@ -118,3 +118,19 @@
 @media (max-width: 380px) {
   .header .mobile-header-cta { padding: 0 11px; font-size: 12px; }
 }
+
+/* A booked time on keeper cards and profiles: organisers see when the goalkeeper is taken, never the pitch. */
+.keeper-booked { display: flex; align-items: center; gap: 6px; margin: 8px 0; padding: 7px 9px; border-radius: 9px; background: #fff4dc; color: #7a4b00; font-size: 12px; font-weight: 700; line-height: 1.3; }
+.keeper-booked svg { flex: none; }
+.profile-booked { display: flex; align-items: flex-start; gap: 11px; margin: 18px 0 0; padding: 13px 15px; border-radius: 13px; background: #fff4dc; color: #7a4b00; }
+.profile-booked svg { flex: none; margin-top: 1px; }
+.profile-booked div { display: grid; gap: 3px; }
+.profile-booked strong { font-size: 14px; }
+.profile-booked span { font-size: 13px; }
+.week button > small.week-booked { padding: 1px 4px; border-radius: 5px; background: #ffe2a3; color: #7a4b00; opacity: 1; }
+
+@media (max-width: 640px) {
+  /* The photo's bottom edge already shows the availability, so "verified" becomes a check in the free top corner. */
+  .keeper-grid .keeper-image .verified-photo-badge { top: 8px; right: auto; bottom: auto; left: 8px; display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border-radius: 50%; background: var(--green); color: var(--navy); font-size: 0; line-height: 0; gap: 0; align-content: center; }
+  .profile-hero .profile-booked { order: 1; }
+}

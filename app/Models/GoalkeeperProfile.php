@@ -40,7 +40,7 @@ class GoalkeeperProfile extends Model
             'user_id' => 'integer', 'price_cents' => 'integer', 'experience_years' => 'integer',
             'languages' => 'array', 'rating' => 'float', 'review_count' => 'integer',
             'matches_played' => 'integer', 'is_verified' => 'boolean', 'is_featured' => 'boolean',
-            'play_types' => 'array', 'height_cm' => 'integer',
+            'play_types' => 'array', 'card_stats' => 'array', 'card_in_search' => 'boolean', 'height_cm' => 'integer',
         ];
     }
 
@@ -95,6 +95,25 @@ class GoalkeeperProfile extends Model
     public function upcomingAvailabilityExceptions(): HasMany
     {
         return $this->availabilityExceptions()->where('unavailable_on', '>=', AvailabilityCalendar::today()->toDateString());
+    }
+
+    public function matches(): HasMany
+    {
+        return $this->hasMany(GoalkeeperMatch::class);
+    }
+
+    /** Loads the match count for player cards in a list, so each card needs no query of its own. */
+    public function scopeWithCompletedMatches(Builder $query): Builder
+    {
+        return $query->withCount(['matches as completed_matches_count' => fn ($matches) => $matches->where('status', GoalkeeperMatch::COMPLETED)]);
+    }
+
+    /** Approved bookings in the calendar window that are still to be played: organisers see when the goalkeeper is taken. */
+    public function upcomingBookedMatches(): HasMany
+    {
+        return $this->matches()->where('status', GoalkeeperMatch::UPCOMING)->where('needs_review', false)
+            ->whereBetween('played_on', [AvailabilityCalendar::today()->toDateString(), AvailabilityCalendar::maxDate()->toDateString()])
+            ->orderBy('played_on')->orderBy('starts_at');
     }
 
     public function city(): BelongsTo

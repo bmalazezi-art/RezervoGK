@@ -10,6 +10,7 @@ use App\Http\Controllers\AdminGoalkeeperReportController;
 use App\Http\Controllers\AdminGoalkeepersController;
 use App\Http\Controllers\AdminHealthController;
 use App\Http\Controllers\AdminInsightsController;
+use App\Http\Controllers\AdminMatchesController;
 use App\Http\Controllers\AdminPaymentController;
 use App\Http\Controllers\AdminSystemController;
 use App\Http\Controllers\AdminUsersController;
@@ -22,7 +23,9 @@ use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\CityPageController;
 use App\Http\Controllers\CountryInterestController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoalkeeperCardController;
 use App\Http\Controllers\GoalkeeperController;
+use App\Http\Controllers\GoalkeeperMatchController;
 use App\Http\Controllers\GoalkeeperReportController;
 use App\Http\Controllers\GoalkeeperVerificationController;
 use App\Http\Controllers\HomeController;
@@ -30,6 +33,7 @@ use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ManualPaymentController;
 use App\Http\Controllers\ProfileAnalyticsController;
 use App\Http\Controllers\ProfilePhotoController;
+use App\Http\Controllers\RankingsController;
 use App\Http\Controllers\WeeklyHoursController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
@@ -45,6 +49,7 @@ Route::redirect('/keepers', '/browse')->name('keepers.index');
 Route::get('/portiere', [CityPageController::class, 'index'])->name('cities.index');
 Route::get('/portiere/{slug}', [CityPageController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('cities.show');
+Route::get('/rankings', RankingsController::class)->name('rankings');
 Route::get('/sitemap.xml', [CityPageController::class, 'sitemap'])->name('sitemap');
 Route::get('/p/{slug}', [GoalkeeperController::class, 'showBySlug'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('keepers.public');
@@ -101,6 +106,8 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         Route::get('/verifications', [AdminVerificationsController::class, 'index'])->name('admin.verifications');
         Route::delete('/goalkeepers/{profile}/verification-photos', [AdminGoalkeepersController::class, 'deleteVerificationPhotos'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification-photos.destroy');
         Route::patch('/goalkeepers/{profile}/verification', [AdminGoalkeepersController::class, 'reviewVerification'])->whereNumber('profile')->middleware('throttle:20,1')->name('admin.goalkeepers.verification.review');
+        Route::get('/matches', [AdminMatchesController::class, 'index'])->name('admin.matches');
+        Route::patch('/matches/{match}', [AdminMatchesController::class, 'review'])->whereNumber('match')->middleware('throttle:30,1')->name('admin.matches.review');
         Route::get('/insights', AdminInsightsController::class)->name('admin.insights');
         Route::get('/country-interest', [AdminCountryInterestController::class, 'index'])->name('admin.country-interest');
         Route::delete('/country-interest/{interest}', [AdminCountryInterestController::class, 'destroy'])->whereNumber('interest')->middleware('throttle:30,1')->name('admin.country-interest.destroy');
@@ -140,5 +147,13 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         ->where('keeper', '[1-9][0-9]*')->name('weekly-hours.update');
     Route::post('/keepers/{keeper}/availability', [AvailabilityController::class, 'store'])->name('availability.store');
     Route::delete('/keepers/{keeper}/availability/{date}', [AvailabilityController::class, 'destroy'])->name('availability.destroy');
+    Route::put('/keepers/{keeper}/card', [GoalkeeperCardController::class, 'update'])->whereNumber('keeper')->middleware('throttle:30,1')->name('keepers.card.update');
+    Route::put('/keepers/{keeper}/card/search', [GoalkeeperCardController::class, 'search'])->whereNumber('keeper')->middleware('throttle:30,1')->name('keepers.card.search');
+    Route::prefix('/keepers/{keeper}/matches')->whereNumber(['keeper', 'match'])->middleware('throttle:60,1')->group(function () {
+        Route::post('/', [GoalkeeperMatchController::class, 'store'])->name('keepers.matches.store');
+        Route::put('/{match}', [GoalkeeperMatchController::class, 'update'])->name('keepers.matches.update');
+        Route::patch('/{match}/status', [GoalkeeperMatchController::class, 'status'])->name('keepers.matches.status');
+        Route::delete('/{match}', [GoalkeeperMatchController::class, 'destroy'])->name('keepers.matches.destroy');
+    });
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
 });

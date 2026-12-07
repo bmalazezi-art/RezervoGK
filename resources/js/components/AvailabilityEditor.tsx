@@ -2,11 +2,12 @@ import { useForm } from "@inertiajs/react";
 import { useState, type FormEvent } from "react";
 import { t, useLocale } from "../i18n";
 import type { KeeperCity } from "../types/goalkeeper";
+import type { OwnMatch } from "../types/matches";
 import { calendarDates, countAvailableDates, displayAvailabilityTime, endsAfterMidnight, resolveAvailability, type WeeklyScheduleDay } from "../lib/availability";
 
 type DayInput = WeeklyScheduleDay & { enabled: boolean; cityId: number };
 type AvailabilityForm = { days: DayInput[]; offDates: string[]; extraDates: string[]; extraDateCities: Record<string, number> };
-type Props = { keeperId: number; hours: WeeklyScheduleDay[]; cities?: KeeperCity[]; extraDates: string[]; extraDateCities?: Record<string, number>; offDates: string[]; today: string };
+type Props = { keeperId: number; hours: WeeklyScheduleDay[]; cities?: KeeperCity[]; extraDates: string[]; extraDateCities?: Record<string, number>; offDates: string[]; today: string; bookings?: OwnMatch[] };
 const dayNames = ["E hënë", "E martë", "E mërkurë", "E enjte", "E premte", "E shtunë", "E diel"];
 const sundayFirstDays = ["E diel", ...dayNames.slice(0, 6)];
 const monthNames = ["janar", "shkurt", "mars", "prill", "maj", "qershor", "korrik", "gusht", "shtator", "tetor", "nëntor", "dhjetor"];
@@ -32,7 +33,7 @@ function normalizedExceptions(days: DayInput[], extraDates: string[], offDates: 
   };
 }
 
-export default function AvailabilityEditor({ keeperId, hours, cities = [], extraDates, extraDateCities = {}, offDates, today }: Props) {
+export default function AvailabilityEditor({ keeperId, hours, cities = [], extraDates, extraDateCities = {}, offDates, today, bookings = [] }: Props) {
   useLocale();
   // With two or more cities, every weekly day and extra date says which city the goalkeeper is in.
   const multiCity = cities.length > 1;
@@ -53,6 +54,7 @@ export default function AvailabilityEditor({ keeperId, hours, cities = [], extra
   const schedule = form.data.days.filter(day => day.enabled);
   const hasInvalidHours = schedule.some(day => day.start === day.end);
   const count = countAvailableDates(today, schedule, form.data.extraDates, form.data.offDates);
+  const bookingsOn = (date: string) => bookings.filter(match => match.date === date);
   const selected = resolveAvailability(selectedDate, schedule, form.data.extraDates, form.data.offDates);
   const cityOn = (date: string, kind: string) => kind === "usual"
     ? schedule.find(day => day.weekday === (new Date(`${date}T12:00:00Z`).getUTCDay() || 7))?.cityId ?? primaryCityId
@@ -138,7 +140,7 @@ export default function AvailabilityEditor({ keeperId, hours, cities = [], extra
       <section className="panel availability-card" aria-labelledby="different-dates-heading">
         <div className="availability-card-heading"><div><span className="availability-step">02</span><div><h2 id="different-dates-heading">{t("Datat që ndryshojnë")}</h2><p>{t("Përjashtimet vlejnë vetëm për 30 ditët e ardhshme.")}</p></div></div></div>
         <div className="availability-legend" aria-label={t("Shpjegimi i gjendjeve")}>
-          <span><i className="legend-usual" />{t("I/e disponueshëm")}</span><span><i className="legend-off" />{t("Jo i/e disponueshëm")}</span><span><i className="legend-day-off" />{t("Ditë pushimi")}</span><span><i className="legend-extra" />{t("Datë shtesë")}</span>
+          <span><i className="legend-usual" />{t("I/e disponueshëm")}</span><span><i className="legend-off" />{t("Jo i/e disponueshëm")}</span><span><i className="legend-day-off" />{t("Ditë pushimi")}</span><span><i className="legend-extra" />{t("Datë shtesë")}</span>{bookings.some(match => match.date >= today) && <span><i className="legend-booked" />{t("Ndeshje e ruajtur")}</span>}
         </div>
         <div className="availability-calendar" role="group" aria-label={t("30 ditët e ardhshme")}>
           {shortDays.map(day => <span className="availability-weekday-label" key={day}>{t(day)}</span>)}
@@ -146,15 +148,17 @@ export default function AvailabilityEditor({ keeperId, hours, cities = [], extra
           {dates.map((date, index) => {
             const day = resolveAvailability(date, schedule, form.data.extraDates, form.data.offDates);
             const stateLabel = day.kind === "usual" ? t("I/e disponueshëm") : day.kind === "day_off" ? t("Ditë pushimi") : day.kind === "extra" ? t("Datë shtesë") : t("Jo i/e disponueshëm");
+            const booked = bookingsOn(date);
             const topLabel = index === 0 ? t("Sot") : date.slice(-2) === "01" ? monthLabel(date) : "";
             const availabilityText = day.kind === "usual" ? `${displayAvailabilityTime(day.start ?? "")}–${displayAvailabilityTime(day.end ?? "")}` : day.kind === "extra" ? t("Shtesë") : day.kind === "day_off" ? t("Pushim") : t("Mbyllur");
-            return <button type="button" key={date} aria-pressed={selectedDate === date} aria-label={t(":date, shënuar si :status", { date: dateLabel(date), status: stateLabel })} className={`availability-date-cell status-${day.kind}${selectedDate === date ? " is-selected" : ""}`} onClick={() => setSelectedDate(date)}>
-              <span className="availability-date-tag">{topLabel}{index === 0 && date.slice(-2) === "01" ? ` · ${monthLabel(date)}` : ""}</span><strong>{dateObject(date).getUTCDate()}</strong><span className="availability-date-status">{availabilityText}</span>{multiCity && cityOn(date, day.kind) !== null && <span className="availability-date-city-tag">{cityName(cityOn(date, day.kind) as number)}</span>}
+            return <button type="button" key={date} aria-pressed={selectedDate === date} aria-label={`${t(":date, shënuar si :status", { date: dateLabel(date), status: stateLabel })}${booked.length ? `, ${t("Ndeshje e ruajtur")}` : ""}`} className={`availability-date-cell status-${day.kind}${booked.length ? " has-booking" : ""}${selectedDate === date ? " is-selected" : ""}`} onClick={() => setSelectedDate(date)}>
+              <span className="availability-date-tag">{topLabel}{index === 0 && date.slice(-2) === "01" ? ` · ${monthLabel(date)}` : ""}</span><strong>{dateObject(date).getUTCDate()}</strong><span className="availability-date-status">{availabilityText}</span>{multiCity && cityOn(date, day.kind) !== null && <span className="availability-date-city-tag">{cityName(cityOn(date, day.kind) as number)}</span>}{booked.length > 0 && <span className="availability-booked-tag">{booked[0].time ?? "🧤"}</span>}
             </button>;
           })}
         </div>
         <div className="availability-date-detail" aria-live="polite">
           <div><span>{fullDateLabel(selectedDate)}</span><strong>{selected.kind === "usual" ? `${t("I/e disponueshëm")} · ${displayAvailabilityTime(selected.start ?? "")}–${displayAvailabilityTime(selected.end ?? "")}` : selected.kind === "day_off" ? t("Ditë pushimi") : selected.kind === "extra" ? t("Datë shtesë · 18:00–23:00") : t("Jo i/e disponueshëm")}{multiCity && selected.kind === "usual" && selectedCity !== null && ` · ${cityName(selectedCity)}`}</strong>
+            {bookingsOn(selectedDate).map(match => <span className="availability-booking-detail" key={match.id}>🧤 {[match.time, match.city, match.venue].filter(Boolean).join(" · ")}</span>)}
             {multiCity && selected.kind === "extra" && <label className="availability-date-city">{t("Qyteti për këtë datë")}<select value={selectedCity ?? primaryCityId} disabled={form.processing} onChange={event => changed({ ...form.data, extraDateCities: { ...form.data.extraDateCities, [selectedDate]: Number(event.target.value) } })}>{cities.map(city => <option value={city.id} key={city.id}>{city.name}</option>)}</select></label>}</div>
           <button type="button" disabled={form.processing} onClick={updateSelectedDate}>{t(selectedAction)}</button>
         </div>

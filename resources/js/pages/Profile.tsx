@@ -1,6 +1,6 @@
 import { t, useLocale } from "../i18n";
 import { keeperDetailRows } from "../lib/keeperDetails";
-import { keeperAvailability, keeperCityNames, keeperLocation } from "../lib/keeperLabels";
+import { bookedLabel, keeperAvailability, keeperCityNames, keeperLocation } from "../lib/keeperLabels";
 import { formatKeeperPrice } from "../lib/pricing";
 import { WeeklySchedule } from "../components/WeeklyHours";
 import { Icon, ContactActions } from "../components/marketplace";
@@ -12,10 +12,15 @@ import type { PublicKeeper, CalendarDay } from "../types/goalkeeper";
 import { navigate as setPage } from "../navigation";
 import { copyTextToClipboard, profileShareTargets } from "../lib/profileSharing";
 import "../../css/profile-improvements.css";
+import "../../css/matches.css";
+import MatchHistory from "../components/MatchHistory";
+import { ProfileCard } from "../components/PlayerCard";
+import type { CardData } from "../types/card";
+import type { PublicMatches } from "../types/matches";
 
 const supportsNativeShare = () => typeof Reflect.get(navigator, "share") === "function";
 
-export default function Profile({ keeper, calendar, selectedDate, today, maxDate, shareUrl, shareTitle, shareDescription, shareImage }: { keeper: PublicKeeper; calendar: CalendarDay[]; selectedDate: string; today: string; maxDate: string; shareUrl: string; shareTitle: string; shareDescription: string; shareImage: string }) {
+export default function Profile({ keeper, calendar, selectedDate, today, maxDate, shareUrl, shareTitle, shareDescription, shareImage, matches, card }: { card?: CardData; matches?: PublicMatches; keeper: PublicKeeper; calendar: CalendarDay[]; selectedDate: string; today: string; maxDate: string; shareUrl: string; shareTitle: string; shareDescription: string; shareImage: string }) {
   useLocale();
   const [date, setDate] = useState(selectedDate);
   const [shareStatus, setShareStatus] = useState("");
@@ -81,7 +86,8 @@ export default function Profile({ keeper, calendar, selectedDate, today, maxDate
       <div className="profile-image"><img src={keeper.photo} alt={keeper.name} />{keeper.verifiedByAdmin && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={16} /> {t("Portier i verifikuar")}</span>}</div>
       <div className="profile-copy">
         <div className="profile-title"><div><span className="available-text"><i /> {keeperAvailability(keeper)}</span><h1>{keeper.name}</h1><p><Icon name="pin" size={18} /> {keeperLocation(keeper)}</p></div><button className="round-heart"><Icon name="heart" /></button></div>
-        <div className="profile-stats">{keeper.experienceYears > 0 && <div><strong>{keeper.experienceYears} {t(keeper.experienceYears === 1 ? "vit" : "vite")}</strong><span>{t("Përvojë e deklaruar")}</span></div>}<div><strong>{keeper.formats.join(" · ")}</strong><span>{t("Formatet e lojës")}</span></div></div>
+        {!!keeper.bookedSlots?.length && <div className="profile-booked"><Icon name="clock" size={20} /><div>{keeper.bookedSlots.slice(0, 3).map(slot => <strong key={`${slot.date}${slot.time}`}>{bookedLabel([slot])}{slot.city && ` · ${slot.city}`}</strong>)}<span>{t("Për orë tjera mund ta kontaktosh.")}</span></div></div>}
+        <div className="profile-stats">{keeper.experienceYears > 0 && <div><strong>{keeper.experienceYears} {t(keeper.experienceYears === 1 ? "vit" : "vite")}</strong><span>{t("Përvojë e deklaruar")}</span></div>}<div><strong>{keeper.formats.join(" · ")}</strong><span>{t("Formatet e lojës")}</span></div>{!!matches?.completed && <div><strong>{matches.completed}</strong><span>{t("Ndeshje të luajtura")}</span></div>}</div>
         <div className="profile-sharing">
           <div className="profile-share-dropdown" onKeyDown={closeShareMenu}>
             <button ref={shareButton} type="button" className="btn btn-primary profile-share-toggle" aria-expanded={shareMenuOpen} aria-controls="profile-share-options" onClick={() => setShareMenuOpen(open => !open)}><Icon name="share" size={18} /> {t("Shpërndaje profilin")}</button>
@@ -101,13 +107,15 @@ export default function Profile({ keeper, calendar, selectedDate, today, maxDate
       </div>
       <aside className="booking-card contact-card"><span>{t("Çmimi për ndeshje")}</span><strong>{formatKeeperPrice(keeper)} <small>{t("/ ndeshje")}</small></strong><hr /><h3>{t("Kontakto direkt")}</h3><p className="contact-intro">{t("Pyete për datën, orën dhe lokacionin. Nuk të duhet llogari.")}</p><ContactActions keeper={keeper} /><p>{t("Pa tarifa · Merruni vesh drejtpërdrejt për pagesën")}</p><div className="cash-note"><Icon name="shield" /><span><strong>{t("Kontakt i drejtpërdrejtë")}</strong><small>{t("Portieri do të konfirmojë disponueshmërinë me mesazh ose telefon.")}</small></span></div></aside>
     </section>
+    {card && <ProfileCard keeper={keeper} card={card} />}
     <section className="section profile-lower">
       <div className="min-w-0"><h2>{t("Disponueshmëria")}</h2><p>{t("Datat e publikuara nga")} {keeper.name.split(" ")[0]}{t(". Konfirmoni orën direkt me portierin.")}</p>
         <form className="form-grid" onSubmit={showDate}><label>{t("Data")}<input required type="date" value={date} onChange={event => setDate(event.target.value)} min={today} max={maxDate} /></label><Button type="submit" variant="outline">{t("Shiko javën")}</Button></form>
-        <div className="week">{calendar.map(day => <button type="button" disabled className={day.available ? "selected" : "off"} key={day.iso} aria-label={`${displayDate(day.iso)}: ${day.available ? t("I lirë") : t("I zënë")}${day.available && day.cityName && (keeper.cities?.length ?? 0) > 1 ? ` · ${day.cityName}` : ""}`}><span>{weekdayShort(day.iso)}</span><strong>{day.date}</strong><small>{day.available ? t("I lirë") : t("I zënë")}</small>{day.available && day.cityName && (keeper.cities?.length ?? 0) > 1 && <small className="week-city">{day.cityName}</small>}</button>)}</div>
+        <div className="week">{calendar.map(day => <button type="button" disabled className={day.available ? "selected" : "off"} key={day.iso} aria-label={`${displayDate(day.iso)}: ${day.available ? t("I lirë") : t("I zënë")}${day.available && day.cityName && (keeper.cities?.length ?? 0) > 1 ? ` · ${day.cityName}` : ""}`}><span>{weekdayShort(day.iso)}</span><strong>{day.date}</strong><small>{day.available ? t("I lirë") : t("I zënë")}</small>{day.available && day.cityName && (keeper.cities?.length ?? 0) > 1 && <small className="week-city">{day.cityName}</small>}{keeper.bookedSlots?.filter(slot => slot.date === day.iso).map(slot => <small className="week-city week-booked" key={slot.time} title={bookedLabel([slot])}>{slot.time}</small>)}</button>)}</div>
         <div className="chips">{keeper.availabilityDates.slice(0, 8).map(day => <button key={day} className="selected" onClick={() => router.get(`/keepers/${keeper.id}`, { date: day }, { preserveScroll: true })}>{displayDate(day)}</button>)}</div>
         {keeper.availabilityDates.length > 8 && <p>{t("Përdor kalendarin për të parë të gjitha 30 ditët.")}</p>}
         {keeper.availabilityDates.length === 0 && <p>{t("Portieri nuk ka publikuar ende data të lira.")}</p>}
+        <MatchHistory matches={matches} />
       </div>
       <div className="min-w-0"><WeeklySchedule hours={keeper.weeklyHours} showCities={(keeper.cities?.length ?? 0) > 1} /><div className="reviews"><div className="reviews-title"><h2>{t("Para se të kontaktoni")}</h2></div><p>{t("Të dhënat plotësohen nga portieri. Platforma nuk verifikon identitetin ose përvojën e tij.")}</p><p>{t("Organizatori dhe portieri merren vesh drejtpërdrejt për mënyrën e pagesës dhe shumën. Gjej portier nuk mbledh, proceson apo transferon pagesat për ndeshje.")}</p></div>
         <details className="reviews profile-report-card"><summary><span>{t("Raporto profilin")}</span><small>{t("Ke vërejtur problem? Na ndihmo duke e raportuar.")}</small></summary><div className="profile-report-body"><p>{t("Raportet shqyrtohen nga ekipi i Gjej portier. Zgjidh arsyen që përshkruan më mirë problemin.")}</p><form className="profile-report-form" onSubmit={submitReport}>

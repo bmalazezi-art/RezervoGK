@@ -8,6 +8,8 @@ use App\Models\Country;
 use App\Models\GoalkeeperProfile;
 use App\Models\MatchFormat;
 use App\Support\AvailabilityCalendar;
+use App\Support\GoalkeeperCard;
+use App\Support\GoalkeeperMatches;
 use App\Support\GoalkeeperPricing;
 use App\Support\ProfileAnalytics;
 use App\Support\ProfilePhoto;
@@ -45,7 +47,7 @@ class GoalkeeperController extends Controller
         }
         $priceLimits = GoalkeeperPricing::filterLimits();
         $maxPrice = $currency ? ($filters['max_price'] ?? $priceLimits[$currency]) : null;
-        $query = GoalkeeperProfile::publiclyVisible()->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'weeklyHours']);
+        $query = GoalkeeperProfile::publiclyVisible()->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours'])->withCompletedMatches();
         if ($currency) {
             $query->where('currency', $currency)->where('price_cents', '<=', GoalkeeperPricing::minorUnits((string) $maxPrice));
         }
@@ -103,7 +105,7 @@ class GoalkeeperController extends Controller
         abort_unless(GoalkeeperProfile::publiclyVisible()->whereKey($keeper->id)->exists(), 404);
         $data = $request->validate(['date' => ['nullable', ...array_slice(AvailabilityCalendar::dateRules(), 1)]]);
         $analytics->record($request, $keeper, 'view');
-        $keeper->load(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'weeklyHours']);
+        $keeper->load(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours']);
 
         $appUrl = rtrim(config('app.url'), '/');
         $profileUrl = $appUrl.$keeper->publicPath();
@@ -116,6 +118,8 @@ class GoalkeeperController extends Controller
 
         return Inertia::render('Profile', [
             'keeper' => (new GoalkeeperProfileResource($keeper))->resolve(),
+            'matches' => app(GoalkeeperMatches::class)->publicSummary($keeper),
+            'card' => app(GoalkeeperCard::class)->for($keeper),
             'shareTitle' => $title,
             'shareUrl' => $profileUrl,
             'shareDescription' => $description,

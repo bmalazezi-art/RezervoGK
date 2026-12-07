@@ -5,27 +5,10 @@ import { formatKeeperPrice } from "../lib/pricing";
 import { keeperCityNames } from "../lib/keeperLabels";
 import { KEEPER_LEVELS } from "../lib/keeperDetails";
 import type { PublicKeeper } from "../types/goalkeeper";
+import { fit, loadImage, roundRect, saveImage, toPng } from "../lib/canvas";
 
 const W = 1080, H = 1920;
 const NAVY = "#071a18", LIME = "#baff29";
-
-const loadImage = (src: string) => new Promise<HTMLImageElement | null>(resolve => {
-  const image = new Image();
-  image.crossOrigin = "anonymous";
-  image.onload = () => resolve(image);
-  image.onerror = () => resolve(null);
-  image.src = src;
-});
-
-function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h: number, r: number) {
-  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
-}
-
-/** Largest font size (down to min) at which the text fits the width. */
-function fit(ctx: CanvasRenderingContext2D, text: string, weight: number, family: string, size: number, maxWidth: number, min = 30) {
-  for (; size > min; size -= 2) { ctx.font = `${weight} ${size}px ${family}`; if (ctx.measureText(text).width <= maxWidth) break; }
-  return size;
-}
 
 /** Draws a 9:16 story image of the profile: photo, name, cities, level, price and the profile link. */
 export async function drawStoryCard(keeper: PublicKeeper, origin: string, locale: Locale): Promise<HTMLCanvasElement | null> {
@@ -78,8 +61,6 @@ export async function drawStoryCard(keeper: PublicKeeper, origin: string, locale
   return canvas;
 }
 
-const toPng = (canvas: HTMLCanvasElement) => new Promise<Blob | null>(resolve => canvas.toBlob(resolve, "image/png"));
-
 /** Button and preview for the story image: share it straight to Instagram/TikTok on phones, download it elsewhere.
  * The preview is the canvas itself; the PNG is only encoded when it is shared or downloaded, since that is the slow part. */
 export function StoryCardButton({ keeper, disabled = false }: { keeper: PublicKeeper; disabled?: boolean }) {
@@ -108,7 +89,7 @@ export function StoryCardButton({ keeper, disabled = false }: { keeper: PublicKe
     if (!blob) setStatus(t("Karta nuk u krijua. Provo përsëri."));
     return blob;
   };
-  const save = (blob: Blob) => { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = fileName; a.click(); setTimeout(() => URL.revokeObjectURL(url), 10_000); };
+  const save = (blob: Blob) => saveImage(blob, fileName);
   const download = async () => { const blob = await png(); if (blob) save(blob); };
   const share = async () => {
     const blob = await png(); if (!blob) return;
