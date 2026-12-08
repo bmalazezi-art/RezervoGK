@@ -45,7 +45,7 @@ function MatchForm({ keeperId, currency, cities, cityId, matches, editing, onClo
   };
   const errors = form.errors as Record<string, string>;
   return <form className="panel match-form" onSubmit={submit} aria-labelledby="match-form-heading">
-    <div className="match-form-head"><div><h2 id="match-form-heading" ref={heading} tabIndex={-1}>{match ? t("Ndrysho ndeshjen") : t("Got Booked")}</h2>
+    <div className="match-form-head"><div><h2 id="match-form-heading" ref={heading} tabIndex={-1}>{match ? t("Ndrysho ndeshjen") : t("U rezervova")}</h2>
       <p>{t("Të thirrën për ndeshje? Ruaje për 5 sekonda.")}</p></div>
       <button type="button" className="match-form-close" aria-label={t("Mbyll")} onClick={onClose}><Icon name="close" /></button></div>
     <div className="match-steps">
@@ -92,7 +92,7 @@ export default function MatchManager({ startBooking = false, ...props }: Props) 
   return <div className="match-manager">
     <div className="match-manager-head"><MatchActivity counts={matches.counts} /></div>
     {editing && <MatchForm key={editing.match?.id ?? "new"} {...props} editing={editing} onClose={() => setEditing(null)} />}
-    {matches.items.length === 0 && !editing && <div className="panel match-empty"><h2>{t("Ende pa ndeshje")}</h2><p>{t("Kur një ekip të të thërrasë dhe pranon, prek Got Booked. Pas ndeshjes konfirmoje dhe hyn në renditje.")}</p></div>}
+    {matches.items.length === 0 && !editing && <div className="panel match-empty"><h2>{t("Ende pa ndeshje")}</h2><p>{t("Kur një ekip të të thërrasë dhe pranon, prek „U rezervova“. Pas ndeshjes konfirmoje dhe hyn në renditje.")}</p></div>}
     {groups.map(([title, items]) => items.length > 0 && <section className="panel match-group" key={title}><h2>{t(title)}</h2>
       <ul>{items.map(match => <li key={match.id} className={`match-row is-${match.status}`}>
         <div className="match-date"><span>{weekdayShort(match.date)}</span><strong>{match.date.slice(8)}</strong></div>

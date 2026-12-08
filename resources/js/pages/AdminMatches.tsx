@@ -22,7 +22,7 @@ export default function AdminMatches({ matches, search, days, recent, totals, ke
   const maxDay = Math.max(1, ...days.map(day => day.count));
   const review = (item: Item, decision: "approve" | "reject") => router.patch(`/admin/matches/${item.id}`, { decision }, { preserveScroll: true });
   return <main className="page-main dashboard-page admin-dashboard">
-    <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{t("Rezervimet")}</h1><p>{t("Sa e përdorin portierët butonin Got Booked dhe sa ndeshje kanë luajtur.")}</p></div></div>
+    <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{t("Rezervimet")}</h1><p>{t("Sa e përdorin portierët butonin „U rezervova“ dhe sa ndeshje kanë luajtur.")}</p></div></div>
     <section className="section admin-verifications"><AuthStatus />
       {matches.length > 0 && <><div className="panel-head"><div><h2>{t("Rezervimet për miratim")}</h2><span>{t("Rezervimi i tretë i një portieri në të njëjtën ditë pret këtu. Pa miratim nuk shfaqet dhe nuk numërohet.")}</span></div></div>
         <div className="verification-queue">{matches.map(item => <article className="panel verification-queue-item" key={item.id}>
@@ -39,11 +39,11 @@ export default function AdminMatches({ matches, search, days, recent, totals, ke
       </div>
       <article className="panel"><div className="panel-head"><div><h2>{t("Sipas portierit")}</h2><span>{t("Krejt koha, prej atij që e përdor më së shumti.")}</span></div></div>
         <form className="match-search" onSubmit={event => { event.preventDefault(); router.get("/admin/matches", name.trim() ? { search: name.trim() } : {}, { preserveScroll: true, preserveState: true }); }}><input type="search" value={name} maxLength={100} aria-label={t("Kërko sipas emrit")} placeholder={t("Kërko sipas emrit")} onChange={event => setName(event.target.value)} /><button className="btn btn-outline" type="submit">{t("Kërko")}</button></form>
-        {keepers.data.length ? <div className="admin-table-wrap"><table className="admin-user-table match-table"><thead><tr><th>{t("Portieri")}</th><th>Got Booked</th><th>{t("Të luajtura")}</th><th>{t("Të ardhshme")}</th><th>{t("Pa konfirmuar")}</th><th>{t("Të anuluara")}</th><th>{t("7 ditët e fundit")}</th><th>{t("Hera e fundit")}</th></tr></thead>
+        {keepers.data.length ? <div className="admin-table-wrap"><table className="admin-user-table match-table"><thead><tr><th>{t("Portieri")}</th><th>{t("U rezervova")}</th><th>{t("Të luajtura")}</th><th>{t("Të ardhshme")}</th><th>{t("Pa konfirmuar")}</th><th>{t("Të anuluara")}</th><th>{t("7 ditët e fundit")}</th><th>{t("Hera e fundit")}</th></tr></thead>
           <tbody>{keepers.data.map(row => <tr key={row.id}><td><Link href={`/admin/goalkeepers/${row.id}`}>{row.name}</Link><small>{row.city}</small></td><td><strong>{row.recorded}</strong></td><td><strong>{row.played}</strong></td><td>{row.upcoming}</td><td>{row.unconfirmed}</td><td>{row.cancelled}</td><td>{row.week}</td><td>{displayDate(row.last)}</td></tr>)}</tbody></table></div> : <p className="admin-empty">{search ? t("Asnjë portier me këtë emër nuk ka rezervime.") : t("Ende s'ka rezervime.")}</p>}
         <nav className="admin-pagination" aria-label={t("Faqet e profileve")}>{keepers.prev_page_url && <Link href={keepers.prev_page_url}>{t("Më parë")}</Link>}{keepers.next_page_url && <Link href={keepers.next_page_url}>{t("Më pas")}</Link>}</nav>
       </article>
-      <article className="panel"><div className="panel-head"><div><h2>{t("Rezervime sipas ditës")}</h2><span>{t("Sa herë u shënua Got Booked në 14 ditët e fundit.")}</span></div></div>
+      <article className="panel"><div className="panel-head"><div><h2>{t("Rezervime sipas ditës")}</h2><span>{t("Sa herë u shënua „U rezervova“ në 14 ditët e fundit.")}</span></div></div>
         <ul className="admin-analytics-bars">{days.map(day => <li key={day.date}><span>{weekdayShort(day.date)} {displayDate(day.date)}</span><div className="admin-analytics-bar-track"><i style={{ width: `${day.count / maxDay * 100}%` }} /></div><strong>{day.count}</strong></li>)}</ul>
       </article>
       {recent.length > 0 && <article className="panel"><div className="panel-head"><div><h2>{t("Rezervimet e fundit")}</h2></div></div>
