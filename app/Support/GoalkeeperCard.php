@@ -36,19 +36,12 @@ class GoalkeeperCard
         $rank = $face['matches'] > 0
             ? $this->rankings->ranked('top', null, (int) $profile->city->country_id)->search(fn (array $row) => $row['id'] === $profile->id) : false;
 
-        return [...$face, 'rank' => $rank === false ? null : $rank + 1, 'inSearch' => (bool) $profile->card_in_search];
-    }
-
-    /** What search shows instead of the photo, only when the goalkeeper chose it. */
-    public function forSearch(GoalkeeperProfile $profile): ?array
-    {
-        return $profile->card_in_search ? $this->face($profile) : null;
+        return [...$face, 'rank' => $rank === false ? null : $rank + 1];
     }
 
     private function face(GoalkeeperProfile $profile): array
     {
-        $completed = (int) ($profile->getAttributes()['completed_matches_count']
-            ?? $profile->matches()->where('status', GoalkeeperMatch::COMPLETED)->count());
+        $completed = $profile->matches()->where('status', GoalkeeperMatch::COMPLETED)->count();
         $verified = $profile->verified_at !== null;
 
         return [

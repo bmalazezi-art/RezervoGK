@@ -9,7 +9,6 @@ import type { Page } from "../navigation";
 import { dateFromToday } from "../lib/dates";
 import { whatsappMessage } from "../lib/contactMessage";
 import { CityOptionsByCountry, CountryOptions } from "./CountryOptions";
-import { PlayerCard } from "./PlayerCard";
 import type { Keeper, CityOption, CountryOption } from "../types/goalkeeper";
 
 export const Icon = ({ name, size = 20 }: { name: string; size?: number }) => {
@@ -160,17 +159,15 @@ export function ContactActions({ keeper, compact = false }: { keeper: Keeper; co
 export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; onOpen: () => void; requestedDate?: string }) {
   useLocale();
   const booked = keeperBooked(keeper, requestedDate);
-  const card = keeper.searchCard;
-  return <article className={`keeper-card${card ? ` has-player-card tier-${card.tier}` : ""}`} onClick={onOpen}>
+  return <article className="keeper-card" onClick={onOpen}>
     <div className="keeper-image">
-      {card ? <PlayerCard keeper={keeper} card={card} compact /> : <img src={keeper.photo} alt={t(":name, portier në :city", { name: keeper.name, city: keeperLocation(keeper) })} />}
+      <img src={keeper.photo} alt={t(":name, portier në :city", { name: keeper.name, city: keeperLocation(keeper) })} />
       <span className={`available-dot${requestedDate && !keeper.availableOnRequestedDate ? " unavailable" : ""}`}><i /> {keeperAvailability(keeper, requestedDate)}</span>
-      {keeper.verifiedByAdmin && !card && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={15} /> {t("Portier i verifikuar")}</span>}
+      {keeper.verifiedByAdmin && <span className="verified-photo-badge" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={15} /> {t("Portier i verifikuar")}</span>}
       <button className="heart" aria-label={t("Ruaje")} onClick={(e) => e.stopPropagation()}><Icon name="heart" size={19} /></button>
     </div>
     <div className="keeper-info">
       <div className="card-top"><div><h3>{keeper.name}</h3><p><Icon name="pin" size={15} /> {keeperLocation(keeper)}</p></div><strong>{formatKeeperPrice(keeper)}<small>{t("/ndeshje")}</small></strong></div>
-      {card?.verified && <span className="card-verified" title={t("Emri dhe fotografia u kontrolluan nga Gjej portier")}><Icon name="check" size={13} /> {t("Portier i verifikuar")}</span>}
       {booked && <p className="keeper-booked"><Icon name="clock" size={14} /> {booked}</p>}
       <div className="card-meta"><span>{t("Formatet e lojës")}</span><span>{keeper.formats.join(" · ")}</span></div>
       {/* Cards send people into the profile (WhatsApp and call live there), so every visit counts as a profile view. */}

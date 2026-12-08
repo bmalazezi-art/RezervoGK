@@ -8,7 +8,7 @@ export interface CardData {
   tier: CardTier;
   verified: boolean; matches: number; countryCode: string;
   /** Only on the profile and dashboard, not in search results. */
-  rank?: number | null; inSearch?: boolean;
+  rank?: number | null;
 }
 export interface CardRules { weights: Record<CardStat, number>; min: number; max: number; budget: number; silver: number; gold: number; elite: number }
 

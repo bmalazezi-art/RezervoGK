@@ -42,7 +42,7 @@ class CityPageController extends Controller
         abort_unless($city, 404);
         $query = GoalkeeperProfile::publiclyVisible()->servingCity($city->id);
         $total = (clone $query)->count();
-        $keepers = $query->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours'])->withCompletedMatches()
+        $keepers = $query->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours'])
             ->orderByDesc('is_featured')->orderByRaw('verified_at IS NULL')->orderBy('id')->limit(self::MAX_KEEPERS)->get();
         $nearby = $this->cities()->where('country_id', $city->country_id)->reject(fn (City $other) => $other->is($city))
             ->map(fn (City $other) => $this->cityData($other))->values()->all();

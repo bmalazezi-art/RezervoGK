@@ -9,7 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
 
-/** Saves the attributes a goalkeeper gives themselves on the player card, and where the card is shown. */
+/** Saves the attributes a goalkeeper gives themselves on the player card. */
 class GoalkeeperCardController extends Controller
 {
     public function update(Request $request, GoalkeeperProfile $keeper): RedirectResponse
@@ -24,14 +24,5 @@ class GoalkeeperCardController extends Controller
         $keeper->forceFill(['card_stats' => $stats])->save();
 
         return to_route('dashboard')->with('status', __('Karta u ruajt.'));
-    }
-
-    public function search(Request $request, GoalkeeperProfile $keeper): RedirectResponse
-    {
-        Gate::authorize('update', $keeper);
-        $data = $request->validate(['card_in_search' => ['required', 'boolean']]);
-        $keeper->forceFill($data)->save();
-
-        return to_route('dashboard');
     }
 }

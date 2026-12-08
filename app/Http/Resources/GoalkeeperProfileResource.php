@@ -3,7 +3,6 @@
 namespace App\Http\Resources;
 
 use App\Support\AvailabilityCalendar;
-use App\Support\GoalkeeperCard;
 use App\Support\GoalkeeperMatches;
 use App\Support\GoalkeeperPricing;
 use App\Support\Locales;
@@ -45,7 +44,6 @@ class GoalkeeperProfileResource extends JsonResource
             'priceAmount' => GoalkeeperPricing::amount($this->price_cents), 'priceMinor' => $this->price_cents, 'currency' => $this->currency,
             'formats' => $this->matchFormats->pluck('code')->all(),
             'photo' => ProfilePhoto::url($this->photo_path, $this->photo_url),
-            'searchCard' => app(GoalkeeperCard::class)->forSearch($this->resource),
             'available' => $label, 'availableOn' => $first,
             'availabilityKind' => $first === $today->toDateString() ? 'today' : ($first === $today->addDay()->toDateString() ? 'tomorrow' : ($first ? 'date' : 'none')),
             'availabilityDates' => $dates,

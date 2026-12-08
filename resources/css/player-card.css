@@ -78,31 +78,3 @@
   .player-card-frame, .player-card-shine::after, .card-dialog { animation: none; }
   .player-card-frame { transform: none; }
 }
-
-/* Search results: the player card takes the place of the photo, on a dark stage so it stands out between photos.
-   Photos in the same row grow to the same height. */
-.keeper-grid.browse-grid .keeper-card:nth-child(n) { display: flex; flex-direction: column; }
-.keeper-grid.browse-grid .keeper-card .keeper-image { flex: 1 0 auto; }
-.keeper-grid.browse-grid .keeper-card .keeper-image > img { position: absolute; inset: 0; }
-.keeper-card.has-player-card { background: var(--navy); color: white; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--card-glow) 55%, transparent), 0 12px 32px rgba(7, 26, 24, .22); }
-.keeper-grid.browse-grid .has-player-card .keeper-image { display: grid; place-items: start center; height: auto; padding: 48px 12px 2px; background: radial-gradient(90% 70% at 50% 45%, #1d574a, transparent), var(--navy); }
-.has-player-card .player-card { max-width: 204px; }
-.card-verified { display: inline-flex; align-items: center; gap: 4px; margin: 2px 0 8px; padding: 5px 10px 5px 7px; border-radius: 99px; background: var(--green); color: var(--navy); font-size: 11px; font-weight: 800; line-height: 1.1; }
-.card-verified svg { flex: none; stroke-width: 3; }
-:where(.has-player-card) .heart { color: var(--ink); }
-.has-player-card .card-top h3 { color: white; }
-.has-player-card .card-top p, .has-player-card .card-top strong small, .has-player-card .card-meta { color: #a9bab4; }
-.has-player-card .card-meta { border-color: rgba(255, 255, 255, .12); }
-.has-player-card .card-view-profile { background: var(--green); color: var(--navy); }
-
-.card-search-choice > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
-.card-search-choice button { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 64px; padding: 9px 11px; border: 2px solid var(--soft); border-radius: 13px; background: white; color: var(--ink); font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
-.card-search-choice button[aria-pressed="true"] { border-color: var(--green-dark); background: #f7fce9; }
-.card-search-choice img, .card-search-choice i { flex: none; width: 32px; height: 42px; border-radius: 7px; object-fit: cover; }
-.card-search-choice i { border-radius: 6px 6px 11px 11px; background: linear-gradient(135deg, var(--card-glow), #0b1d1a 150%); }
-
-@media (max-width: 640px) {
-  .keeper-grid.browse-grid .has-player-card .keeper-image { padding: 50px 8px 0; }
-  .has-player-card .player-card { max-width: 146px; }
-  .keeper-grid .has-player-card .available-dot { top: 14px; bottom: auto; max-width: calc(100% - 62px); }
-}

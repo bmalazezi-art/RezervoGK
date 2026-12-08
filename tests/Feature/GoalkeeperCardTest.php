@@ -48,21 +48,14 @@ class GoalkeeperCardTest extends TestCase
         $this->assertSame(100, array_sum(GoalkeeperCard::WEIGHTS));
     }
 
-    public function test_search_shows_the_card_only_when_the_goalkeeper_chose_it(): void
+    public function test_search_and_the_home_page_show_the_photo_never_the_card(): void
     {
         $this->withoutVite();
-        $keeper = $this->keeper();
-        $url = "/keepers/{$keeper->id}/card/search";
-        $this->get('/browse')->assertInertia(fn (Assert $page) => $page->where('keepers.0.searchCard', null));
-
-        $this->put($url, ['card_in_search' => true])->assertRedirect('/login');
-        $this->actingAs($this->keeper()->user)->put($url, ['card_in_search' => true])->assertForbidden();
-        $this->actingAs($keeper->user)->put($url, ['card_in_search' => 'maybe'])->assertSessionHasErrors('card_in_search');
-        $this->put($url, ['card_in_search' => true])->assertSessionHasNoErrors()->assertRedirect('/dashboard');
-        $this->get('/browse')->assertInertia(fn (Assert $page) => $page->where('keepers.0.searchCard.tier', 'bronze'));
-        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('card.inSearch', true));
-        $this->put($url, ['card_in_search' => false]);
-        $this->get('/browse')->assertInertia(fn (Assert $page) => $page->where('keepers.0.searchCard', null));
+        // Some goalkeepers chose the card for search while that was possible.
+        $this->keeper()->forceFill(['card_in_search' => true])->save();
+        foreach (['/', '/browse'] as $url) {
+            $this->get($url)->assertInertia(fn (Assert $page) => $page->has('keepers.0.photo')->missing('keepers.0.searchCard'));
+        }
     }
 
     public function test_the_card_design_is_earned_with_verification_matches_and_the_monthly_ranking(): void

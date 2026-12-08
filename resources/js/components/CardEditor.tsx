@@ -1,5 +1,5 @@
-import { router, useForm } from "@inertiajs/react";
-import { useState, type FormEvent } from "react";
+import { useForm } from "@inertiajs/react";
+import { type FormEvent } from "react";
 import { t, ui, useLocale } from "../i18n";
 import { cardStats, tierLabels, type CardData, type CardRules, type CardStat, type CardTier } from "../types/card";
 import type { PublicKeeper } from "../types/goalkeeper";
@@ -17,8 +17,6 @@ export default function CardEditor({ keeper, card, rules, canShare }: { keeper: 
   // Stops at the budget instead of letting a slider run past it.
   const change = (key: CardStat, value: number) => form.setData(key, Math.min(value, form.data[key] + Math.max(left, 0)));
   const submit = (event: FormEvent) => { event.preventDefault(); form.put(`/keepers/${keeper.id}/card`, { preserveScroll: true, onSuccess: () => form.setDefaults() }); };
-  const [saving, setSaving] = useState(false);
-  const showInSearch = (value: boolean) => router.put(`/keepers/${keeper.id}/card/search`, { card_in_search: value }, { preserveScroll: true, preserveState: true, onStart: () => setSaving(true), onFinish: () => setSaving(false) });
   const error = Object.values(form.errors as Record<string, string>)[0];
   const tiers: [CardTier, string][] = [
     ["bronze", t("Çdo portier")], ["silver", t("Profil i verifikuar ose :count ndeshje", { count: rules.silver })],
@@ -29,9 +27,6 @@ export default function CardEditor({ keeper, card, rules, canShare }: { keeper: 
     <div className="card-editor-stage"><PlayerCard keeper={keeper} card={preview} />
       {unsaved ? <p>{t("Ruaje kartën, pastaj shpërndaje.")}</p> : canShare ? <CardShare keeper={keeper} card={card} /> : <p>{t("Karta mund të shpërndahet kur profili yt është publik.")}</p>}</div>
     <div className="card-editor-side">
-      <section className="panel card-search-choice"><h2>{t("Çka shohin organizatorët te kërkimi?")}</h2>
-        <div role="group" aria-label={t("Çka shohin organizatorët te kërkimi?")}>{([[false, "Fotoja e profilit"], [true, "Karta e portierit"]] as const).map(([value, label]) => <button key={label} type="button" aria-pressed={Boolean(card.inSearch) === value} disabled={saving} onClick={() => { if (Boolean(card.inSearch) !== value) showInSearch(value); }}>{value ? <i className={`tier-${card.tier}`} /> : <img src={keeper.photo} alt="" />}<span>{t(label)}</span></button>)}</div>
-      </section>
       <form className="panel card-editor-form" onSubmit={submit}><div className="card-editor-head"><div><h2>{t("Aftësitë e tua")}</h2><p>{t("Vlerësohu vetë, sinqerisht. Në kartë shkruan që është vetëvlerësim.")}</p></div><div className="card-points"><strong>{left}</strong><span>{t("pikë të mbetura")}</span></div></div>
         {cardStats.map(([key, name]) => <label key={key} className="card-slider"><span><b>{key.toUpperCase()}</b> {t(name)}</span><output>{form.data[key]}</output><input type="range" min={rules.min} max={rules.max} value={form.data[key]} onChange={event => change(key, Number(event.target.value))} /></label>)}
         {error && <p className="card-editor-error" role="alert">{ui(error)}</p>}

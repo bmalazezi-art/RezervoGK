@@ -75,12 +75,12 @@ async function ready() {
   await Promise.all(["800 90px Manrope", "700 40px 'DM Sans'", "500 40px 'DM Sans'"].map(font => document.fonts.load(font).catch(() => null)));
 }
 
-export async function drawPlayerCard(canvas: HTMLCanvasElement, keeper: Keeper, card: CardData, locale: Locale, isCurrent = () => true, compact = false): Promise<boolean> {
+export async function drawPlayerCard(canvas: HTMLCanvasElement, keeper: Keeper, card: CardData, locale: Locale, isCurrent = () => true): Promise<boolean> {
   const [photo, mark] = await Promise.all([hasPhoto(keeper.photo) ? loadImage(keeper.photo) : null, loadImage("/brand/gjej-portier-mark-lime.svg"), ready()]);
   const ctx = canvas.getContext("2d");
   if (!ctx || !isCurrent()) return false;
   // In search the card is small: fewer pixels, larger text, and the city stands next to it.
-  const size = compact ? .7 : 1; canvas.width = CARD_W * size; canvas.height = CARD_H * size; ctx.scale(size, size);
+  canvas.width = CARD_W; canvas.height = CARD_H;
   const tr = (key: string) => tIn(locale, key).toLocaleUpperCase(locale);
   const theme = THEMES[card.tier];
   ctx.textBaseline = "alphabetic";
@@ -133,27 +133,27 @@ export async function drawPlayerCard(canvas: HTMLCanvasElement, keeper: Keeper, 
   roundRect(ctx, CARD_W - tw - 56, 62, tw, 46, 23); ctx.fillStyle = "rgba(3,12,11,.72)"; ctx.fill(); ctx.fillStyle = theme.edge[0]; ctx.fillText(tier, CARD_W - 56 - tw / 2, 94);
 
   // Name and place.
-  ctx.fillStyle = theme.ink; const name = keeper.name.toLocaleUpperCase(locale); fit(ctx, name, 800, "Manrope, sans-serif", compact ? 92 : 68, CARD_W - (compact ? 80 : 110)); ctx.fillText(name, CARD_W / 2, compact ? 728 : 700);
-  ctx.fillStyle = theme.soft; const place = `${keeper.cityName ?? ""}, ${tIn(locale, keeper.countryName ?? "")}`; if (!compact) { fit(ctx, place, 700, "'DM Sans', sans-serif", 30, CARD_W - 140, 20); ctx.fillText(place, CARD_W / 2, 742); }
+  ctx.fillStyle = theme.ink; const name = keeper.name.toLocaleUpperCase(locale); fit(ctx, name, 800, "Manrope, sans-serif", 68, CARD_W - 110); ctx.fillText(name, CARD_W / 2, 700);
+  ctx.fillStyle = theme.soft; const place = `${keeper.cityName ?? ""}, ${tIn(locale, keeper.countryName ?? "")}`; fit(ctx, place, 700, "'DM Sans', sans-serif", 30, CARD_W - 140, 20); ctx.fillText(place, CARD_W / 2, 742);
   ctx.fillStyle = gradient(ctx, ["rgba(255,255,255,0)", theme.accent, "rgba(255,255,255,0)"], 80, 0, CARD_W - 80, 0); ctx.fillRect(80, 764, CARD_W - 160, 3);
 
   // Own ratings when given; otherwise only facts from the profile, never made-up numbers.
   const cell = (label: string, value: string, index: number, columns: number, top: number) => {
-    const x = CARD_W / 2 + (index % columns - (columns - 1) / 2) * (compact ? 222 : 190), row = top + Math.floor(index / columns) * 72;
-    ctx.textAlign = "right"; ctx.fillStyle = theme.ink; ctx.font = `800 ${compact ? 62 : 48}px Manrope, sans-serif`; ctx.fillText(value, x - 4, row);
-    ctx.textAlign = "left"; ctx.fillStyle = theme.soft; ctx.font = `800 ${compact ? 38 : 27}px Manrope, sans-serif`; ctx.fillText(label, x + 8, row - 4);
+    const x = CARD_W / 2 + (index % columns - (columns - 1) / 2) * 190, row = top + Math.floor(index / columns) * 72;
+    ctx.textAlign = "right"; ctx.fillStyle = theme.ink; ctx.font = `800 48px Manrope, sans-serif`; ctx.fillText(value, x - 4, row);
+    ctx.textAlign = "left"; ctx.fillStyle = theme.soft; ctx.font = `800 27px Manrope, sans-serif`; ctx.fillText(label, x + 8, row - 4);
   };
   if (card.stats) {
     const stats = card.stats;
-    cardStats.forEach(([key], index) => cell(key.toUpperCase(), String(stats[key]), index, 3, compact ? 836 : 826));
-    ctx.textAlign = "center"; ctx.fillStyle = theme.soft; ctx.font = `700 ${compact ? 34 : 20}px 'DM Sans', sans-serif`; ctx.fillText(tr("Vetëvlerësim"), CARD_W / 2, compact ? 958 : 934);
+    cardStats.forEach(([key], index) => cell(key.toUpperCase(), String(stats[key]), index, 3, 826));
+    ctx.textAlign = "center"; ctx.fillStyle = theme.soft; ctx.font = `700 20px 'DM Sans', sans-serif`; ctx.fillText(tr("Vetëvlerësim"), CARD_W / 2, 934);
   } else {
     const facts = [[tr("Ndeshje"), String(card.matches)], [tr("Vite përvojë"), String(keeper.experienceYears ?? 0)]].filter(([, value]) => value !== "0");
     ctx.textAlign = "center";
-    facts.forEach(([label, value], index) => { const x = CARD_W / 2 + (index - (facts.length - 1) / 2) * 260; ctx.fillStyle = theme.ink; ctx.font = `800 ${compact ? 72 : 62}px Manrope, sans-serif`; ctx.fillText(value, x, 838); ctx.fillStyle = theme.soft; ctx.font = `700 ${compact ? 34 : 24}px 'DM Sans', sans-serif`; ctx.fillText(label, x, compact ? 880 : 874); });
-    ctx.fillStyle = theme.ink; ctx.font = `800 ${compact ? 40 : 30}px Manrope, sans-serif`; ctx.fillText(keeper.formats.join(" · "), CARD_W / 2, facts.length ? (compact ? 934 : 924) : 850);
+    facts.forEach(([label, value], index) => { const x = CARD_W / 2 + (index - (facts.length - 1) / 2) * 260; ctx.fillStyle = theme.ink; ctx.font = `800 62px Manrope, sans-serif`; ctx.fillText(value, x, 838); ctx.fillStyle = theme.soft; ctx.font = `700 24px 'DM Sans', sans-serif`; ctx.fillText(label, x, 874); });
+    ctx.fillStyle = theme.ink; ctx.font = `800 30px Manrope, sans-serif`; ctx.fillText(keeper.formats.join(" · "), CARD_W / 2, facts.length ? 924 : 850);
   }
-  if (mark && !(compact && card.stats)) { ctx.beginPath(); ctx.arc(CARD_W / 2, 990, 36, 0, Math.PI * 2); ctx.fillStyle = "#071a18"; ctx.fill(); ctx.drawImage(mark, CARD_W / 2 - 23, 967, 46, 46); }
+  if (mark) { ctx.beginPath(); ctx.arc(CARD_W / 2, 990, 36, 0, Math.PI * 2); ctx.fillStyle = "#071a18"; ctx.fill(); ctx.drawImage(mark, CARD_W / 2 - 23, 967, 46, 46); }
   ctx.restore();
 
   // Two bevelled edges.

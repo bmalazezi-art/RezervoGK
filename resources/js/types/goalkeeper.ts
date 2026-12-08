@@ -1,4 +1,3 @@
-import type { CardData } from "./card";
 import type { PriceCurrency } from "../lib/pricing";
 import type { WeeklyHour } from "../components/WeeklyHours";
 
@@ -23,8 +22,6 @@ export interface Keeper {
   currency: PriceCurrency;
   formats: string[];
   photo: string;
-  /** Shown in search instead of the photo when the goalkeeper chose the card. */
-  searchCard?: CardData | null;
   experienceYears?: number;
   available: string;
   phone: string;

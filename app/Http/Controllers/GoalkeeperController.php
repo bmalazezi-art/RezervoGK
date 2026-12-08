@@ -47,7 +47,7 @@ class GoalkeeperController extends Controller
         }
         $priceLimits = GoalkeeperPricing::filterLimits();
         $maxPrice = $currency ? ($filters['max_price'] ?? $priceLimits[$currency]) : null;
-        $query = GoalkeeperProfile::publiclyVisible()->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours'])->withCompletedMatches();
+        $query = GoalkeeperProfile::publiclyVisible()->with(['city.country', 'additionalCities', 'contact', 'matchFormats', 'upcomingAvailabilities', 'upcomingAvailabilityExceptions', 'upcomingBookedMatches.city', 'weeklyHours']);
         if ($currency) {
             $query->where('currency', $currency)->where('price_cents', '<=', GoalkeeperPricing::minorUnits((string) $maxPrice));
         }

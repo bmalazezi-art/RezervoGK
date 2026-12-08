@@ -4,14 +4,14 @@ import { saveImage, toPng } from "../lib/canvas";
 import { keeperAvailability } from "../lib/keeperLabels";
 import { CARD_H, CARD_W, drawCardPoster, drawPlayerCard, type ShareFormat } from "../lib/playerCard";
 import { cardStats, tierLabels, type CardData } from "../types/card";
-import type { Keeper, PublicKeeper } from "../types/goalkeeper";
+import type { PublicKeeper } from "../types/goalkeeper";
 import { Button, Icon } from "./marketplace";
 import "../../css/player-card.css";
 
 type CardProps = { keeper: PublicKeeper; card: CardData };
 
 /** The card itself. It leans towards the pointer and a shine runs over it; with reduced motion it stays still. */
-export function PlayerCard({ keeper, card, compact = false }: { keeper: Keeper; card: CardData; compact?: boolean }) {
+export function PlayerCard({ keeper, card }: CardProps) {
   const locale = useLocale();
   const canvas = useRef<HTMLCanvasElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -19,7 +19,7 @@ export function PlayerCard({ keeper, card, compact = false }: { keeper: Keeper; 
   const look = JSON.stringify([card, keeper.photo, keeper.name, keeper.cityName, keeper.formats, locale]);
   useEffect(() => {
     const run = ++drawing.current;
-    if (canvas.current) void drawPlayerCard(canvas.current, keeper, card, locale, () => run === drawing.current, compact);
+    if (canvas.current) void drawPlayerCard(canvas.current, keeper, card, locale, () => run === drawing.current);
     return () => { drawing.current++; };
     // eslint-disable-next-line react-hooks/exhaustive-deps -- "look" holds everything that is drawn
   }, [look]);

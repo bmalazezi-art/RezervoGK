@@ -148,7 +148,6 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
     Route::post('/keepers/{keeper}/availability', [AvailabilityController::class, 'store'])->name('availability.store');
     Route::delete('/keepers/{keeper}/availability/{date}', [AvailabilityController::class, 'destroy'])->name('availability.destroy');
     Route::put('/keepers/{keeper}/card', [GoalkeeperCardController::class, 'update'])->whereNumber('keeper')->middleware('throttle:30,1')->name('keepers.card.update');
-    Route::put('/keepers/{keeper}/card/search', [GoalkeeperCardController::class, 'search'])->whereNumber('keeper')->middleware('throttle:30,1')->name('keepers.card.search');
     Route::prefix('/keepers/{keeper}/matches')->whereNumber(['keeper', 'match'])->middleware('throttle:60,1')->group(function () {
         Route::post('/', [GoalkeeperMatchController::class, 'store'])->name('keepers.matches.store');
         Route::put('/{match}', [GoalkeeperMatchController::class, 'update'])->name('keepers.matches.update');
