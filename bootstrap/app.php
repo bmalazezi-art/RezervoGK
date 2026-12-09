@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\DisableLaunchPayments;
 use App\Http\Middleware\HandleInertiaRequests;
 use App\Http\Middleware\ResolveErrorLocale;
@@ -17,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withCommands([__DIR__.'/../app/Console/Commands'])
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(AddSecurityHeaders::class);
         $middleware->append(ResolveErrorLocale::class);
         $middleware->append(DisableLaunchPayments::class);
         $middleware->web(append: [SetLocale::class, HandleInertiaRequests::class]);
