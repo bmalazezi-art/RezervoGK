@@ -47,6 +47,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('registration', fn (Request $request) => Limit::perMinute(5)->by($request->ip()));
         RateLimiter::for('country-interest', fn (Request $request) => Limit::perHour(5)->by(hash('sha256', (string) $request->ip())));
         RateLimiter::for('profile-reports', fn (Request $request) => Limit::perHour(5)->by(hash('sha256', (string) $request->ip())));
+        // Contact clicks are only deduplicated per session, so a client that drops its cookies could inflate a goalkeeper's numbers.
+        RateLimiter::for('profile-analytics', fn (Request $request) => [
+            Limit::perMinute(10)->by('minute:'.hash('sha256', (string) $request->ip())),
+            Limit::perDay(100)->by('day:'.hash('sha256', (string) $request->ip())),
+        ]);
         foreach (['login', 'password-email', 'password-reset'] as $name) {
             RateLimiter::for($name, function (Request $request) {
                 $email = $request->input('email');

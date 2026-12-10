@@ -56,7 +56,7 @@ Route::get('/p/{slug}', [GoalkeeperController::class, 'showBySlug'])
 Route::get('/keepers/{keeper}', [GoalkeeperController::class, 'show'])
     ->where('keeper', '[1-9][0-9]*')->name('keepers.show');
 Route::post('/keepers/{keeper}/analytics', [ProfileAnalyticsController::class, 'store'])
-    ->where('keeper', '[1-9][0-9]*')->name('keepers.analytics.store');
+    ->where('keeper', '[1-9][0-9]*')->middleware('throttle:profile-analytics')->name('keepers.analytics.store');
 Route::post('/country-interest', [CountryInterestController::class, 'store'])->middleware('throttle:country-interest')->name('country-interest.store');
 Route::post('/keepers/{keeper}/reports', [GoalkeeperReportController::class, 'store'])
     ->where('keeper', '[1-9][0-9]*')->middleware('throttle:profile-reports')->name('keepers.reports.store');

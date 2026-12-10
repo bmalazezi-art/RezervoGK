@@ -16,6 +16,7 @@ class ProfileAnalyticsTest extends TestCase
     use RefreshDatabase;
 
     private GoalkeeperProfile $profile;
+
     private User $owner;
 
     protected function setUp(): void
@@ -80,6 +81,20 @@ class ProfileAnalyticsTest extends TestCase
         $this->postJson('/keepers/'.$this->profile->id.'/analytics', ['event' => 'whatsapp'])->assertNotFound();
         $this->get('/keepers/'.$this->profile->id)->assertNotFound();
         $this->assertDatabaseCount('goalkeeper_profile_analytics', 0);
+    }
+
+    public function test_a_client_without_cookies_cannot_inflate_contact_clicks(): void
+    {
+        $url = '/keepers/'.$this->profile->id.'/analytics';
+        for ($i = 0; $i < 10; $i++) {
+            // A fresh session each time, like a bot that drops its cookies.
+            $this->flushSession();
+            $this->postJson($url, ['event' => 'whatsapp'])->assertNoContent();
+        }
+        $this->flushSession();
+        $this->postJson($url, ['event' => 'whatsapp'])->assertTooManyRequests();
+
+        $this->assertSame(10, (int) DB::table('goalkeeper_profile_analytics')->where('event_type', 'whatsapp')->sum('event_count'));
     }
 
     public function test_invalid_contact_event_is_rejected(): void
