@@ -35,7 +35,7 @@ class MarketplaceCitySeeder extends Seeder
             'US' => ['New York', 'Bridgeport', 'Salt Lake City', 'Portland', 'Boston', 'Brownsville', 'Atlanta', 'San Diego'],
             'AU' => ['Sydney', 'Melbourne', 'Brisbane', 'Perth', 'Adelaide'],
             'CA' => ['Toronto', 'Montreal', 'Vancouver', 'Calgary', 'Ottawa'],
-            'DE' => ['Berlin', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Dortmund', 'Düsseldorf'],
+            'DE' => ['Berlin', 'München', 'Hamburg', 'Frankfurt', 'Stuttgart', 'Dortmund', 'Düsseldorf', 'Bielefeld', 'Gütersloh'],
             'AT' => ['Wien', 'Graz', 'Linz', 'Salzburg', 'Innsbruck'],
             'FR' => ['Paris', 'Lyon', 'Marseille', 'Toulouse', 'Strasbourg'],
         ];
