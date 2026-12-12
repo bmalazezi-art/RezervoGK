@@ -1444,7 +1444,7 @@
   "Sesioni skadoi. Rifresko faqen dhe provo përsëri.": "Сесијата ти истече. Освежи ја страницата и обиди се повторно.",
   "Diçka shkoi keq. Provo përsëri pas pak. Të dhënat e tua janë ruajtur.": "Нешто тргна наопаку. Обиди се повторно за момент. Податоците ти се зачувани.",
   "Lidhja u ndërpre. Kontrollo internetin dhe kliko sërish «Krijo profilin falas». Të dhënat e tua janë ruajtur.": "Врската се прекина. Провери го интернетот и повторно кликни «Креирај бесплатен профил». Податоците ти се зачувани.",
-  "Numri i telefonit nuk duket i saktë. Shkruaje p.sh. 044 123 456 ose +383 44 123 456.": "Телефонскиот број не изгледа точно. Напиши го како 044 123 456 или +383 44 123 456.",
+  "Numri i telefonit nuk duket i saktë. Shkruaje p.sh. :local ose :international.": "Телефонскиот број не изгледа точно. Напиши го како :local или :international.",
   "Maqedonisht": "Македонски",
   "Njoftim publik në maqedonisht (opsional)": "Јавно известување на македонски (по избор)",
   "Fjalëkalimi aktual nuk është i saktë.": "Тековната лозинка е неточна.",

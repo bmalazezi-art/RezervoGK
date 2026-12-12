@@ -146,7 +146,21 @@ class GoalkeeperAuthenticationTest extends TestCase
     public function test_an_unreadable_phone_number_explains_how_to_write_it(): void
     {
         $this->post('/register', $this->registration(['phone' => '12 34']))
-            ->assertSessionHasErrors(['phone' => __('Numri i telefonit nuk duket i saktë. Shkruaje p.sh. 044 123 456 ose +383 44 123 456.')]);
+            ->assertSessionHasErrors(['phone' => 'Numri i telefonit nuk duket i saktë. Shkruaje p.sh. 044 000 000 ose +383 44 000 000.']);
+
+        // A German number without its 0 must not be saved as an American one.
+        $berlin = City::where('name', 'Berlin')->firstOrFail();
+        $this->post('/register', $this->registration(['country_id' => $berlin->country_id, 'city_id' => $berlin->id, 'phone' => '151 2345 6789']))
+            ->assertSessionHasErrors(['phone' => 'Numri i telefonit nuk duket i saktë. Shkruaje p.sh. 0151 0000 0000 ose +49 151 0000 0000.']);
+        $this->assertDatabaseCount('users', 0);
+    }
+
+    public function test_the_phone_example_follows_the_country(): void
+    {
+        $this->get('/register')->assertInertia(fn (Assert $page) => $page
+            ->where('countries', fn ($countries) => collect($countries)->firstWhere('name', 'Gjermani')['phoneExample'] === '+49 151 0000 0000'
+                && collect($countries)->firstWhere('name', 'Kosovë')['phoneExample'] === '+383 44 000 000'
+                && collect($countries)->every(fn ($country) => preg_match('/^\+\d+ \d/', $country['phoneExample']) === 1)));
     }
 
     public function test_registration_gives_a_readable_unique_profile_link(): void

@@ -77,6 +77,7 @@ class GoalkeeperPricing
             ->orderBy('name')->get()->map(fn ($city) => [
             'id' => $city->id, 'name' => $city->name, 'country_id' => $city->country_id,
             'currencies' => self::allowed($city->country->code), 'defaultCurrency' => self::defaultCurrency($city->country->code),
+            'phoneExample' => PhoneNumber::example($city->country->code),
         ])->all();
     }
 
@@ -85,6 +86,7 @@ class GoalkeeperPricing
         return Country::orderByRaw(self::COUNTRY_ORDER)->orderBy('name')->get()->map(fn ($country) => [
             'id' => $country->id, 'name' => $country->name, 'region' => self::region($country->code),
             'currencies' => self::allowed($country->code), 'defaultCurrency' => self::defaultCurrency($country->code),
+            'phoneExample' => PhoneNumber::example($country->code),
         ])->all();
     }
 

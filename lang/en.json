@@ -1358,7 +1358,7 @@
   "Sesioni skadoi. Rifresko faqen dhe provo përsëri.": "Your session expired. Refresh the page and try again.",
   "Diçka shkoi keq. Provo përsëri pas pak. Të dhënat e tua janë ruajtur.": "Something went wrong. Try again in a moment. Your details are kept.",
   "Lidhja u ndërpre. Kontrollo internetin dhe kliko sërish «Krijo profilin falas». Të dhënat e tua janë ruajtur.": "The connection dropped. Check your internet and click «Create a free profile» again. Your details are kept.",
-  "Numri i telefonit nuk duket i saktë. Shkruaje p.sh. 044 123 456 ose +383 44 123 456.": "That phone number doesn't look right. Write it like 044 123 456 or +383 44 123 456.",
+  "Numri i telefonit nuk duket i saktë. Shkruaje p.sh. :local ose :international.": "That phone number doesn't look right. Write it like :local or :international.",
   "Maqedonisht": "Macedonian",
   "Njoftim publik në maqedonisht (opsional)": "Public notice in Macedonian (optional)",
   "Fjalëkalimi aktual nuk është i saktë.": "Your current password is incorrect.",

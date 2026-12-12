@@ -53,8 +53,8 @@ export type KeeperFoot = "right" | "left" | "both";
 
 export interface BookedSlot { date: string; day: "today" | "tomorrow" | "date"; time: string; city: string | null }
 export interface KeeperCity { id: number; name: string }
-export interface CityOption { id: number; name: string; country_id: number; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency }
-export interface CountryOption { id: number; name: string; region?: "balkans" | "europe" | "america" | "oceania"; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency }
+export interface CityOption { id: number; name: string; country_id: number; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency; phoneExample?: string }
+export interface CountryOption { id: number; name: string; region?: "balkans" | "europe" | "america" | "oceania"; currencies: PriceCurrency[]; defaultCurrency: PriceCurrency; phoneExample?: string }
 export interface BrowseFilters {
   city_id: string;
   country_id: string;
