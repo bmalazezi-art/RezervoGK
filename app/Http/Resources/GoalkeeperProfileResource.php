@@ -22,7 +22,7 @@ class GoalkeeperProfileResource extends JsonResource
         $cityFilter = $cityFilter && isset($cityNames[$cityFilter]) && count($cityNames) > 1 ? $cityFilter : null;
         $dateCities = AvailabilityCalendar::upcomingCities($this->resource);
         if ($cityFilter) {
-            $dateCities = array_filter($dateCities, fn ($city) => $city === $cityFilter);
+            $dateCities = array_filter($dateCities, fn ($cities) => in_array($cityFilter, $cities, true));
         }
         $dates = array_keys($dateCities);
         $requested = $request->query('date');
@@ -48,13 +48,13 @@ class GoalkeeperProfileResource extends JsonResource
             'availabilityKind' => $first === $today->toDateString() ? 'today' : ($first === $today->addDay()->toDateString() ? 'tomorrow' : ($first ? 'date' : 'none')),
             'availabilityDates' => $dates,
             'bookedSlots' => GoalkeeperMatches::bookedSlots($this->resource),
-            'availableCityName' => $first && count($cityNames) > 1 ? ($cityNames[$dateCities[$first] ?? 0] ?? null) : null,
+            'availableCityName' => $first && count($cityNames) > 1 ? AvailabilityCalendar::joinNames($cityFilter ? [$cityFilter] : $dateCities[$first], $cityNames) : null,
             'requestedDate' => is_string($requested) ? $requested : null,
             'availableOnRequestedDate' => $requestedAvailability,
             'weeklyHours' => $this->weeklyHours->map(fn ($hours) => [
                 'weekday' => $hours->weekday, 'start' => substr($hours->start_time, 0, 5), 'end' => substr($hours->end_time, 0, 5),
-                'cityId' => isset($cityNames[(int) $hours->city_id]) ? (int) $hours->city_id : (int) $this->city_id,
-                'cityName' => $cityNames[(int) $hours->city_id] ?? $this->city->name,
+                'cityIds' => $hours->offeredCityIds(array_keys($cityNames)),
+                'cityName' => AvailabilityCalendar::joinNames($hours->offeredCityIds(array_keys($cityNames)), $cityNames),
                 'endsNextDay' => substr($hours->end_time, 0, 5) !== '00:00' && $hours->end_time < $hours->start_time,
             ])->all(),
             'phone' => ltrim($this->contact?->phone ?? '', '+'),

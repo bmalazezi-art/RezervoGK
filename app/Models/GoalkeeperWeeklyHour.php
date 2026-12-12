@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GoalkeeperWeeklyHour extends Model
 {
-    protected $fillable = ['weekday', 'start_time', 'end_time', 'city_id'];
+    use HasScheduleCities;
+
+    protected $fillable = ['weekday', 'start_time', 'end_time', 'city_id', 'also_city_ids'];
 
     protected function casts(): array
     {
-        return ['weekday' => 'integer', 'city_id' => 'integer'];
+        return ['weekday' => 'integer', 'city_id' => 'integer', 'also_city_ids' => 'array'];
     }
 
     public function city(): BelongsTo

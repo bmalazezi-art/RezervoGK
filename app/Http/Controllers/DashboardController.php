@@ -69,7 +69,7 @@ class DashboardController extends Controller
                 ->map(fn ($row) => $row->available_on->toDateString())->values()->all(),
             'extraDateCities' => (object) $profile->upcomingAvailabilities
                 ->filter(fn ($row) => $row->available_on->toDateString() <= AvailabilityCalendar::maxDate()->toDateString())
-                ->mapWithKeys(fn ($row) => [$row->available_on->toDateString() => (int) ($row->city_id ?? $profile->city_id)])->all(),
+                ->mapWithKeys(fn ($row) => [$row->available_on->toDateString() => $row->offeredCityIds($profile->serviceCityIds())])->all(),
             'offDates' => $profile->upcomingAvailabilityExceptions
                 ->filter(fn ($row) => $row->unavailable_on->toDateString() <= AvailabilityCalendar::maxDate()->toDateString())
                 ->map(fn ($row) => $row->unavailable_on->toDateString())->values()->all(),

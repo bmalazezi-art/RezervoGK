@@ -1413,8 +1413,6 @@
   "Luan edhe në qytete të tjera?": "Играш и во други градови?",
   "Opsionale. Zgjidh deri në :max qytete në të njëjtin shtet. Te disponueshmëria cakton cilat ditë je në cilin qytet.": "По избор. Избери до :max градови во истата држава. Под достапност одредуваш во кои денови си во кој град.",
   ":availability në :city": ":availability во :city",
-  "Qyteti për këtë datë": "Град за овој датум",
-  "Luan në :count qytete. Zgjidh qytetin për secilën ditë dhe për secilën datë shtesë.": "Играш во :count градови. Избери го градот за секој ден и за секој дополнителен датум.",
   "QYTETET": "ГРАДОВИ",
   "Mund të zgjedhësh deri në :max qytete shtesë.": "Можеш да избереш до :max дополнителни градови.",
   "Qytetet shtesë duhet të jenë në të njëjtin shtet me qytetin kryesor.": "Дополнителните градови мора да бидат во истата држава како главниот град.",
@@ -1819,5 +1817,9 @@
   "Sa herë u shënua „U rezervova“ në 14 ditët e fundit.": "Колку пати е запишано „Ме резервираа“ во последните 14 дена.",
   "Rezervimet e fundit": "Последни резервации",
   "Shënuar më :date": "Запишано :date",
-  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Се бројат и откажаните резервации, но не и оние што портирот ги избришал. Непотврдени: денот помина, но портирот сè уште не означил дека натпреварот е одигран."
+  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Се бројат и откажаните резервации, но не и оние што портирот ги избришал. Непотврдени: денот помина, но портирот сè уште не означил дека натпреварот е одигран.",
+  "Luan në :count qytete. Për secilën ditë prek një ose më shumë qytete ku mund të luash.": "Играш во :count градови. За секој ден допри еден или повеќе градови каде што можеш да играш.",
+  "Të gjitha qytetet, çdo ditë": "Сите градови, секој ден",
+  "Qytetet për :day": "Градови за :day",
+  "Qytetet për këtë datë": "Градови за овој датум"
 }

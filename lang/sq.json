@@ -1413,8 +1413,6 @@
   "Luan edhe në qytete të tjera?": "Luan edhe në qytete të tjera?",
   "Opsionale. Zgjidh deri në :max qytete në të njëjtin shtet. Te disponueshmëria cakton cilat ditë je në cilin qytet.": "Opsionale. Zgjidh deri në :max qytete në të njëjtin shtet. Te disponueshmëria cakton cilat ditë je në cilin qytet.",
   ":availability në :city": ":availability në :city",
-  "Qyteti për këtë datë": "Qyteti për këtë datë",
-  "Luan në :count qytete. Zgjidh qytetin për secilën ditë dhe për secilën datë shtesë.": "Luan në :count qytete. Zgjidh qytetin për secilën ditë dhe për secilën datë shtesë.",
   "QYTETET": "QYTETET",
   "Mund të zgjedhësh deri në :max qytete shtesë.": "Mund të zgjedhësh deri në :max qytete shtesë.",
   "Qytetet shtesë duhet të jenë në të njëjtin shtet me qytetin kryesor.": "Qytetet shtesë duhet të jenë në të njëjtin shtet me qytetin kryesor.",
@@ -1819,5 +1817,9 @@
   "Sa herë u shënua „U rezervova“ në 14 ditët e fundit.": "Sa herë u shënua „U rezervova“ në 14 ditët e fundit.",
   "Rezervimet e fundit": "Rezervimet e fundit",
   "Shënuar më :date": "Shënuar më :date",
-  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt."
+  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.",
+  "Luan në :count qytete. Për secilën ditë prek një ose më shumë qytete ku mund të luash.": "Luan në :count qytete. Për secilën ditë prek një ose më shumë qytete ku mund të luash.",
+  "Të gjitha qytetet, çdo ditë": "Të gjitha qytetet, çdo ditë",
+  "Qytetet për :day": "Qytetet për :day",
+  "Qytetet për këtë datë": "Qytetet për këtë datë"
 }

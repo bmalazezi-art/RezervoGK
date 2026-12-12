@@ -33,13 +33,13 @@ class AvailabilityCalendar
      */
     public static function upcomingDates(GoalkeeperProfile $profile, ?int $cityId = null): array
     {
-        return array_keys(array_filter(self::upcomingCities($profile), fn ($city) => $cityId === null || $city === $cityId));
+        return array_keys(array_filter(self::upcomingCities($profile), fn ($cities) => $cityId === null || in_array($cityId, $cities, true)));
     }
 
     /**
-     * Available dates in the next 30 days, each with the city the goalkeeper is in that day.
+     * Available dates in the next 30 days, each with the cities the goalkeeper can play in that day.
      *
-     * @return array<string, ?int>
+     * @return array<string, list<int>>
      */
     public static function upcomingCities(GoalkeeperProfile $profile): array
     {
@@ -50,7 +50,7 @@ class AvailabilityCalendar
             ->map(fn ($offset) => self::resolveDate($first->addDays($offset)->toDateString(), $schedule, $explicit, $unavailable, $extraCities)
                 + ['iso' => $first->addDays($offset)->toDateString()])
             ->filter(fn (array $resolved) => $resolved['available'])
-            ->mapWithKeys(fn (array $resolved) => [$resolved['iso'] => $resolved['city_id']])->all();
+            ->mapWithKeys(fn (array $resolved) => [$resolved['iso'] => $resolved['city_ids']])->all();
     }
 
     public static function week(GoalkeeperProfile $profile, ?string $start = null): array
@@ -69,9 +69,9 @@ class AvailabilityCalendar
     }
 
     /**
-     * @param  array<int, array{start: string, end: string, city_id?: int|null}>  $schedule
-     * @param  array<string, int|null>  $extraDateCities  extra date => city id (missing means the schedule has no city)
-     * @return array{kind: string, available: bool, start: ?string, end: ?string, city_id: ?int}
+     * @param  array<int, array{start: string, end: string, city_ids?: list<int>}>  $schedule
+     * @param  array<string, list<int>>  $extraDateCities  extra date => city ids (missing means the schedule has no city)
+     * @return array{kind: string, available: bool, start: ?string, end: ?string, city_ids: list<int>}
      */
     public static function resolveDate(string $date, array $schedule, array $extraDates, array $offDates, array $extraDateCities = []): array
     {
@@ -83,13 +83,13 @@ class AvailabilityCalendar
             $dayOff = in_array($date, $offDates, true);
 
             return ['kind' => $dayOff ? 'day_off' : 'usual', 'available' => ! $dayOff, 'start' => $dayOff ? null : $usual['start'], 'end' => $dayOff ? null : $usual['end'],
-                'city_id' => $dayOff ? null : ($usual['city_id'] ?? null)];
+                'city_ids' => $dayOff ? [] : ($usual['city_ids'] ?? [])];
         }
 
         $extra = in_array($date, $extraDates, true);
 
         return ['kind' => $extra ? 'extra' : 'off', 'available' => $extra, 'start' => $extra ? '18:00' : null, 'end' => $extra ? '23:00' : null,
-            'city_id' => $extra ? ($extraDateCities[$date] ?? null) : null];
+            'city_ids' => $extra ? ($extraDateCities[$date] ?? []) : []];
     }
 
     /** @param array<int, string> $cityNames */
@@ -102,9 +102,18 @@ class AvailabilityCalendar
             return [
                 'iso' => $day->toDateString(), 'day' => mb_strtoupper($day->locale(app()->getLocale())->isoFormat('ddd')),
                 'date' => $day->day, 'available' => $resolved['available'],
-                'cityId' => $resolved['city_id'], 'cityName' => $resolved['city_id'] ? ($cityNames[$resolved['city_id']] ?? null) : null,
+                'cityName' => self::joinNames($resolved['city_ids'], $cityNames),
             ];
         })->all();
+    }
+
+    /**
+     * @param  list<int>  $cityIds
+     * @param  array<int, string>  $cityNames
+     */
+    public static function joinNames(array $cityIds, array $cityNames): ?string
+    {
+        return implode(' · ', array_filter(array_map(fn (int $id) => $cityNames[$id] ?? null, $cityIds))) ?: null;
     }
 
     /** @return array<int, string> */
@@ -116,7 +125,7 @@ class AvailabilityCalendar
     /**
      * Weekly days and extra dates without a city (older rows, or cities that were removed) count as the primary city.
      *
-     * @return array{array<int, array{start: string, end: string, city_id: ?int}>, list<string>, list<string>, array<string, ?int>}
+     * @return array{array<int, array{start: string, end: string, city_ids: list<int>}>, list<string>, list<string>, array<string, list<int>>}
      */
     private static function availabilityIndex(GoalkeeperProfile $profile): array
     {
@@ -126,16 +135,14 @@ class AvailabilityCalendar
             ? $profile->getRelation('upcomingAvailabilityExceptions')
             : $profile->upcomingAvailabilityExceptions()->get();
         $cityIds = $profile->serviceCityIds();
-        $primary = $profile->city_id ? (int) $profile->city_id : null;
-        $cityFor = fn ($cityId) => $cityId && in_array((int) $cityId, $cityIds, true) ? (int) $cityId : $primary;
 
         return [
             $weeklyHours->mapWithKeys(fn ($hour) => [(int) $hour->weekday => [
-                'start' => substr($hour->start_time, 0, 5), 'end' => substr($hour->end_time, 0, 5), 'city_id' => $cityFor($hour->city_id),
+                'start' => substr($hour->start_time, 0, 5), 'end' => substr($hour->end_time, 0, 5), 'city_ids' => $hour->offeredCityIds($cityIds),
             ]])->all(),
             $dated->map(fn ($row) => $row->available_on->toDateString())->all(),
             $exceptions->map(fn ($row) => $row->unavailable_on->toDateString())->all(),
-            $dated->mapWithKeys(fn ($row) => [$row->available_on->toDateString() => $cityFor($row->city_id)])->all(),
+            $dated->mapWithKeys(fn ($row) => [$row->available_on->toDateString() => $row->offeredCityIds($cityIds)])->all(),
         ];
     }
 }

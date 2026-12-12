@@ -1327,8 +1327,6 @@
   "Luan edhe në qytete të tjera?": "Do you also play in other cities?",
   "Opsionale. Zgjidh deri në :max qytete në të njëjtin shtet. Te disponueshmëria cakton cilat ditë je në cilin qytet.": "Optional. Choose up to :max cities in the same country. Under availability you set which days you are in which city.",
   ":availability në :city": ":availability in :city",
-  "Qyteti për këtë datë": "City for this date",
-  "Luan në :count qytete. Zgjidh qytetin për secilën ditë dhe për secilën datë shtesë.": "You play in :count cities. Choose the city for each day and for each extra date.",
   "QYTETET": "CITIES",
   "Mund të zgjedhësh deri në :max qytete shtesë.": "You can choose up to :max additional cities.",
   "Qytetet shtesë duhet të jenë në të njëjtin shtet me qytetin kryesor.": "Additional cities must be in the same country as your main city.",
@@ -1733,5 +1731,9 @@
   "Sa herë u shënua „U rezervova“ në 14 ditët e fundit.": "How many times Got Booked was recorded in the last 14 days.",
   "Rezervimet e fundit": "Latest bookings",
   "Shënuar më :date": "Recorded :date",
-  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Cancelled bookings are counted, but not the ones a goalkeeper deleted. Not confirmed: the day has passed, but the goalkeeper has not yet marked the match as played."
+  "Numërohen edhe rezervimet e anuluara, por jo ato që portieri i ka fshirë. Pa konfirmuar: dita kaloi, por portieri ende s'ka shënuar se u luajt.": "Cancelled bookings are counted, but not the ones a goalkeeper deleted. Not confirmed: the day has passed, but the goalkeeper has not yet marked the match as played.",
+  "Luan në :count qytete. Për secilën ditë prek një ose më shumë qytete ku mund të luash.": "You play in :count cities. For each day, tap one or more cities where you can play.",
+  "Të gjitha qytetet, çdo ditë": "All cities, every day",
+  "Qytetet për :day": "Cities for :day",
+  "Qytetet për këtë datë": "Cities for this date"
 }

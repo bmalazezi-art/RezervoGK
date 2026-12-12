@@ -320,10 +320,20 @@
 .account-delete-protected { margin: 0; padding: 14px 16px; border-radius: 10px; background: #f1f6ea; color: #33503a; font-size: 13px; line-height: 1.55; }
 
 /* Goalkeepers in more than one city choose the city per weekly day and per extra date. */
-.availability-time-range .availability-city-select { grid-column: 1 / -1; }
+.availability-city-toggles { display: flex; flex-wrap: wrap; gap: 6px; }
+.availability-time-range .availability-city-toggles { grid-column: 1 / -1; }
+.availability-city-toggles label { display: inline-flex; flex-direction: row; align-items: center; gap: 7px; min-height: 44px; padding: 0 12px; border: 1px solid #d7e0d7; border-radius: 8px; background: white; color: #52645d; font-size: 12px; font-weight: 600; cursor: pointer; }
+.availability-city-toggles label.is-on { border-color: var(--navy); background: #eef7dc; color: var(--ink); font-weight: 700; }
+.availability-city-toggles input { width: 16px; height: 16px; margin: 0; accent-color: var(--navy); }
+.availability-city-toggles label:focus-within { outline: 3px solid #365b12; outline-offset: 2px; }
+.availability-city-tip { margin-bottom: 10px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.availability-city-tip span { flex: 1 1 200px; }
+.availability-city-tip button { min-height: 36px; padding: 0 12px; border: 1px solid var(--navy); border-radius: 8px; background: white; color: var(--ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+.availability-city-tip button:disabled { opacity: .5; cursor: default; }
 .availability-date-city { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12px; font-weight: 700; }
-.availability-date-city select { min-width: 140px; height: 40px; padding: 0 8px; border: 1px solid #d7e0d7; border-radius: 8px; background: white; color: var(--ink); font-size: 12px; }
-.availability-date-cell .availability-date-city-tag { display: block; font-size: 9px; font-weight: 700; opacity: .75; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.availability-date-cell .availability-date-city-tag { display: flex; gap: 2px; font-size: 9px; font-weight: 700; opacity: .75; white-space: nowrap; max-width: 100%; }
+.availability-date-city-tag span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.availability-date-city-tag b { flex: none; }
 .dashboard-page .verification-request-card { grid-column: 1 / -1; border-color: #dce7c7; background: linear-gradient(120deg, #fbfdf7, #f2f7e8); }
 .verification-request-card .panel-head span { padding: 5px 10px; border-radius: 999px; background: #edf4d9; color: #45620d; font-size: 10px; font-weight: 800; }
 .verification-request-card.is-verified .panel-head span { background: #e4f3c6; }

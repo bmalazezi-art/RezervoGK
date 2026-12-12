@@ -7,11 +7,13 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GoalkeeperAvailability extends Model
 {
-    protected $fillable = ['available_on', 'city_id'];
+    use HasScheduleCities;
+
+    protected $fillable = ['available_on', 'city_id', 'also_city_ids'];
 
     protected function casts(): array
     {
-        return ['available_on' => 'immutable_date:Y-m-d', 'city_id' => 'integer'];
+        return ['available_on' => 'immutable_date:Y-m-d', 'city_id' => 'integer', 'also_city_ids' => 'array'];
     }
 
     public function city(): BelongsTo

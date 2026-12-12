@@ -4,7 +4,7 @@ import { useState, type FormEvent } from "react";
 import { FieldError } from "./KeeperAuthShell";
 import { Button, Icon } from "./marketplace";
 
-export type WeeklyHour = { weekday: number; start: string; end: string; endsNextDay: boolean; cityId?: number; cityName?: string };
+export type WeeklyHour = { weekday: number; start: string; end: string; endsNextDay: boolean; cityIds?: number[]; cityName?: string };
 const weekdays = ["E hënë", "E martë", "E mërkurë", "E enjte", "E premte", "E shtunë", "E diel"];
 export function WeeklySchedule({ hours, showCities = false }: { hours: WeeklyHour[]; showCities?: boolean }) {
   useLocale();

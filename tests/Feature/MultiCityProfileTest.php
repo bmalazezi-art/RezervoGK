@@ -160,7 +160,7 @@ class MultiCityProfileTest extends TestCase
         $this->profile->syncAdditionalCities([$this->prizren->id]);
 
         $this->saveWeeklyHours(['days' => [['weekday' => 2, 'start' => '18:00', 'end' => '23:00', 'city_id' => $this->gjilan->id]]])
-            ->assertSessionHasErrors('days.0.city_id');
+            ->assertSessionHasErrors('days.0.city_ids');
         $this->assertSame(0, $this->profile->weeklyHours()->count());
 
         $extraDate = $this->nextWeekday(4);
@@ -180,7 +180,7 @@ class MultiCityProfileTest extends TestCase
 
         $this->assertSame([1 => $this->prizren->id, 3 => $this->prizren->id, 6 => $this->prishtine->id], $this->profile->weeklyHours()->pluck('city_id', 'weekday')->all());
         $this->assertSame($this->prizren->id, $this->profile->availabilities()->sole()->city_id);
-        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('extraDateCities', [$extraDate => $this->prizren->id]));
+        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page->where('extraDateCities', [$extraDate => [$this->prizren->id]]));
     }
 
     public function test_browse_city_filter_matches_secondary_cities(): void
@@ -226,6 +226,38 @@ class MultiCityProfileTest extends TestCase
         $this->assertTrue(collect($prizrenDates)->every(fn ($date) => CarbonImmutable::parse($date)->dayOfWeekIso === 1));
     }
 
+    public function test_a_day_can_be_in_several_cities(): void
+    {
+        $this->profile->syncAdditionalCities([$this->prizren->id, $this->gjilan->id]);
+        $monday = $this->nextWeekday(1);
+        $extraDate = $this->nextWeekday(4);
+        $this->saveWeeklyHours([
+            'days' => [['weekday' => 1, 'start' => '18:00', 'end' => '23:00', 'city_ids' => [$this->prizren->id, $this->prishtine->id]]],
+            'offDates' => [], 'extraDates' => [$extraDate], 'extraDateCities' => [$extraDate => [$this->prizren->id, $this->gjilan->id]],
+        ])->assertSessionHasNoErrors()->assertRedirect('/dashboard');
+
+        $onMonday = fn (City $city) => $this->browseKeepers('city_id='.$city->id.'&date='.$monday)[$this->profile->id];
+        $this->assertTrue($onMonday($this->prishtine)['availableOnRequestedDate']);
+        $this->assertTrue($onMonday($this->prizren)['availableOnRequestedDate']);
+        $this->assertFalse($onMonday($this->gjilan)['availableOnRequestedDate']);
+        // A search for one city names that city; without one, both are named.
+        $this->assertSame('Prizren', $onMonday($this->prizren)['availableCityName']);
+        $this->assertSame('Prishtinë · Prizren', $this->browseKeepers('date='.$monday)[$this->profile->id]['availableCityName']);
+        $this->assertTrue($this->browseKeepers('city_id='.$this->gjilan->id.'&date='.$extraDate)[$this->profile->id]['availableOnRequestedDate']);
+        $this->get('/keepers/'.$this->profile->id.'?date='.$monday)->assertInertia(fn (Assert $page) => $page
+            ->where('keeper.weeklyHours.0.cityName', 'Prishtinë · Prizren')->where('calendar.0.cityName', 'Prishtinë · Prizren'));
+        $this->get('/dashboard')->assertInertia(fn (Assert $page) => $page
+            ->where('keeper.weeklyHours.0.cityIds', [$this->prishtine->id, $this->prizren->id])->has("extraDateCities.$extraDate", 2));
+
+        // A city that is no longer offered drops out and the other one stays.
+        $this->profile->syncAdditionalCities([$this->gjilan->id]);
+        $this->assertSame([$this->prishtine->id], $this->profile->weeklyHours()->sole()->cityIds());
+        $this->assertSame([$this->gjilan->id], $this->profile->availabilities()->sole()->cityIds());
+
+        $this->saveWeeklyHours(['days' => [['weekday' => 1, 'start' => '18:00', 'end' => '23:00', 'city_ids' => [$this->prishtine->id, $this->prizren->id]]]])
+            ->assertSessionHasErrors('days.0.city_ids');
+    }
+
     public function test_public_profile_shows_all_cities_and_the_city_of_each_day(): void
     {
         $this->profile->syncAdditionalCities([$this->prizren->id]);
@@ -234,7 +266,7 @@ class MultiCityProfileTest extends TestCase
 
         $this->get('/keepers/'.$this->profile->id.'?date='.$monday)->assertInertia(fn (Assert $page) => $page
             ->where('keeper.cities.1.name', 'Prizren')
-            ->where('keeper.weeklyHours.0.cityId', $this->prizren->id)->where('keeper.weeklyHours.0.cityName', 'Prizren')
+            ->where('keeper.weeklyHours.0.cityIds', [$this->prizren->id])->where('keeper.weeklyHours.0.cityName', 'Prizren')
             ->where('calendar.0.iso', $monday)->where('calendar.0.cityName', 'Prizren')->where('calendar.1.cityName', null)
             ->where('shareDescription', 'Plays in Prishtinë and Prizren.'));
     }

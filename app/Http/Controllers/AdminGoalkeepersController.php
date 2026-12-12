@@ -5,11 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\AdminListingAudit;
 use App\Models\City;
 use App\Models\Country;
-use App\Support\GoalkeeperPricing;
 use App\Models\GoalkeeperProfile;
 use App\Models\GoalkeeperVerificationRequest as VerificationRequest;
 use App\Support\AccountDeletionFileCleanup;
 use App\Support\GoalkeeperListingModeration;
+use App\Support\GoalkeeperPricing;
 use App\Support\ProfileAnalytics;
 use App\Support\ProfilePhoto;
 use Illuminate\Http\Request;
@@ -126,7 +126,7 @@ class AdminGoalkeepersController extends Controller
                 ] : null,
                 'createdAt' => $profile->created_at->toIso8601String(), 'updatedAt' => $profile->updated_at->toIso8601String(),
                 'weeklyHours' => $profile->weeklyHours->map(fn ($hour) => ['weekday' => $hour->weekday, 'start' => substr($hour->start_time, 0, 5), 'end' => substr($hour->end_time, 0, 5),
-                    'city' => $profile->serviceCities()->firstWhere('id', $hour->city_id)?->name ?? $profile->city?->name]),
+                    'city' => $profile->serviceCities()->whereIn('id', $hour->offeredCityIds($profile->serviceCityIds()))->pluck('name')->join(' · ')]),
                 'upcomingAvailabilities' => $profile->upcomingAvailabilities->take(30)->map(fn ($row) => $row->available_on->toDateString())->values(),
                 'upcomingExceptions' => $profile->upcomingAvailabilityExceptions->take(30)->map(fn ($row) => $row->unavailable_on->toDateString())->values(),
             ],

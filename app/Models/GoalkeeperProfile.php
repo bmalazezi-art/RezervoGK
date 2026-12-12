@@ -153,11 +153,14 @@ class GoalkeeperProfile extends Model
         $this->normalizeScheduleCities();
     }
 
-    /** Weekly days and extra dates always point at one of the profile's cities; anything else becomes the primary city. */
+    /** Weekly days and extra dates always point at the profile's own cities; anything else becomes the primary city. */
     public function normalizeScheduleCities(): void
     {
-        $offered = [(int) $this->city_id, ...$this->additionalCities()->pluck('cities.id')->map(fn ($id) => (int) $id)->all()];
+        $offered = array_values(array_unique([(int) $this->city_id, ...$this->additionalCities()->pluck('cities.id')->map(fn ($id) => (int) $id)->all()]));
         foreach ([GoalkeeperWeeklyHour::class, GoalkeeperAvailability::class] as $model) {
+            // A day with several cities keeps the ones that are still offered.
+            $model::where('goalkeeper_profile_id', $this->id)->whereNotNull('also_city_ids')->get()
+                ->each(fn ($row) => $row->update($model::cityColumns($row->offeredCityIds($offered))));
             $model::where('goalkeeper_profile_id', $this->id)
                 ->where(fn ($rows) => $rows->whereNull('city_id')->orWhereNotIn('city_id', $offered))
                 ->update(['city_id' => $this->city_id]);
