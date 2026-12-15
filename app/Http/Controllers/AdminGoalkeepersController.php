@@ -257,7 +257,7 @@ class AdminGoalkeepersController extends Controller
             $submission->forceFill(['document_path' => null, 'document_mime' => null, 'selfie_path' => null, 'selfie_mime' => null])->save();
             AdminListingAudit::create([
                 'goalkeeper_profile_id' => $profile->id, 'actor_id' => $request->user()->id,
-                'action' => 'verification_photos_deleted', 'reason' => mb_substr(trim($data['reason']), 0, 500), 'created_at' => now(),
+                'action' => 'id_photos_deleted', 'reason' => mb_substr(trim($data['reason']), 0, 500), 'created_at' => now(),
             ]);
 
             return $paths;

@@ -41,7 +41,7 @@ export default function AdminGoalkeeperDetails({ profile, reports, moderationHis
     if (reason.trim().length < 10) { window.alert(t("Arsyeja duhet të ketë të paktën 10 karaktere.")); return; }
     router.delete(`/admin/goalkeepers/${profile.id}/verification-photos`, { data: { reason }, preserveScroll: true });
   };
-  const historyLabel: Record<string, string> = { hidden: "Listimi u fsheh", restored: "Listimi u rikthye", featured: "U shfaq në krye", unfeatured: "U hoq nga krye", verified: "U shënua i verifikuar", unverified: "U hoq verifikimi", verification_viewed: "Dokumenti i verifikimit u hap", verify_rejected: "Kërkesa e verifikimit u refuzua", verification_photos_deleted: "Fotografitë e verifikimit u fshinë" };
+  const historyLabel: Record<string, string> = { hidden: "Listimi u fsheh", restored: "Listimi u rikthye", featured: "U shfaq në krye", unfeatured: "U hoq nga krye", verified: "U shënua i verifikuar", unverified: "U hoq verifikimi", verification_viewed: "Dokumenti i verifikimit u hap", verify_rejected: "Kërkesa e verifikimit u refuzua", id_photos_deleted: "Fotografitë e verifikimit u fshinë" };
   return <main className="page-main dashboard-page admin-dashboard">
     <div className="dash-top section"><div><span>{t("ADMINISTRIMI")}</span><h1>{profile.name}</h1><p>{profile.city ? `${profile.city}, ${t(profile.country ?? "")}` : t("Pa vendndodhje")}</p></div><Link className="text-link" href="/admin/goalkeepers">{t("Kthehu te listimet")}</Link></div>
     <section className="section admin-user-details"><AuthStatus />

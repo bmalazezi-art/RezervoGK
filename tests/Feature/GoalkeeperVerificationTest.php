@@ -10,6 +10,7 @@ use Database\Seeders\GoalkeeperDemoSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
@@ -163,7 +164,11 @@ class GoalkeeperVerificationTest extends TestCase
         $this->assertNull($request->selfie_path);
         $this->assertSame('approved', $request->status);
         $this->assertNotNull($this->profile->fresh()->verified_at);
-        $this->assertDatabaseHas('admin_listing_audits', ['goalkeeper_profile_id' => $this->profile->id, 'action' => 'verification_photos_deleted', 'actor_id' => $admin->id]);
+        $this->assertDatabaseHas('admin_listing_audits', ['goalkeeper_profile_id' => $this->profile->id, 'action' => 'id_photos_deleted', 'actor_id' => $admin->id]);
+        // MySQL rejects actions longer than the column (string 20); SQLite in tests does not, so check it here.
+        foreach (DB::table('admin_listing_audits')->pluck('action') as $action) {
+            $this->assertLessThanOrEqual(20, strlen($action), "Audit action '{$action}' is longer than the 20-character column.");
+        }
         $this->actingAs($admin)->get("/admin/goalkeepers/{$this->profile->id}/verification-document")->assertNotFound();
         $this->actingAs($admin)->delete($url, ['reason' => 'The goalkeeper asked by email again.'])->assertNotFound();
     }
