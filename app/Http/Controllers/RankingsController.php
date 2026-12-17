@@ -7,6 +7,7 @@ use App\Models\Country;
 use App\Support\AvailabilityCalendar;
 use App\Support\GoalkeeperPricing;
 use App\Support\GoalkeeperRankings;
+use App\Support\SponsorAds;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Inertia\Inertia;
@@ -18,7 +19,7 @@ class RankingsController extends Controller
     /** These always have a top 10 on the page; other countries join once one of their goalkeepers is ranked. */
     private const HOME_COUNTRIES = ['XK', 'AL', 'MK'];
 
-    public function __invoke(Request $request, GoalkeeperRankings $rankings): Response
+    public function __invoke(Request $request, GoalkeeperRankings $rankings, SponsorAds $sponsors): Response
     {
         $filters = $request->validate([
             'category' => ['nullable', Rule::in(GoalkeeperRankings::CATEGORIES)],
@@ -47,6 +48,7 @@ class RankingsController extends Controller
 
         return Inertia::render('Rankings', [
             'groups' => $groups,
+            'sponsor' => $sponsors->pick('rankings', $countryId, $cityId),
             'previousWinner' => $category === 'month'
                 ? GoalkeeperRankings::top($rankings->ranked('month', $today->startOfMonth()->subMonth(), $countryId, $cityId))[0] ?? null : null,
             'rules' => GoalkeeperRankings::rules(),

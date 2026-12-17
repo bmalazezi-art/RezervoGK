@@ -1,13 +1,15 @@
 import { t, useLocale } from "../i18n";
-import { Button, Icon, SearchBar, KeeperCard } from "../components/marketplace";
+import { Button, Icon, SearchBar, KeeperCard, AdvertiseStrip } from "../components/marketplace";
 import { photos } from "../data/demo";
+import SponsorCard, { type Sponsor } from "../components/SponsorCard";
+import DealList, { type Deal } from "../components/DealList";
 import { CountryInterest } from "../components/CountryInterest";
 import { useState } from "react";
 import { router } from "@inertiajs/react";
 import type { CityOption, CountryOption, PublicKeeper } from "../types/goalkeeper";
 import { navigate as setPage, openKeeper } from "../navigation";
 
-export default function Home({ keepers, cities, countries, today, initialDate, maxDate }: { keepers: PublicKeeper[]; cities: CityOption[]; countries: CountryOption[]; today: string; initialDate: string; maxDate: string }) {
+export default function Home({ keepers, cities, countries, today, initialDate, maxDate, sponsor, deals }: { keepers: PublicKeeper[]; cities: CityOption[]; countries: CountryOption[]; today: string; initialDate: string; maxDate: string; sponsor?: Sponsor | null; deals?: { items: Deal[]; total: number } }) {
   useLocale();
   const defaultCity = cities.find(item => item.name === "Prishtinë");
   const [city, setCity] = useState("");
@@ -26,6 +28,7 @@ export default function Home({ keepers, cities, countries, today, initialDate, m
       <div className="scroll-note">{t("ZBULO")} <span /></div>
     </section>
 
+    {sponsor && <div className="section sponsor-slot"><SponsorCard sponsor={sponsor} variant="row" /></div>}
     <section className="section featured">
       <div className="section-head">
         <div><div className="eyebrow"><span /> {t("NJOHU ME PORTIERËT")}</div><h2>{t("Gati për ndeshjen tënde")}</h2><p>{t("Shiko profilet dhe datat e publikuara nga portierët.")}</p></div>
@@ -36,7 +39,9 @@ export default function Home({ keepers, cities, countries, today, initialDate, m
         : <div className="browse-empty"><h3>{t("Portierët e parë po regjistrohen.")}</h3><p>{t("Je portier? Krijo profilin falas dhe shfaqu këtu.")}</p><div className="browse-empty-actions"><Button onClick={() => setPage("register")}>{t("Krijo profilin falas")} <Icon name="arrow" /></Button></div></div>}
     </section>
 
+    {deals && <DealList deals={deals.items} total={deals.total} />}
     <CountryInterest />
+    <AdvertiseStrip />
 
     <section className="how-section">
       <div className="section how-inner">

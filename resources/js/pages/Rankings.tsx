@@ -3,6 +3,7 @@ import { useState } from "react";
 import { t, useLocale } from "../i18n";
 import { Button, Icon } from "../components/marketplace";
 import { CityOptionsByCountry, CountryOptions } from "../components/CountryOptions";
+import SponsorCard, { type Sponsor } from "../components/SponsorCard";
 import { copyTextToClipboard } from "../lib/profileSharing";
 import type { CityOption, CountryOption } from "../types/goalkeeper";
 import "../../css/matches.css";
@@ -13,7 +14,7 @@ type Filters = { category: Category; period: "all" | "month"; country_id: string
 type Props = {
   groups: { country: string | null; keepers: RankedKeeper[] }[]; previousWinner: RankedKeeper | null;
   rules: { backed: number; other: number; verified: number; recent: number; weeklyCap: number };
-  cities: CityOption[]; countries: CountryOption[]; filters: Filters; shareTitle: string; shareDescription: string;
+  cities: CityOption[]; countries: CountryOption[]; filters: Filters; shareTitle: string; shareDescription: string; sponsor?: Sponsor | null;
 };
 
 const categories: [Category, string][] = [["top", "Top 10"], ["active", "Më aktivët"], ["booked", "Më të rezervuarit"], ["month", "Portieri i muajit"]];
@@ -28,7 +29,7 @@ function RankRow({ keeper, category }: { keeper: RankedKeeper; category: Categor
   </Link></li>;
 }
 
-export default function Rankings({ groups, previousWinner, rules, cities, countries, filters, shareTitle, shareDescription }: Props) {
+export default function Rankings({ groups, previousWinner, rules, cities, countries, filters, shareTitle, shareDescription, sponsor }: Props) {
   useLocale();
   const [shareStatus, setShareStatus] = useState("");
   const change = (patch: Partial<Filters>) => {
@@ -53,6 +54,7 @@ export default function Rankings({ groups, previousWinner, rules, cities, countr
         <label><span>{t("Periudha")}</span><select value={filters.period} disabled={filters.category === "month"} onChange={event => change({ period: event.target.value as Filters["period"] })}><option value="all">{t("Gjithë kohës")}</option><option value="month">{t("Këtë muaj")}</option></select></label>
       </div>
       {filters.category === "month" && previousWinner && <div className="rankings-winner"><span>🏆</span><p>{t("Portieri i muajit të kaluar")}<br /><Link href={previousWinner.url}>{previousWinner.name}</Link> · {previousWinner.city}</p></div>}
+      {sponsor && <div className="sponsor-rank"><SponsorCard sponsor={sponsor} variant="row" /></div>}
       <div className="rankings-groups">{groups.map(group => <section className="panel rankings-group" key={group.country ?? "all"}>
         <h2>{group.country ? t("Top 10 në :country", { country: t(group.country) }) : t(categories.find(([id]) => id === filters.category)?.[1] ?? "Top 10")}</h2>
         {filters.category === "month" && <p>{t("Kryesuesi deri tani këtë muaj.")}</p>}

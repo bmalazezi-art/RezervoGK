@@ -14,6 +14,7 @@ use App\Support\GoalkeeperPricing;
 use App\Support\ProfileAnalytics;
 use App\Support\ProfilePhoto;
 use App\Support\SearchDemand;
+use App\Support\SponsorAds;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -25,7 +26,7 @@ class GoalkeeperController extends Controller
 {
     public const PER_PAGE = 8;
 
-    public function index(Request $request, SearchDemand $demand): Response
+    public function index(Request $request, SearchDemand $demand, SponsorAds $sponsors): Response
     {
         $filters = $request->validate([
             'city_id' => ['nullable', 'integer', Rule::exists('cities', 'id')],
@@ -72,7 +73,12 @@ class GoalkeeperController extends Controller
         $demandCountry = isset($countryId) && $countryId ? (int) $countryId : ($demandCity ? City::whereKey($demandCity)->value('country_id') : null);
         $demand->record($request, $demandCountry, $demandCity, $format ?? null, $page->total());
 
+        $sponsorCity = isset($cityId) && $cityId ? (int) $cityId : null;
+        $sponsorCountry = isset($countryId) && $countryId ? (int) $countryId : ($sponsorCity ? City::whereKey($sponsorCity)->value('country_id') : null);
+
         return Inertia::render('Browse', [
+            'sponsors' => $sponsors->pickMany('browse', $sponsorCountry, $sponsorCity),
+            'pitches' => $sponsors->pitches($sponsorCity),
             'keepers' => GoalkeeperProfileResource::collection($page->getCollection())->resolve(),
             'pagination' => [
                 'page' => $page->currentPage(), 'lastPage' => $page->lastPage(),
@@ -120,6 +126,7 @@ class GoalkeeperController extends Controller
             'keeper' => (new GoalkeeperProfileResource($keeper))->resolve(),
             'matches' => app(GoalkeeperMatches::class)->publicSummary($keeper),
             'card' => app(GoalkeeperCard::class)->for($keeper),
+            'sponsor' => app(SponsorAds::class)->pick('profile', $keeper->city?->country_id, $keeper->city_id),
             'shareTitle' => $title,
             'shareUrl' => $profileUrl,
             'shareDescription' => $description,

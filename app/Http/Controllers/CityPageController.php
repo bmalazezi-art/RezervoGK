@@ -6,6 +6,7 @@ use App\Http\Resources\GoalkeeperProfileResource;
 use App\Models\City;
 use App\Models\GoalkeeperProfile;
 use App\Support\GoalkeeperPricing;
+use App\Support\SponsorAds;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
@@ -36,7 +37,7 @@ class CityPageController extends Controller
             ->withViewData(['shareTitle' => $title, 'shareDescription' => $description]);
     }
 
-    public function show(string $slug): Response
+    public function show(string $slug, SponsorAds $sponsors): Response
     {
         $city = $this->cities()->first(fn (City $city) => self::slug($city) === $slug);
         abort_unless($city, 404);
@@ -58,6 +59,8 @@ class CityPageController extends Controller
             'city' => $this->cityData($city) + ['country' => $city->country->name, 'countryId' => $city->country_id],
             'keepers' => GoalkeeperProfileResource::collection($keepers)->resolve(),
             'total' => $total,
+            'sponsor' => $sponsors->pick('browse', $city->country_id, $city->id),
+            'pitches' => $sponsors->pitches($city->id),
             'nearby' => $nearby,
             'shareTitle' => $title, 'shareDescription' => $description,
         ])->withViewData(['shareTitle' => $title, 'shareDescription' => $description, 'shareUrl' => $url]);
@@ -67,7 +70,7 @@ class CityPageController extends Controller
     public function sitemap(): HttpResponse
     {
         $base = rtrim(config('app.url'), '/');
-        $paths = ['/', '/browse', '/portiere', '/rankings', '/how-it-works', '/faq', '/contact'];
+        $paths = ['/', '/browse', '/portiere', '/rankings', '/how-it-works', '/faq', '/contact', '/advertise'];
         foreach ($this->cities() as $city) {
             $paths[] = '/portiere/'.self::slug($city);
         }

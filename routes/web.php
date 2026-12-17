@@ -12,9 +12,11 @@ use App\Http\Controllers\AdminHealthController;
 use App\Http\Controllers\AdminInsightsController;
 use App\Http\Controllers\AdminMatchesController;
 use App\Http\Controllers\AdminPaymentController;
+use App\Http\Controllers\AdminSponsorAdsController;
 use App\Http\Controllers\AdminSystemController;
 use App\Http\Controllers\AdminUsersController;
 use App\Http\Controllers\AdminVerificationsController;
+use App\Http\Controllers\AdvertiseController;
 use App\Http\Controllers\Auth\AdminVerificationController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\RegistrationController;
@@ -23,6 +25,7 @@ use App\Http\Controllers\AvailabilityController;
 use App\Http\Controllers\CityPageController;
 use App\Http\Controllers\CountryInterestController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DealsController;
 use App\Http\Controllers\GoalkeeperCardController;
 use App\Http\Controllers\GoalkeeperController;
 use App\Http\Controllers\GoalkeeperMatchController;
@@ -34,6 +37,8 @@ use App\Http\Controllers\ManualPaymentController;
 use App\Http\Controllers\ProfileAnalyticsController;
 use App\Http\Controllers\ProfilePhotoController;
 use App\Http\Controllers\RankingsController;
+use App\Http\Controllers\SponsorAdClickController;
+use App\Http\Controllers\SponsorAdSeenController;
 use App\Http\Controllers\WeeklyHoursController;
 use App\Http\Middleware\EnsureAccountIsActive;
 use App\Http\Middleware\EnsureRegistrationIsEnabled;
@@ -44,12 +49,15 @@ Route::pattern('payment', '[1-9][0-9]*');
 Route::post('/locale', LocaleController::class)->middleware('throttle:60,1')->name('locale.update');
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/advertise', [AdvertiseController::class, 'show'])->name('advertise');
+Route::post('/advertise', [AdvertiseController::class, 'store'])->middleware('throttle:sponsor-enquiry')->name('advertise.store');
 Route::get('/browse', [GoalkeeperController::class, 'index'])->name('browse');
 Route::redirect('/keepers', '/browse')->name('keepers.index');
 Route::get('/portiere', [CityPageController::class, 'index'])->name('cities.index');
 Route::get('/portiere/{slug}', [CityPageController::class, 'show'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('cities.show');
 Route::get('/rankings', RankingsController::class)->name('rankings');
+Route::get('/deals', DealsController::class)->name('deals');
 Route::get('/sitemap.xml', [CityPageController::class, 'sitemap'])->name('sitemap');
 Route::get('/p/{slug}', [GoalkeeperController::class, 'showBySlug'])
     ->where('slug', '[a-z0-9]+(?:-[a-z0-9]+)*')->name('keepers.public');
@@ -58,6 +66,8 @@ Route::get('/keepers/{keeper}', [GoalkeeperController::class, 'show'])
 Route::post('/keepers/{keeper}/analytics', [ProfileAnalyticsController::class, 'store'])
     ->where('keeper', '[1-9][0-9]*')->middleware('throttle:profile-analytics')->name('keepers.analytics.store');
 Route::post('/country-interest', [CountryInterestController::class, 'store'])->middleware('throttle:country-interest')->name('country-interest.store');
+Route::get('/ads/{ad}/go', SponsorAdClickController::class)->whereNumber('ad')->middleware('throttle:60,1')->name('sponsor-ads.go');
+Route::post('/ads/{ad}/seen', SponsorAdSeenController::class)->whereNumber('ad')->middleware('throttle:60,1')->name('sponsor-ads.seen');
 Route::post('/keepers/{keeper}/reports', [GoalkeeperReportController::class, 'store'])
     ->where('keeper', '[1-9][0-9]*')->middleware('throttle:profile-reports')->name('keepers.reports.store');
 Route::redirect('/pricing', '/');
@@ -128,6 +138,13 @@ Route::middleware(['auth', 'auth.session', EnsureAccountIsActive::class, 'cache.
         Route::get('/export/users.csv', [AdminExportController::class, 'users'])->middleware('throttle:10,1')->name('admin.export.users');
         Route::get('/export/goalkeepers.csv', [AdminExportController::class, 'goalkeepers'])->middleware('throttle:10,1')->name('admin.export.goalkeepers');
         Route::patch('/settings', [AdminSystemController::class, 'updateSettings'])->middleware('throttle:20,1')->name('admin.settings.update');
+        Route::get('/sponsors', [AdminSponsorAdsController::class, 'index'])->name('admin.sponsors');
+        Route::post('/sponsors', [AdminSponsorAdsController::class, 'store'])->middleware('throttle:30,1')->name('admin.sponsors.store');
+        Route::post('/sponsors/{ad}', [AdminSponsorAdsController::class, 'update'])->whereNumber('ad')->middleware('throttle:30,1')->name('admin.sponsors.update');
+        Route::patch('/sponsors/{ad}/toggle', [AdminSponsorAdsController::class, 'toggle'])->whereNumber('ad')->middleware('throttle:30,1')->name('admin.sponsors.toggle');
+        Route::delete('/sponsors/{ad}', [AdminSponsorAdsController::class, 'destroy'])->whereNumber('ad')->middleware('throttle:30,1')->name('admin.sponsors.destroy');
+        Route::patch('/sponsor-enquiries/{enquiry}', [AdminSponsorAdsController::class, 'handleEnquiry'])->whereNumber('enquiry')->middleware('throttle:30,1')->name('admin.sponsor-enquiries.update');
+        Route::delete('/sponsor-enquiries/{enquiry}', [AdminSponsorAdsController::class, 'destroyEnquiry'])->whereNumber('enquiry')->middleware('throttle:30,1')->name('admin.sponsor-enquiries.destroy');
     });
     Route::middleware('can:manage-admin-access')->prefix('admin')->group(function () {
         Route::patch('/admins/{user}', [AdminSystemController::class, 'updateAdmin'])->whereNumber('user')->middleware('throttle:20,1')->name('admin.access.update');

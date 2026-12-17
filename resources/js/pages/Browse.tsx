@@ -1,10 +1,12 @@
 import { t, useLocale } from "../i18n";
 import { defaultPriceLimit, formatPrice, priceCurrencies, type PriceCurrency } from "../lib/pricing";
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { router } from "@inertiajs/react";
-import { Button, Icon, SearchBar, KeeperCard } from "../components/marketplace";
+import { Button, Icon, SearchBar, KeeperCard, AdvertiseStrip } from "../components/marketplace";
 import type { BrowseFilters, CityOption, CountryOption, PublicKeeper } from "../types/goalkeeper";
 import { openKeeper } from "../navigation";
+import SponsorCard, { type Sponsor } from "../components/SponsorCard";
+import PitchList from "../components/PitchList";
 import { CountryInterest } from "../components/CountryInterest";
 
 type BrowseProps = {
@@ -17,9 +19,11 @@ type BrowseProps = {
   maxDate: string;
   priceLimits?: Partial<Record<PriceCurrency, number>>;
   pagination?: { page: number; lastPage: number; total: number; perPage: number };
+  sponsors?: Sponsor[];
+  pitches?: Sponsor[];
 };
 
-export default function Browse({ keepers, cities, countries, formats, filters, today, maxDate, priceLimits, pagination }: BrowseProps) {
+export default function Browse({ keepers, cities, countries, formats, filters, today, maxDate, priceLimits, pagination, sponsors = [], pitches = [] }: BrowseProps) {
   useLocale();
   const priceLimit = (currency: PriceCurrency) => priceLimits?.[currency] ?? defaultPriceLimit(currency);
   const [draft, setDraft] = useState(filters);
@@ -71,10 +75,14 @@ export default function Browse({ keepers, cities, countries, formats, filters, t
       <aside className="filters">{filterFields}</aside>
       <div className="results"><div className="results-head"><div><strong>{total} {total === 1 ? t("portier") : t("portierë")}</strong><span>{selectedCity ? t("pranë :city", { city: selectedCity.name }) : (selectedCountry ? t(selectedCountry.name) : t("Të gjitha qytetet"))}</span></div><button className="mobile-filter" aria-expanded={mobileFiltersOpen} onClick={() => setMobileFiltersOpen(value => !value)}><Icon name="filter" /> {t("Filtrat")}</button><select disabled aria-label={t("Renditja e portierëve")}><option>{t("Sipas listës")}</option></select></div>
         {mobileFiltersOpen && <div className="mobile-filter-dropdown"><div className="filters">{filterFields}</div><div className="mobile-filter-actions"><Button variant="outline" onClick={() => { setDraft(filters); setPriceInput(String(filters.max_price)); setMobileFiltersOpen(false); }}>{t("Mbyll")}</Button><Button onClick={() => { setMobileFiltersOpen(false); commit(draft); }}>{t("Apliko filtrat")}</Button></div></div>}
-        <div className="keeper-grid browse-grid">{keepers.map(keeper => <KeeperCard key={keeper.id} keeper={keeper} requestedDate={filters.date || undefined} onOpen={() => openKeeper(keeper, filters.date)} />)}{total === 0 && <div className="browse-empty" role="status"><h3>{t("Nuk u gjet asnjë portier me këta filtra.")}</h3><p>{t("Provo një zonë më të gjerë ose hiq disa filtra.")}</p><div className="browse-empty-actions">{selectedCity && <button type="button" className="btn btn-primary" onClick={() => { setSearchCity(""); apply({ city_id: "", country_id: String(selectedCity.country_id) }); }}>{t("Shiko gjithë :country", { country: t(countries.find(country => country.id === selectedCity.country_id)?.name ?? "") })}</button>}<button type="button" className="btn btn-outline" onClick={reset}>{t("Pastro filtrat")}</button></div><p className="browse-empty-invite">{t("Njeh një portier? Dërgoja linkun")} <a href="/register">gjejportier.online/register</a></p></div>}</div>
+        <div className="keeper-grid browse-grid">{keepers.map((keeper, index) => <Fragment key={keeper.id}><KeeperCard keeper={keeper} requestedDate={filters.date || undefined} onOpen={() => openKeeper(keeper, filters.date)} />{index === Math.min(1, keepers.length - 1) && <SponsorCard sponsor={sponsors[0]} variant="card" />}</Fragment>)}{total === 0 && <div className="browse-empty" role="status"><h3>{t("Nuk u gjet asnjë portier me këta filtra.")}</h3><p>{t("Provo një zonë më të gjerë ose hiq disa filtra.")}</p><div className="browse-empty-actions">{selectedCity && <button type="button" className="btn btn-primary" onClick={() => { setSearchCity(""); apply({ city_id: "", country_id: String(selectedCity.country_id) }); }}>{t("Shiko gjithë :country", { country: t(countries.find(country => country.id === selectedCity.country_id)?.name ?? "") })}</button>}<button type="button" className="btn btn-outline" onClick={reset}>{t("Pastro filtrat")}</button></div><p className="browse-empty-invite">{t("Njeh një portier? Dërgoja linkun")} <a href="/register">gjejportier.online/register</a></p></div>}</div>
+        {/* A long list gets a second business at its end, unless the pitches of the city follow it; an empty one still shows the first. */}
+        {(keepers.length === 0 || (keepers.length >= 6 && pitches.length === 0)) && <div className="sponsor-tail"><SponsorCard sponsor={sponsors[keepers.length === 0 ? 0 : 1]} variant="row" /></div>}
         {lastPage > 1 && <nav className="pagination" aria-label={t("Faqet e rezultateve")}><button type="button" className="btn btn-outline" disabled={currentPage <= 1} onClick={() => goToPage(currentPage - 1)}>{t("← Para")}</button><span>{t("Faqja :page nga :last", { page: currentPage, last: lastPage })}</span><button type="button" className="btn btn-outline" disabled={currentPage >= lastPage} onClick={() => goToPage(currentPage + 1)}>{t("Pas →")}</button></nav>}
+        {selectedCity && <PitchList city={selectedCity.name} pitches={pitches} />}
       </div>
     </section>
     <CountryInterest />
+    <AdvertiseStrip />
   </main>;
 }

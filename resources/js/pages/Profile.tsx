@@ -4,6 +4,7 @@ import { bookedLabel, keeperAvailability, keeperCityNames, keeperLocation } from
 import { formatKeeperPrice } from "../lib/pricing";
 import { WeeklySchedule } from "../components/WeeklyHours";
 import { Icon, ContactActions } from "../components/marketplace";
+import SponsorCard, { type Sponsor } from "../components/SponsorCard";
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Head, router, useForm } from "@inertiajs/react";
 import { Button } from "../components/marketplace";
@@ -20,7 +21,7 @@ import type { PublicMatches } from "../types/matches";
 
 const supportsNativeShare = () => typeof Reflect.get(navigator, "share") === "function";
 
-export default function Profile({ keeper, calendar, selectedDate, today, maxDate, shareUrl, shareTitle, shareDescription, shareImage, matches, card }: { card?: CardData; matches?: PublicMatches; keeper: PublicKeeper; calendar: CalendarDay[]; selectedDate: string; today: string; maxDate: string; shareUrl: string; shareTitle: string; shareDescription: string; shareImage: string }) {
+export default function Profile({ keeper, calendar, selectedDate, today, maxDate, shareUrl, shareTitle, shareDescription, shareImage, sponsor, matches, card }: { card?: CardData; matches?: PublicMatches; sponsor?: Sponsor | null; keeper: PublicKeeper; calendar: CalendarDay[]; selectedDate: string; today: string; maxDate: string; shareUrl: string; shareTitle: string; shareDescription: string; shareImage: string }) {
   useLocale();
   const [date, setDate] = useState(selectedDate);
   const [shareStatus, setShareStatus] = useState("");
@@ -107,6 +108,7 @@ export default function Profile({ keeper, calendar, selectedDate, today, maxDate
       </div>
       <aside className="booking-card contact-card"><span>{t("Çmimi për ndeshje")}</span><strong>{formatKeeperPrice(keeper)} <small>{t("/ ndeshje")}</small></strong><hr /><h3>{t("Kontakto direkt")}</h3><p className="contact-intro">{t("Pyete për datën, orën dhe lokacionin. Nuk të duhet llogari.")}</p><ContactActions keeper={keeper} /><p>{t("Pa tarifa · Merruni vesh drejtpërdrejt për pagesën")}</p><div className="cash-note"><Icon name="shield" /><span><strong>{t("Kontakt i drejtpërdrejtë")}</strong><small>{t("Portieri do të konfirmojë disponueshmërinë me mesazh ose telefon.")}</small></span></div></aside>
     </section>
+    {sponsor && <div className="section sponsor-slot"><SponsorCard sponsor={sponsor} variant="row" /></div>}
     {card && <ProfileCard keeper={keeper} card={card} />}
     <section className="section profile-lower">
       <div className="min-w-0"><h2>{t("Disponueshmëria")}</h2><p>{t("Datat e publikuara nga")} {keeper.name.split(" ")[0]}{t(". Konfirmoni orën direkt me portierin.")}</p>

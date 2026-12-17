@@ -7,6 +7,7 @@ import { Link } from "@inertiajs/react";
 import { useEffect, useState } from "react";
 import type { Page } from "../navigation";
 import { dateFromToday } from "../lib/dates";
+import "../../css/sponsor.css";
 import { whatsappMessage } from "../lib/contactMessage";
 import { CityOptionsByCountry, CountryOptions } from "./CountryOptions";
 import type { Keeper, CityOption, CountryOption } from "../types/goalkeeper";
@@ -79,6 +80,7 @@ export function Header({ page, setPage, authenticated, onLogout }: { page: Page;
         <div className="mobile-lang"><LanguageSwitcher /></div>
         <button className={page === "browse" ? "active" : ""} onClick={() => go("browse")}>{t("Gjej portier")}</button>
         <button className={page === "rankings" ? "active" : ""} onClick={() => go("rankings")}>{t("Renditja")}</button>
+        <Link href="/advertise" className={`nav-advertise${typeof window !== "undefined" && window.location.pathname === "/advertise" ? " active" : ""}`} onClick={() => setOpen(false)}>{t("Reklamo")}</Link>
         {authenticated ? <button className={page === "dashboard" ? "active" : ""} onClick={() => go("dashboard")}>{t("Paneli i portierit")}</button> : <button className="mobile-account-link" onClick={() => go("login")}>{t("Kyçu")}</button>}
         <div className="mobile-actions"><Button variant="primary" onClick={() => authenticated ? confirmLogout() : go("register")}>{authenticated ? t("Dil") : t("Bëhu portier")}</Button></div>
         <div className="mobile-more">
@@ -176,8 +178,17 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
   </article>;
 }
 
+/** One line for pitches, shops and coaches; everything else about advertising is on its own page. */
+export function AdvertiseStrip() {
+  useLocale();
+  return <aside className="section advertise-strip"><Link href="/advertise">
+    <span><strong>{t("Ke fushë, dyqan sportiv ose akademi?")}</strong><small>{t("Dil para njerëzve që po organizojnë ndeshjen e radhës.")}</small></span>
+    <b>{t("Reklamo biznesin tënd")} <Icon name="arrow" size={17} /></b>
+  </Link></aside>;
+}
+
 export function Footer({ setPage }: { setPage: (p: Page) => void }) {
   useLocale();
-  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link><Link className="text-inherit no-underline" href="/rankings">{t("Top portierët")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span className="footer-flags" aria-hidden="true">🇽🇰 🇦🇱 🇲🇰 🇲🇪 🇩🇪 🇦🇹 🇳🇱 🇺🇸 🇨🇦 🇦🇺</span><Link className="text-inherit no-underline" href="/portiere">{t("10 shtete · shiko qytetet")}</Link></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
+  return <footer><div className="footer-top"><div><Logo onClick={() => setPage("home")} /><p>{t("Futboll më i mirë, një portier në një kohë.")}</p><SocialLinks className="footer-social" /></div><div><strong>{t("PLATFORMA")}</strong><button onClick={() => setPage("browse")}>{t("Gjej portier")}</button><button onClick={() => setPage("register")}>{t("Bëhu portier")}</button><Link className="text-inherit no-underline" href="/portiere">{t("Portierë sipas qytetit")}</Link><Link className="text-inherit no-underline" href="/rankings">{t("Top portierët")}</Link></div><div><strong>{t("MBËSHTETJA")}</strong><button onClick={() => setPage("howItWorks")}>{t("Si funksionon")}</button><button onClick={() => setPage("faq")}>{t("Pyetje të shpeshta")}</button><button onClick={() => setPage("contact")}>{t("Kontakti")}</button><Link className="text-inherit no-underline" href="/advertise">{t("Reklamo biznesin tënd")}</Link></div><div className="footer-country"><strong>{t("AKTIV NË")}</strong><span className="footer-flags" aria-hidden="true">🇽🇰 🇦🇱 🇲🇰 🇲🇪 🇩🇪 🇦🇹 🇳🇱 🇺🇸 🇨🇦 🇦🇺</span><Link className="text-inherit no-underline" href="/portiere">{t("10 shtete · shiko qytetet")}</Link></div><div><strong>{t("POLITIKAT")}</strong><Link className="text-inherit no-underline" href="/privacy">{t("Politika e privatësisë")}</Link><Link className="text-inherit no-underline" href="/terms">{t("Kushtet e përdorimit")}</Link></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} {t("Gjej portier. Të gjitha të drejtat e rezervuara.")}</span></div></footer>;
 }
 
