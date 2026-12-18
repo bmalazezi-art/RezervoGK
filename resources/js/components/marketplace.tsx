@@ -178,12 +178,24 @@ export function KeeperCard({ keeper, onOpen, requestedDate }: { keeper: Keeper; 
   </article>;
 }
 
-/** One line for pitches, shops and coaches; everything else about advertising is on its own page. */
+/** A short invitation for pitches, shops and academies, with a small example of the ad; the details are on /advertise. */
 export function AdvertiseStrip() {
   useLocale();
   return <aside className="section advertise-strip"><Link href="/advertise">
-    <span><strong>{t("Ke fushë, dyqan sportiv ose akademi?")}</strong><small>{t("Dil para njerëzve që po organizojnë ndeshjen e radhës.")}</small></span>
-    <b>{t("Reklamo biznesin tënd")} <Icon name="arrow" size={17} /></b>
+    <span className="as-copy">
+      <em><i />{t("Reklamo në Gjej Portier")}</em>
+      <strong>{t("Ke fushë, dyqan sportiv ose akademi?")}</strong>
+      <small>{t("Dil para njerëzve që po organizojnë ndeshjen e radhës.")}</small>
+      <span className="as-points"><span><Icon name="pin" size={15} />{t("Synim sipas qytetit")}</span><span><Icon name="search" size={15} />{t("Shfaqje dhe klikime")} {t("çdo ditë")}</span></span>
+      <b>{t("Reklamo biznesin tënd")} <Icon name="arrow" size={17} /></b>
+    </span>
+    <span className="as-visual" aria-hidden="true">
+      <span className="as-ad">
+        <span className="as-tag">{t("Reklama jote")}</span>
+        <span className="as-img"><img src="/brand/ad-example.jpg" alt="" loading="lazy" /><i>-10%</i></span>
+        <span className="as-body"><span className="as-meta"><u>{t("Sponsorizuar")}</u>{t("Fusha jote")}</span><span className="as-title">{t("Fushë e lirë sonte në orën 20:00")}</span><span className="as-btn">{t("Rezervo fushën")} <Icon name="arrow" size={14} /></span></span>
+      </span>
+    </span>
   </Link></aside>;
 }
 
