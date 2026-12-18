@@ -286,3 +286,24 @@
 .ad-preview .sp-slot .sp { min-height: 112px; grid-template-columns: 92px minmax(0, 1fr); }
 .ad-preview .sp-text { display: none; }
 @media (max-width: 640px) { .ad-preview > p small { display: none; } .adv-report-card { display: none; } .adv-report { padding: 56px 0; } }
+
+/* Phones and tablets have no phone mockup in the hero, so the first screen shows the ad itself. */
+.adv-hero-sample { margin-top: 34px; padding: 5px; border-color: var(--green); background: rgba(186, 255, 41, .08); box-shadow: 0 22px 50px rgba(0, 0, 0, .35); }
+.adv-hero-sample > span { right: 14px; top: -11px; background: var(--green); color: var(--navy); font-size: 10px; }
+.adv-hero-sample .sp { border-color: transparent; }
+.adv-hero-sample + .adv-facts { margin-top: 30px; }
+
+/* Phones: "Ask for an offer" stays in reach between the hero and the form. */
+.adv-sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0 18px calc(14px + env(safe-area-inset-bottom)); transform: translateY(120%); transition: transform .25s ease; pointer-events: none; }
+.adv-sticky.is-on { transform: none; }
+.adv-sticky .btn { width: 100%; justify-content: center; box-shadow: 0 12px 32px rgba(7, 26, 24, .35); pointer-events: auto; }
+@media (min-width: 900px) { .adv-hero-sample, .adv-sticky { display: none; } }
+@media (prefers-reduced-motion: reduce) { .adv-sticky { transition: none; } }
+
+/* Phones: the steps next to the form keep only their titles; the questions above answer the details. */
+@media (max-width: 640px) {
+  .adv-flow { margin-top: 22px; }
+  .adv-flow li { align-items: center; padding-bottom: 14px; }
+  .adv-flow li:not(:last-child)::before { top: 32px; bottom: -2px; }
+  .adv-flow p { display: none; }
+}

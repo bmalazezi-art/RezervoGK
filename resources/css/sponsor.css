@@ -85,5 +85,10 @@ a.sp:hover .sp-cta.is-whatsapp svg { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) { .sp, .sp-cta svg { transition: none; } a.sp:hover .sp-cta svg { transform: none; } }
 /* Navbar link to /advertise, styled like the other nav items. */
-.nav-links .nav-advertise { padding: 4px 2px; color: inherit; font: 700 12px "DM Sans", sans-serif; text-decoration: none; }
-@media (max-width: 900px) { .nav-links .nav-advertise { font-size: 16px; } }
+.nav-links > .nav-advertise { position: relative; padding: 26px 0; color: #bdc8c5; font-size: 14px; font-weight: 600; text-decoration: none; }
+.nav-links > .nav-advertise:hover, .nav-links > .nav-advertise.active { color: white; }
+.nav-links > .nav-advertise.active:after { content: ""; position: absolute; height: 2px; left: 0; right: 0; bottom: 16px; background: var(--green); }
+@media (max-width: 900px) {
+  .nav-links > .nav-advertise { display: block; padding: 15px 0; }
+  .nav-links > .nav-advertise.active:after { display: none; }
+}

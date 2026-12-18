@@ -1,5 +1,5 @@
 import { Head, useForm } from "@inertiajs/react";
-import { useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { t, useLocale } from "../i18n";
 import { Icon } from "../components/marketplace";
 import { FieldError } from "../components/KeeperAuthShell";
@@ -107,6 +107,19 @@ export default function Advertise({ facts, shareTitle, shareDescription }: Props
   useLocale();
   const [sent, setSent] = useState(false);
   const [active, setActive] = useState<Spot>("home");
+  // Phones: once the hero is gone, keep "Ask for an offer" in reach until the form itself is on screen.
+  const [bar, setBar] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const hero = document.querySelector(".adv-hero")?.getBoundingClientRect();
+      const enquiry = document.getElementById("kerko-oferte")?.getBoundingClientRect();
+      setBar(!!hero && !!enquiry && hero.bottom < 0 && enquiry.top > window.innerHeight);
+    };
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+    return () => { window.removeEventListener("scroll", check); window.removeEventListener("resize", check); };
+  }, []);
   const form = useForm({ business: "", contact: "", city: "", placement: "browse", offer: "", message: "", consent: false, website: "" });
   const example: Sponsor = { id: 0, advertiser: t("Fusha jote"), headline: t("Fushë e lirë sonte në orën 20:00"), body: t("Fushë e mbuluar 5v5 dhe 6v6, me parking dhe dhoma zhveshjeje."), cta: t("Rezervo fushën"), logo: null, image: "/brand/ad-example.jpg", accent: "#baff29", badge: "-10%", url: "#" };
   const examplePitch: Sponsor = { ...example, format: "pitch", area: t("Lagjja jote"), body: t("5v5 dhe 6v6, e mbuluar, me parking"), price: t("nga 25 € në orë"), badge: null };
@@ -143,6 +156,7 @@ export default function Advertise({ facts, shareTitle, shareDescription }: Props
         <h1>{t("Biznesi yt, aty ku organizohet futbolli.")}</h1>
         <p className="adv-lead">{t("Portierët, ekipet dhe organizatorët hyjnë këtu kur u duhet diçka për ndeshjen e radhës. Shfaqe fushën, dyqanin ose akademinë tënde në qytetin tënd, dhe shiko çdo shikim dhe klikim.")}</p>
         <div className="adv-actions"><a className="btn btn-primary" href="#kerko-oferte">{t("Kërko ofertë")} <Icon name="arrow" size={18} /></a><a className="adv-ghost" href="#hapesirat">{t("Shiko hapësirat")}</a></div>
+        <div className="adv-hero-sample mk-ad" role="img" aria-label={t("Shembull: reklama te :place", { place: t("Kryefaqja") })}><span>{t("Reklama jote")}</span><SponsorCard sponsor={example} variant="row" /></div>
         <dl className="adv-facts">
           {shown.map(([key, label]) => <div key={key}><dt>{t(label)}</dt><dd>{facts[key]}</dd></div>)}
           <div><dt>{t("hapësira reklamimi")}</dt><dd>{spots.length}</dd></div>
@@ -248,5 +262,6 @@ export default function Advertise({ facts, shareTitle, shareDescription }: Props
           </form>}
       </div>
     </div></section>
+    <div className={bar ? "adv-sticky is-on" : "adv-sticky"} aria-hidden={!bar}><a className="btn btn-primary" href="#kerko-oferte" tabIndex={bar ? 0 : -1}>{t("Kërko ofertë")} <Icon name="arrow" size={18} /></a></div>
   </main>;
 }
